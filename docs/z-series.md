@@ -35,6 +35,7 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-ZF8750BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF8750BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `6d015b752aeade0bd9fe4ffe31f9ccb2fccb584e8d9e0c90d1b7a40fb1af0d68` |
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
+| SPH-EVO107DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `f1cbf6363512c99cec0e6129acb274103c961bf3ae136c26ef209740ea2267e1` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 | DMH-WT8000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt8000nex) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `326ef32e4695db3c8ab51b345050ec5ab11d110ac2e824a560eaad3031c6b04b` |
 
@@ -181,8 +182,12 @@ with documentation and checksum utilities. We did not run those utilities.
 
 Pioneer Europe's SPH-DA97DAB 3.00 `PROGRAM.DAT` is also 224,975,456 bytes
 with exactly that payload hash. Its header identifies `KB083/XNEU`. This
-extends the shared 3.00 *program-analysis* group to four models; it does
-not establish identical system data or a common installer target.
+extends the shared 3.00 *program-analysis* group to four models. The
+[official EVO107DAB 3.00 package](../evidence/evo107-300-24md.json) has a
+`KB081/XNEU` program of the same size with that exact payload hash, extending
+the group to five models. The EVO107DAB package contains no `SYSTEM.DAT`;
+shared program bytes do not establish identical system data or a common
+installer target.
 
 SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
 bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the

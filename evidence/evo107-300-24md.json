@@ -1,0 +1,33 @@
+{
+  "scope": "Official SPH-EVO107DAB European 3.00 update compared with the measured cross-region 24MD 3.00 program group",
+  "offline_only": true,
+  "source": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver3.00.zip",
+  "pioneer_product_page": "https://pioneer-car.eu/uk/sph-evo107dab/sph-evo107dab",
+  "analyzer": "experimental/inspect_nested_md_package.py",
+  "analyzer_sha256": "bb21d40d9ee6814cb13a17e8929ebc6aa318b72ab79774924c01b3b8ab1988ce",
+  "outer_zip_bytes": 224975926,
+  "outer_zip_sha256": "f1cbf6363512c99cec0e6129acb274103c961bf3ae136c26ef209740ea2267e1",
+  "nested_avh_member": "Update/SPH-EVO107DAB_EU.avh",
+  "nested_avh_bytes": 224975612,
+  "nested_avh_sha256": "0f86c166eec3a70db2a2a0b44e7eb82485017bfcdf8e5d451f5fa4d2e5662e72",
+  "outer_and_inner_zip_crc_passed": true,
+  "program": {
+    "name": "PROGRAM.DAT",
+    "bytes": 224975456,
+    "sha256": "d0d4691d021d27ab1a7e6bed415ef743201c2568c73ee8f703d20a62976952ac",
+    "magic": "24MD",
+    "model": "SPH-EVO107DAB/XNEU",
+    "family": "KB081/XNEU",
+    "version_field_hex": "000800030101",
+    "first_512_sha256": "b754d3c6dc3a0c2a2319d91a4223ece132e5720c2aeb386705ade6fe1416fe10",
+    "bytes_after_0x200_sha256": "ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97",
+    "first_payload_mib_entropy_bits_per_byte": 7.999837,
+    "raw_marker_hits": {"ELF": 0, "SquashFS": 0, "cpio_newc": 0, "CarPlay": 0}
+  },
+  "comparison": {
+    "reference": "docs/z-series.md 24MD 3.00 group",
+    "payload_hash_match_from_0x200": true,
+    "models_already_in_group": ["DMH-ZF7650BT", "DMH-ZF8750BT", "DMH-ZF9650BT", "SPH-DA97DAB"]
+  },
+  "not_proven": ["decrypted executable", "ARM entry", "Maestro metadata output", "physical compatibility", "installer profile"]
+}

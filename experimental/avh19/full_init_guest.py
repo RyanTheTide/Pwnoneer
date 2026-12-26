@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run an exact AVH18/19 or AVIC18/20 Android-init guest without vendor files in Git.
+"""Run an exact AVH18/19 or AVIC18/19/20 Android-init guest without vendor files in Git.
 
 The stock init binary and platform filesystem come from the official
 update. Guest-only scripts pre-mount disposable partitions and trigger
@@ -19,6 +19,11 @@ from pathlib import Path
 
 
 PROFILES = {
+    "avic19-z920-z720-1.07": {
+        "ramdisk_sha256": "d70364fc2049a9ee80234419e3e0215f984fef59b71950b198cbd9275ed0f620",
+        "stock_init_sha256": "3da07b8129c2ed10b6d75fbe4d4d55d425de163a50bda3f0f5bda3d5a1688385",
+        "platform_sha256": "eac9a48710f14aaa9601b30f76105aa33b85c9e1cdb40bdc40133efc30c5c490",
+    },
     "avic18-z910-z710-1.06": {
         "ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
         "stock_init_sha256": "3da07b8129c2ed10b6d75fbe4d4d55d425de163a50bda3f0f5bda3d5a1688385",

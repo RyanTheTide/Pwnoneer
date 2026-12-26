@@ -1,0 +1,55 @@
+# AVIC-Z920DAB and Z720DAB 1.07: extracted ARM services
+
+Pioneer Australia's [update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z720DAB-Firmware-Update-Instruction.pdf)
+name both AVIC-Z920DAB and AVIC-Z720DAB for the same
+[AVIC19 1.07 package](https://www.pioneer.com.au/wp-content/uploads/2024/06/19MY_FW-Update_v1_070100_AVIC.zip).
+The official ZIP has SHA-256
+`2b3546b48dba97d6ddc86924593580ba9d14de49da2bc2a6bc5de3b60afe60aa`;
+its CRC check passed. No vendor firmware is committed to Pwnoneer.
+
+`AVIC19/PLATFORM/PJ190PLT.PRG` is 449,617,752 bytes. The
+[read-only sparse extractor](../experimental/avh19/extract_sparse_prg.py)
+produced a 1,073,737,728-byte ext4 image, SHA-256
+`eac9a48710f14aaa9601b30f76105aa33b85c9e1cdb40bdc40133efc30c5c490`.
+Its `build.prop` reports Android 4.2.2, ARMv7, i.MX6 and
+`WL_v1.070100`. The stock boot ramdisk SHA-256 is
+`d70364fc2049a9ee80234419e3e0215f984fef59b71950b198cbd9275ed0f620`.
+Its `init` binary is byte-identical to the tested AVIC18/20 stock init,
+while its boot ramdisk and platform image are distinct.
+
+The five measured CarPlay service files—`DIOPlayer`,
+`SMARTPHONEPlayer`, `libairplay.so`, `libdioserver.so` and `libiosmgr.so`—are
+byte-identical to the extracted AVH-Z9200DAB 1.07 versions. That is
+component identity, not full filesystem identity or physical
+compatibility. The [evidence record](../evidence/avic19-z920-z720-offline.json)
+pins the hashes and guest result.
+
+The [exact-profile full-init ARM/QEMU guest](../experimental/avh19/full_init_guest.py)
+mounted this platform read-only and used the stock AVIC19 `init` binary
+with guest-only support files. It exited normally with `DataManager`,
+`SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer` alive. Binder checks
+found both `IOSMgr` and `DIOPlayer`. `mediaserver` was not alive in the
+final snapshot; the only recorded tombstones were `surfaceflinger` in
+the display-less guest. No `SMP_DeviceService`, iAP2 phone event or RTSP
+port 7000 listener appeared.
+
+This is an offline ARM service startup proof for the exact shared update
+package. It is **not** a CarPlay-session, UID-0, persistence or physical
+hardware proof. The next gate is a valid iAP2 connection event and observed
+listener, then a model-matched entry and recovery path.
+
+Reproduce with the matching ARM kernel/module environment in the
+[AVH19 guest recipe](../experimental/avh19/README.md):
+
+```sh
+python3 experimental/avh19/extract_sparse_prg.py UPDATE.zip platform.img \
+  --member AVIC19/PLATFORM/PJ190PLT.PRG
+python3 experimental/avh19/extract_boot_ramdisk.py UPDATE.zip ramdisk.gz \
+  --profile avic19-z920-z720-1.07
+python3 experimental/avh19/full_init_guest.py \
+  --profile avic19-z920-z720-1.07 --ramdisk ramdisk.gz \
+  --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
+  --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
+  --platform platform.img --initrd avic19-full.cpio.gz \
+  --log avic19-full.log --result avic19-full.json
+```

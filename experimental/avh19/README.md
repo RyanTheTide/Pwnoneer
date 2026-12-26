@@ -129,6 +129,10 @@ For the [shared AVIC-Z910DAB/Z710DAB 1.06 AVIC18 image](../../docs/avic18-offlin
 use `--profile avic18-z910-z710-1.06` on both commands and
 `--member AVIC18/PLATFORM/PJ180PLT.PRG` on the sparse extractor. This
 distinct platform also has its own full-init ARM service run.
+For the [shared AVIC-Z920DAB/Z720DAB 1.07 AVIC19 image](../../docs/avic19-offline.md),
+use `--profile avic19-z920-z720-1.07` on both commands and
+`--member AVIC19/PLATFORM/PJ190PLT.PRG` on the sparse extractor. This
+distinct platform has its own full-init ARM service run too.
 
 `--disable-media` is an optional guest diagnostic. The stock init binary
 is left intact; its guest scripts are adapted for QEMU's block devices

@@ -101,3 +101,13 @@ python3 experimental/avh19/full_init_guest.py \
 For the European ZIP, use `--profile avh18-eu-z9100-1.08` with the ramdisk
 extractor and guest runner. The platform member name is the same, and its
 bytes match the tested Australian platform image.
+
+## Synthetic MFi SETUP controls
+
+With this exact AVH18 platform and ramdisk, a guest-only MFi I2C model
+allowed stock AirPlay to return `200` for normal auth and for SETUP with
+both 16-byte and 17-byte encrypted keys. [Paired image evidence](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
+The DIO PID stayed the same across each request. This establishes the
+accepted network route under synthetic hardware conditions; no debugger
+trace of the AES stack write, real-chip session, code execution or
+receiver hardware result has been obtained for AVH18.

@@ -1,0 +1,67 @@
+{
+  "scope": "Normal /auth-setup and paired 16/17-byte encrypted-key SETUP controls in four additional exact AVH/AVIC ARM/QEMU images",
+  "offline_only": true,
+  "guest_only_inputs": "Read-only exact platform and stock AirPlay binary; synthetic audio-policy, iAP2-ready, wireless setup, Bluetooth and MFi I2C responses. QEMU user networking restrict=on, without host forwarding.",
+  "stock_libairplay_sha256_in_all_four": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_dio_mfi_model_sha256": "dc4091968ab017a9276bf6bfdf4f7ee3a4a77b249a180a2ca0b7e7d0e84f482c",
+  "guest_ios_ready_sha256": "cbd68368c761ce0f298027f3073842d44bb2e6a2be2924e99f2eae861bb1f801",
+  "guest_setup_client_sha256": "025f8171e4434dbb8a79a47606f1c8174bc085f3d249e648ffb78939818ee259",
+  "setup_plists": {
+    "ekey_16_sha256": "5d1f336a2307e9bef51601d47df3e3fa9570c3fd3060a569e2471f813e92c4af",
+    "ekey_17_sha256": "0599eef95e690f7e7966e0269cb92b660112d632916c2b16fcd4ccce30c560ae",
+    "relationship": "The decoded fields are identical except that ekey contains one additional 0x5a byte in the 17-byte variant."
+  },
+  "images": [
+    {
+      "profile": "avh18-z9150-1.08",
+      "official_zip_sha256": "082d3bac28b3f9b590f1409a780027ffede1c90f116011d20d4d1441142632ff",
+      "platform_sha256": "d181865325de186933cacfae90baf5e4303ffdd8bc3c2e36b8e9e49c4fa5334d",
+      "stock_ramdisk_sha256": "646d4a7b84935600ab3d3c57a6701294a6e8877b82d5ab0b72a61c4ae5400ac0",
+      "runs": [
+        {"ekey_bytes": 16, "guest_initrd_sha256": "df5f9550c93b8a37a67d8062bd941a3965fdb6ef6de3cb2bc221941c89bf11bd", "auth_status": 200, "setup_status": 200, "dio_pid_before": 963, "dio_pid_after": 963, "dio_tombstone_in_guest": true},
+        {"ekey_bytes": 17, "guest_initrd_sha256": "d87884bac3040a10b189a4d59b925e332cc231a4aa91b5c2690127941ec1d3d8", "auth_status": 200, "setup_status": 200, "dio_pid_before": 669, "dio_pid_after": 669, "dio_tombstone_in_guest": false}
+      ]
+    },
+    {
+      "profile": "avic18-z910-z710-1.06",
+      "official_zip_sha256": "dd6a603e362d0f0a83017f389cbacd9aead100570ffe50bc4821a63d7075e3fe",
+      "platform_sha256": "81350331f73b5cc17f5c8bff3cd337e52e49949150932c0159eca5b52b2113fb",
+      "stock_ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
+      "runs": [
+        {"ekey_bytes": 16, "guest_initrd_sha256": "e3cf13cfcfc46a5cda97ea370d2edf00b15b90346c8b6fd38399e9e8bad1a598", "auth_status": 200, "setup_status": 200, "dio_pid_before": 665, "dio_pid_after": 665, "dio_tombstone_in_guest": false},
+        {"ekey_bytes": 17, "guest_initrd_sha256": "6f9234540ce8519db35a0ce1072d3119fb1bed3fde9d16d3d188cdf11dfc1786", "auth_status": 200, "setup_status": 200, "dio_pid_before": 664, "dio_pid_after": 664, "dio_tombstone_in_guest": false}
+      ]
+    },
+    {
+      "profile": "avic19-z920-z720-1.07",
+      "official_zip_sha256": "2b3546b48dba97d6ddc86924593580ba9d14de49da2bc2a6bc5de3b60afe60aa",
+      "platform_sha256": "eac9a48710f14aaa9601b30f76105aa33b85c9e1cdb40bdc40133efc30c5c490",
+      "stock_ramdisk_sha256": "d70364fc2049a9ee80234419e3e0215f984fef59b71950b198cbd9275ed0f620",
+      "runs": [
+        {"ekey_bytes": 16, "guest_initrd_sha256": "a768160f612ad4115ff356e785dc184c62f7f941cd440ef71840c32037d60d0d", "auth_status": 200, "setup_status": 200, "dio_pid_before": 660, "dio_pid_after": 660, "dio_tombstone_in_guest": false},
+        {"ekey_bytes": 17, "guest_initrd_sha256": "456b005e8ddc429e3c64bc4113929c69a85e3590bf6eb226ef2f995bfae2736b", "auth_status": 200, "setup_status": 200, "dio_pid_before": 667, "dio_pid_after": 667, "dio_tombstone_in_guest": false}
+      ]
+    },
+    {
+      "profile": "avic20-z930-1.06",
+      "official_zip_sha256": "e21213eb534f54038b282ba41c836c6dd05f1de7086a8e85a054e9900d45da78",
+      "platform_sha256": "491f0c1a81002ab047121f8bfe24c2972c731cd603eaacf4ca5c8bc09130b7c7",
+      "stock_ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",
+      "runs": [
+        {"ekey_bytes": 16, "guest_initrd_sha256": "19c66173ae4f2596eb9d78144b905d969db049357e0c4002fcb77f96180a990e", "auth_status": 200, "setup_status": 200, "dio_pid_before": 666, "dio_pid_after": 666, "dio_tombstone_in_guest": false},
+        {"ekey_bytes": 17, "guest_initrd_sha256": "5d9cb82510e806addf2ea86ea8e7ac15d7801c373e8a43e57ca351f8ae630736", "auth_status": 200, "setup_status": 200, "dio_pid_before": 923, "dio_pid_after": 923, "dio_tombstone_in_guest": true}
+      ]
+    }
+  ],
+  "qemu_outcome": "Each of eight runs mounted its exact platform read-only, owned port 7000 in stock DIOPlayer, received auth and SETUP 200, completed without timeout, and kept the same DIO PID immediately before and after the request.",
+  "tombstone_note": "The AVH18 16-byte and AVIC20 17-byte guest data images contain a DIOPlayer tombstone. Their PID was unchanged across the measured request, but the saved result does not establish the tombstones' timing or cause.",
+  "regional_transfer": "AVH18 Z9100 European 1.08 and AVIC20 Zx30 European 1.06 packages match their tested images by exact ZIP member hashes. This transfers offline update-image evidence only, not installed or physical behavior.",
+  "not_proved": [
+    "a network-time AES stack write in these four individual guest images",
+    "real MFi chip or iPhone authentication",
+    "code execution, root or persistence on these models",
+    "physical receiver behavior or installed build identity",
+    "any result for encrypted Z/EVO firmware"
+  ]
+}

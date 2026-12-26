@@ -13,7 +13,7 @@ has passed physical checks.
 | **ARM proof, experimental** | DMH-A5650BT and SPH-DA77DAB `PIO_WS02_1.0.07/1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
 | **Update-derived ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.1.00`; SPH-DA77DAB `PIO_WS02_1.1.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.1.16` | Each exact official ZIP has a hash-pinned offline profile: a private modified Gemini update passes modeled checks and its recarved rootfs executes a harmless UID-0 boot marker in ARM/QEMU. Physical update acceptance and persistence are unproven. |
 | **ARM network stack write, synthetic MFi guest** | AVH-Z9200DAB/Z9250BT `1.07` by exact package identity | Stock AirPlay received auth and a 17-byte encrypted-key SETUP; GDB saw a byte change beyond its 16-byte stack output. A bounded 160-byte guest request reached the stock stack-canary failure call and restarted DIOPlayer. The tested Z9200DAB image used guest-only MFi I2C responses. No real-chip, code-execution, root or hardware result. |
-| **ARM RTSP OPTIONS response, synthetic guest** | AVH-Z9150BT/Z9100DAB/Z9100BT `1.08`; AVIC-Z910DAB/Z710DAB `1.06`; AVIC-Z920DAB/Z720DAB `1.07`; AVIC-Z930DAB and European AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB `1.06` | Four other exact platform images ran stock `DIOPlayer` and answered one loopback OPTIONS request with `RTSP/1.0 200 OK` in restricted ARM/QEMU after explicit guest-only inputs. Regional results transfer only by exact update-byte identity. No real phone handshake or root entry. |
+| **ARM SETUP accepted, synthetic MFi guest** | AVH-Z9150BT/Z9100DAB/Z9100BT `1.08`; AVIC-Z910DAB/Z710DAB `1.06`; AVIC-Z920DAB/Z720DAB `1.07`; AVIC-Z930DAB and European AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB `1.06` | Four other exact platform images returned `200` for auth and both 16/17-byte SETUP controls under guest-only MFi I2C responses. The network-time AES write has not been traced on these four images. No real phone handshake or root entry. |
 | **Firmware identified, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8550BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-DA97DAB, SPH-EVO64DAB, SPH-EVO93DAB, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`23MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
 The [platform support matrix](docs/platform-support.md) lists exact versions,
@@ -51,6 +51,9 @@ and service-health validation before becoming supported profiles.
   request. No phone session or root proof.
 - [AVH18/AVIC18 RTSP evidence](evidence/avh18-avic18-rtsp-options-guest.json):
   the two older exact ARM images answered the same bounded request.
+- [Four-image synthetic MFi SETUP controls](evidence/avh18-avic18-avic19-avic20-setup-guest.json):
+  eight paired runs accepted auth and 16/17-byte SETUP in their own exact
+  ARM images; network-time AES writes remain untraced on those models.
 - [AirPlay AES boundary lead](evidence/avh19-airplay-aes-boundary-guest.json):
   one exact stock library crosses a 16-byte output guard in a direct ARM
   guest call; network reachability and code execution remain unproved.

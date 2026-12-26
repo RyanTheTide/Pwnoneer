@@ -315,3 +315,11 @@ four-byte canary change, then stopped at the stock handler's
 `__stack_chk_fail` call. The client received no SETUP response and the
 guest DIO process restarted. This supports a network-triggered crash
 under synthetic MFi responses, not a code-execution or hardware result.
+
+We then ran the paired 16/17-byte auth and SETUP controls against the
+four other exact extractable platform images: [AVH18, AVIC18, AVIC19 and
+AVIC20](../evidence/avh18-avic18-avic19-avic20-setup-guest.json). All
+eight runs returned `200` for both methods under guest-only MFi I2C
+responses. This closes the accepted-route gate in each image. It leaves
+the network-time AES stack-write trace, real MFi authentication and any
+physical or root result open for those four images.

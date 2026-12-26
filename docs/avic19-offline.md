@@ -73,3 +73,12 @@ python3 experimental/avh19/full_init_guest.py \
   --guest-ios-status-shim guest-ios-ready.so \
   --guest-dio-trace-shim guest-dio-listener.so --guest-rtsp-options
 ```
+
+## Synthetic MFi SETUP controls
+
+On this **exact AVIC19** platform and ramdisk, stock AirPlay returned
+auth `200` and SETUP `200` for both 16-byte and 17-byte encrypted-key
+plists with guest-only MFi I2C responses. DIO's PID was unchanged across
+each request. [Paired results](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
+The image shares `libairplay.so` with AVH19, but no AVIC19 debugger trace
+of the network-time AES stack write or physical result has been measured.

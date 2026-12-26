@@ -94,3 +94,14 @@ Australian package.
 
 Camper variants and other regional builds remain separate candidates.
 No AVIC installer profile is published.
+
+## Synthetic MFi SETUP controls
+
+The exact Australian AVIC20 image and ramdisk returned auth `200` and
+SETUP `200` for 16-byte and 17-byte encrypted-key plists under guest-only
+MFi I2C responses. DIO's PID was unchanged across each request.
+[Paired results](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
+The European package identity transfers this offline image result to
+the four named non-camper models, without establishing their installed
+build or hardware behavior. No network-time AES write, real-chip
+authentication, code execution or root is proved on AVIC20.

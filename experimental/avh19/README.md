@@ -408,3 +408,11 @@ canary bytes. GDB observed them change and reached the stock
 restarted in QEMU. The debugger's attempted detach returned an error
 because the original process had exited. This is a guest-only detected
 crash, not return-address control, code execution or a physical test.
+
+The [four other exact-image control pairs](../../evidence/avh18-avic18-avic19-avic20-setup-guest.json)
+reuse the bounded 16/17-byte plists and synthetic MFi I2C model with
+their own profile, stock platform and ramdisk. AVH18/AVIC18 require the
+hash-pinned `avh18-avic18` IOSMgr shim. All eight runs returned `200`
+for auth and SETUP. Only AVH19 currently has the before/after network
+stack-write trace and canary-failure result; those conclusions do not
+transfer to a different model from a shared UI or library hash alone.

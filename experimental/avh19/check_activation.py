@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the AVH-Z9200DAB 1.07 DIO activation call chain offline.
+"""Verify an exact AVH18 or AVH19 DIO activation call chain offline.
 
 Input is the user-extracted stock libdioserver.so, never a bundled firmware
 file. This checks call sites in one exact binary; it does not activate CarPlay.
@@ -13,28 +13,48 @@ import subprocess
 from pathlib import Path
 
 
-EXPECTED_SHA256 = "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06"
 SMARTPHONE_SHA256 = "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2"
-CALLS = {
-    "wired_device_status_to_connect": (0x3054E, 0x2D808),
-    "wifi_device_status_to_connect": (0x30514, 0x2EA98),
-    "iap2_wrapper_to_ios_interface": (0x305D2, 0x20E04),
-    "wired_iap2_connect_to_start": (0x2D968, 0x2CDAC),
-    "wifi_iap2_connect_to_start": (0x2EB62, 0x2CDAC),
-    "start_to_certification": (0x2CE5C, 0x23F84),
-    "certification_to_airplay_client": (0x23FF2, 0x3B8A0),
-    "airplay_client_to_dio_init": (0x3BAEC, 0x21314),
+PROFILES = {
+    "avh18-z9150-1.08": {
+        "libdioserver_sha256": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
+        "calls": {
+            "wired_device_status_to_connect": (0x30546, 0x2D800),
+            "wifi_device_status_to_connect": (0x3050C, 0x2EA90),
+            "iap2_wrapper_to_ios_interface": (0x305CA, 0x20E04),
+            "wired_iap2_connect_to_start": (0x2D960, 0x2CDA4),
+            "wifi_iap2_connect_to_start": (0x2EB5A, 0x2CDA4),
+            "start_to_certification": (0x2CE54, 0x23F84),
+            "certification_to_airplay_client": (0x23FF2, 0x3B898),
+            "airplay_client_to_dio_init": (0x3BAE4, 0x21314),
+        },
+    },
+    "avh19-z9200-1.07": {
+        "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+        "calls": {
+            "wired_device_status_to_connect": (0x3054E, 0x2D808),
+            "wifi_device_status_to_connect": (0x30514, 0x2EA98),
+            "iap2_wrapper_to_ios_interface": (0x305D2, 0x20E04),
+            "wired_iap2_connect_to_start": (0x2D968, 0x2CDAC),
+            "wifi_iap2_connect_to_start": (0x2EB62, 0x2CDAC),
+            "start_to_certification": (0x2CE5C, 0x23F84),
+            "certification_to_airplay_client": (0x23FF2, 0x3B8A0),
+            "airplay_client_to_dio_init": (0x3BAEC, 0x21314),
+        },
+    },
 }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("libdioserver", type=Path)
+    parser.add_argument("--profile", choices=sorted(PROFILES),
+                        default="avh19-z9200-1.07")
     parser.add_argument("--smartphone-player", type=Path,
                         help="also verify the stock IOSMgr initialization call")
     args = parser.parse_args()
+    profile = PROFILES[args.profile]
     digest = hashlib.sha256(args.libdioserver.read_bytes()).hexdigest()
-    if digest != EXPECTED_SHA256:
+    if digest != profile["libdioserver_sha256"]:
         raise SystemExit(f"wrong libdioserver.so SHA-256: {digest}")
 
     disassembly = subprocess.run(
@@ -42,7 +62,7 @@ def main() -> None:
         check=True, capture_output=True, text=True,
     ).stdout
     verified = {}
-    for name, (site, target) in CALLS.items():
+    for name, (site, target) in profile["calls"].items():
         pattern = rf"(?m)^\s*{site:x}:.*\bblx?\s+{target:x}\s+<"
         if not re.search(pattern, disassembly):
             raise SystemExit(f"missing stock call: {name} at 0x{site:x}")
@@ -54,6 +74,7 @@ def main() -> None:
         raise SystemExit("missing stock certification readiness gate")
 
     result = {
+        "profile": args.profile,
         "libdioserver_sha256": digest,
         "verified_calls": verified,
         "certification_readiness_gate": {"site": "0x23faa", "early_return": "0x24016"},

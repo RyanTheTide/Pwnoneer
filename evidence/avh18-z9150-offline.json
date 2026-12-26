@@ -64,5 +64,50 @@
   "rtsp_listener_observed": false,
   "uid0_entry_proved": false,
   "physical_receiver_tested": false,
-  "limit": "Stock init and service registrations ran in isolated ARM/QEMU; no phone event, CarPlay session, root entry, persistence, or physical receiver compatibility proved."
+  "limit": "Stock init and service registrations ran in isolated ARM/QEMU; no phone event, CarPlay session, root entry, persistence, or physical receiver compatibility proved.",
+  "static_activation_chain": {
+    "profile": "avh18-z9150-1.08",
+    "libdioserver_sha256": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
+    "verified_calls": {
+      "wired_device_status_to_connect": {
+        "call_site": "0x30546",
+        "target": "0x2d800"
+      },
+      "wifi_device_status_to_connect": {
+        "call_site": "0x3050c",
+        "target": "0x2ea90"
+      },
+      "iap2_wrapper_to_ios_interface": {
+        "call_site": "0x305ca",
+        "target": "0x20e04"
+      },
+      "wired_iap2_connect_to_start": {
+        "call_site": "0x2d960",
+        "target": "0x2cda4"
+      },
+      "wifi_iap2_connect_to_start": {
+        "call_site": "0x2eb5a",
+        "target": "0x2cda4"
+      },
+      "start_to_certification": {
+        "call_site": "0x2ce54",
+        "target": "0x23f84"
+      },
+      "certification_to_airplay_client": {
+        "call_site": "0x23ff2",
+        "target": "0x3b898"
+      },
+      "airplay_client_to_dio_init": {
+        "call_site": "0x3bae4",
+        "target": "0x21314"
+      }
+    },
+    "certification_readiness_gate": {
+      "site": "0x23faa",
+      "early_return": "0x24016"
+    },
+    "runtime_activation_proved": false,
+    "smartphone_player_sha256": "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2",
+    "smartphone_iosmgr_init_call": "0x2bfc -> 0x2370"
+  }
 }

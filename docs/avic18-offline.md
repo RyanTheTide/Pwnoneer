@@ -23,6 +23,9 @@ byte-identical to the extracted AVH-Z9150BT 1.08 versions. That establishes
 component identity, not full filesystem identity or physical compatibility.
 The [evidence record](../evidence/avic18-z910-z710-offline.json) pins every
 hash and the guest result.
+Since `libdioserver.so` and `SMARTPHONEPlayer` match AVH18 byte for byte,
+the [AVH18 static activation call check](avh18-offline.md) covers these two
+AVIC18 components too. This does not prove the callback ran in either guest.
 
 The [exact-profile full-init ARM/QEMU guest](../experimental/avh19/full_init_guest.py)
 mounted this platform read-only and used the stock AVIC18 `init` binary

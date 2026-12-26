@@ -26,6 +26,9 @@ Do not place that ZIP or extracted vendor files in this repository.
 
    This checks the stock iAP2 callback path, readiness gate, and `dioInit`
    call. It does not establish that the path ran in QEMU.
+   For the AVH18/Z9150 image, add `--profile avh18-z9150-1.08` and use its
+   own extracted `libdioserver.so` and `SMARTPHONEPlayer`. The exact
+   AVIC18/Z910/Z710 package has those same two binary hashes.
 
 2. Supply a generic ARM kernel with its matching ARM modules, a static ARM
    BusyBox, and a Binder module built for **IPC protocol 7**. The tested

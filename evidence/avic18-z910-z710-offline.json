@@ -59,5 +59,12 @@
   "rtsp_listener_observed": false,
   "uid0_entry_proved": false,
   "physical_receiver_tested": false,
-  "limit": "Stock init and service registrations ran in isolated ARM/QEMU; no phone event, CarPlay session, root entry, persistence, or physical receiver compatibility proved."
+  "limit": "Stock init and service registrations ran in isolated ARM/QEMU; no phone event, CarPlay session, root entry, persistence, or physical receiver compatibility proved.",
+  "static_activation_chain": {
+    "source": "evidence/avh18-z9150-offline.json",
+    "reason": "the measured libdioserver.so and SMARTPHONEPlayer are byte-identical",
+    "libdioserver_sha256": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
+    "smartphone_player_sha256": "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2",
+    "runtime_activation_proved": false
+  }
 }

@@ -25,6 +25,14 @@ they have the same exported symbol-name sets as the AVH19 libraries but
 distinct internal bytes. The [component and guest hashes](../evidence/avh18-z9150-offline.json)
 pin this exact result. It is a separate profile, not an AVH19 alias.
 
+The [exact-binary activation checker](../experimental/avh19/check_activation.py)
+also verified eight AVH18 call sites: its Wi-Fi device-status callback
+reaches `onIAP2WifiConnectStatusChanged`, then `startMdnsAndDio`,
+`startDIOCertification`, `startAppleDio` and the imported `dioInit`.
+It verified the same readiness-byte early return at `0x23faa` as AVH19.
+The [call-site record](../evidence/avh18-z9150-offline.json) is static
+evidence only; no callback delivery or listener activation was observed.
+
 ## ARM/QEMU result
 
 The [full-init guest](../experimental/avh19/full_init_guest.py) used the

@@ -107,14 +107,21 @@ differ. The possible wrapped-key block at `0x200–0x2ff` is identical.
 Thus the older North American and Indian releases share one opaque
 program target across models; this does not identify its decryptor.
 For that pair, 216 exponent-3 header-signature hypotheses produced no
-modulus-sized factor (largest GCD nine bits). Full-header SHA-256/PKCS#1
-v1.5 exponent-65537 checks in both byte orders yielded one-bit GCDs.
+modulus-sized factor (largest GCD nine bits). A
+[12-case exponent-65537 check](../experimental/scan_md_rsa_endian.py)
+also tested MD5, SHA-1 and SHA-256 PKCS#1 v1.5 digest encodings with both
+signature and encoded-message integer byte orders over the full `0x100`
+header; its largest GCD was nine bits. The scanner's synthetic
+shared-key and independent-key controls pass.
 No key or plaintext was recovered.
 
 ```sh
 python3 experimental/compare_md_zip_file.py \
   DMH-WT7600NEX.zip DMH-WT7600NEX/DMH-WT7600NEX.avh \
   DMH-Z6350BT.avh
+python3 experimental/extract_direct_md_prefix.py DMH-WT7600NEX.zip wt-prefix-512.bin
+python3 experimental/extract_direct_md_prefix.py DMH-Z6350BT.avh z-prefix-512.bin
+python3 experimental/scan_md_rsa_endian.py wt-prefix-512.bin z-prefix-512.bin
 ```
 
 The official Indian 1.13 package from 2020 is also `20MD`/`KM837/XNGS`.

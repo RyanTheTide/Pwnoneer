@@ -67,6 +67,11 @@
     "exponent_3_cases": 216,
     "exponent_3_largest_gcd_bits": 9,
     "exponent_3_modulus_sized_candidates": 0,
+    "encoded_endian_scan_tool": "experimental/scan_md_rsa_endian.py",
+    "encoded_endian_scan_tool_sha256": "4ab37d1b696d247b64e067c11f6a366ec7ecac9373ab8f0d02a936ecbf6dece9",
+    "exponent_65537_md5_sha1_sha256_der_endian_cases": 12,
+    "exponent_65537_md5_sha1_sha256_der_endian_max_gcd_bits": 9,
+    "exponent_65537_md5_sha1_sha256_der_endian_modulus_candidates": 0,
     "exponent_65537_sha256_pkcs1_der_full_header_gcd_bits": {
       "big": 1,
       "little": 1

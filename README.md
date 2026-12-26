@@ -35,9 +35,10 @@ driver both on the USB and in NVM. It does not include Pioneer firmware or
 flash the bootloader, kernel, SDK, or application partitions. See
 [recovery and test limits](docs/install-notes.md) before using it.
 
-**Status:** the exploit, wrapper, and USB-free cold-boot root console were
-proved on the owner's hardware. This packaged fresh-stock installer has
-passed offline checks but has not yet been run end to end on a fresh unit.
+**Status:** the fresh-stock installer completed on the owner's installed
+Australian unit: temporary root, stock-driver backup, NVM install, cold
+boot, and password-protected UID-0 login. The spare also passed a cold
+boot with its USB removed. See the [hardware result](docs/evidence.md).
 
 ## Dump the firmware after root
 

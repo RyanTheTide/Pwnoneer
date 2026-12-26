@@ -65,10 +65,12 @@ The wrapper binary and its launcher were verified in two separate ARM
 guest boots. The same wrapper was installed on the owner's spare and
 verified after a software reboot and a full power cut with no USB attached.
 The CarPlay entry and predecessor USB stage were also proved against the
-owner's spare. This new **fresh-stock, single-command packaging flow has
-not yet been run end to end on a stock unit**. Its package checks, staged
-file layout, shell syntax, and byte-for-byte CarPlay payload were checked
-offline.
+owner's spare. The corrected fresh-stock installer then completed on the
+owner's installed Australian unit: temporary root, verified stock-driver
+backups, NVM wrapper install, cold-boot UID-0 login, and removal of the
+temporary USB password hash. The first attempt stopped before NVM writes
+because the host parsed the USB root path too strictly; the successful
+run used the corrected parser.
 
 The ZIP contains `restore_stock.sh` inside `persistence.tar.gz`, and the
 installer leaves the unmodified driver at
@@ -106,6 +108,10 @@ When the host reports `DUMP_COMPLETE`, move the USB to Linux and run
 verifier checks every image against its recorded hash and expected MTD
 size. A complete dump is 553,648,128 bytes across 50 images on the two
 owner units. NVM and userdata can contain personal information and
-credentials; keep the dump private. The demo has not yet been rerun through
-the packaged `--dump` command on a fresh unit, although the underlying
-receiver script pattern was used for both physical acquisitions.
+credentials; keep the dump private. The packaged `--dump` command ran on
+the installed unit after persistence was installed. The host console
+connection dropped during its final polling step, but the receiver wrote
+`DUMP_COMPLETE`, both manifests contained 25 entries, and
+`--verify-dump` independently checked all 50 images and 553,648,128 bytes.
+The host polling code now reconnects and resumes checking if its console
+connection drops; that reconnection branch has not yet needed a live run.

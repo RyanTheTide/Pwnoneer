@@ -15,6 +15,7 @@ have concrete outputs rather than just a story.
 | Full modeled guest chain | [QEMU USB-stage result](../evidence/qemu-usb-stage.json) | Stock reference server/plugin with explicit guest Sunplus product-check and MFi models. Virtual FAT32 and guest IP, not physical hardware. |
 | Installed AU root | [Redacted root shell result](../evidence/au-root-shell.json) and [USB readback](../evidence/au-root-readback.txt) | Physical root from CarPlay plus USB stage. This console was temporary and did not alter firmware partitions. |
 | Spare cold-boot root | [USB-free cold-boot readback](../evidence/spare-coldboot-no-usb.txt) | Password-gated port 23 returned after full power cut; `id` returned UID 0; NVM wrapper and stock companion hashes match. |
+| Installed AU end-to-end run | [Curated install and dump result](../evidence/installed-au-end-to-end-2026-12-26.json) | Fresh-stock install and cold-boot login passed. The owner separately reports a USB-free cold boot before the dump; that specific power cycle was not captured in the installer log. |
 
 On both owner units, 25 logical NAND images plus 25 images with out-of-band
 data were independently checked against receiver-generated SHA-256 and
@@ -23,12 +24,13 @@ images are private because `nvm` and `userdata` can contain keys, contacts,
 pairing data, and settings. The release contains no NAND image, original
 Pioneer driver, update package, MFi certificate, password, or device token.
 
-For the packaged dump demo, the verifier was run against the already
-acquired private spare backup and rechecked all 50 files and
-553,648,128 bytes. The included receiver script was transferred over the
-spare's authenticated console to volatile `/tmp`, hash-checked, passed
-`/bin/sh -n`, and removed without running `nanddump`. The new packaged
-`--dump` launch path has not yet been exercised on a receiver-attached USB.
+For the packaged dump demo, the verifier first rechecked the private spare
+backup. On the installed unit the packaged receiver script then completed
+both `nanddump` passes to USB and wrote `DUMP_COMPLETE`; the same verifier
+checked all 50 new images and 553,648,128 bytes. Its host console dropped
+near the end, so the original `--dump` process returned an error even
+though the receiver completed the dump. The polling reconnect path is
+fixed in the release candidate and has not yet been exercised live.
 
 The release wrapper is the self-authored `wrapper.so` inside
 [`persistence.tar.gz`](../persistence.tar.gz), SHA-256
@@ -36,5 +38,6 @@ The release wrapper is the self-authored `wrapper.so` inside
 Its C source is in [`bundle/wrapper.c`](../bundle/wrapper.c). It calls the
 unchanged stock driver from NVM and starts a password-gated console on the
 receiver's own hotspot. The [release installer](../install.py) is pinned to
-the exact stock driver and service hashes. The combined fresh-stock
-installer flow is not yet a physical end-to-end test result.
+the exact stock driver and service hashes. The corrected fresh-stock
+installer completed on the installed Australian unit; the active driver
+and stock companion hashes were also read back in the post-install dump.

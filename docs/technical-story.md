@@ -211,9 +211,21 @@ This is a Telnet-client-compatible `tcpsvd` service, not the stock
 password verifier in NVM, and sends the password in cleartext over that
 private Wi-Fi link. The release installer prompts for a new password,
 backs up the stock driver before replacement, asks for a cold boot, and
-checks the result. Its **fresh-stock all-in-one flow is still awaiting an
-end-to-end run**; the individual chain and boot wrapper were proved on the
-owner's two units.
+checks the result. The fresh-stock flow subsequently completed on the
+installed Australian unit. The first attempt exposed a host parser bug
+after temporary root and before any NVM write; the corrected run installed
+the wrapper, verified a cold-boot root login, and removed the temporary
+USB password hash. Ryan also reports a separate boot with the USB removed
+before running the NAND demo. That extra power cycle is owner observation,
+while the installer log itself records its cold boot with USB inserted.
+
+The bundled NAND demo then read all 25 partitions in both logical and
+OOB-inclusive form. A dropped host console session made the polling
+command report failure near the end, but the receiver wrote
+`DUMP_COMPLETE`; Neo independently verified all **50 images and
+553,648,128 bytes** against the USB manifests. The release fixes host
+polling to reconnect after that kind of drop. We have not needed to run
+the reconnect branch on hardware yet.
 
 ## What this unlocks, and what it does not
 

@@ -345,11 +345,18 @@ def dump_receiver(host: str, interface: str, files: dict[str, bytes]) -> None:
     ssid = wait_target(host, interface, 30)
     password = getpass.getpass("Root console password: ")
     sock = console(host, 23, password, timeout=8)
-    del password
+    def live(shell: str) -> str:
+        nonlocal sock
+        try:
+            return command(sock, shell)
+        except (OSError, ValueError):
+            sock.close()
+            print("Console connection dropped; reconnecting while the receiver dump continues.", flush=True)
+            sock = wait_console(host, 23, password, 20)
+            return command(sock, shell)
     try:
         roots = command(sock, "for d in /media/sd*; do [ -d \"$d\" ] && echo USBROOT_$d; done")
-        paths = [line.removeprefix("USBROOT_").strip() for line in roots.splitlines()
-                 if line.startswith("USBROOT_")]
+        paths = sorted(set(re.findall(r"USBROOT_(/media/sd[a-z][0-9]+)", roots)))
         if len(paths) != 1:
             raise ValueError("insert exactly one FAT32 USB stick into the receiver")
         usbdir = paths[0]
@@ -371,12 +378,12 @@ def dump_receiver(host: str, interface: str, files: dict[str, bytes]) -> None:
         deadline = time.monotonic() + 1200
         while time.monotonic() < deadline:
             time.sleep(10)
-            status = command(sock, f"if [ -f {root}/DONE ]; then echo DUMP_COMPLETE; elif [ -f {root}/PARTIAL ]; then echo DUMP_PARTIAL; elif [ ! -f {root}/run.log ] && [ -s /tmp/pioneer-dump-launch.log ]; then /bin/busybox cat /tmp/pioneer-dump-launch.log; echo DUMP_LAUNCH_FAILED; else /bin/busybox tail -n 2 {root}/run.log 2>/dev/null; fi")
+            status = live(f"if [ -f {root}/DONE ]; then echo DUMP_COMPLETE; elif [ -f {root}/PARTIAL ]; then echo DUMP_PARTIAL; elif [ ! -f {root}/run.log ] && [ -s /tmp/pioneer-dump-launch.log ]; then /bin/busybox cat /tmp/pioneer-dump-launch.log; echo DUMP_LAUNCH_FAILED; else /bin/busybox tail -n 2 {root}/run.log 2>/dev/null; fi")
             if "DUMP_COMPLETE" in status:
-                count = command(sock, f"/bin/busybox wc -l {root}/logical-sha256.txt {root}/with_oob-sha256.txt; /bin/busybox du -sh {root}")
+                count = live(f"/bin/busybox wc -l {root}/logical-sha256.txt {root}/with_oob-sha256.txt; /bin/busybox du -sh {root}")
                 if "50 total" not in count:
                     raise ValueError("dump marked complete but manifests have wrong line count")
-                command(sock, f"/bin/busybox rm -f {stage}.b64 {stage}.sh")
+                live(f"/bin/busybox rm -f {stage}.b64 {stage}.sh")
                 print("Receiver dump complete. Move the USB back to the computer, then run --verify-dump --usb MOUNT_PATH.")
                 return
             if "DUMP_PARTIAL" in status:
@@ -388,6 +395,7 @@ def dump_receiver(host: str, interface: str, files: dict[str, bytes]) -> None:
                 print(progress[-1], flush=True)
         raise TimeoutError("dump exceeded 20 minutes; it may still be running on the receiver")
     finally:
+        del password
         try:
             sock.sendall(b"exit\n")
         except OSError:
@@ -509,8 +517,8 @@ def main() -> None:
         print("CarPlay entry sent once; waiting for temporary authenticated root console.")
         sock = wait_console(args.host, 2323, password, 25)
         try:
-            found = command(sock, "for d in /media/sd* /mnt/sd*; do if [ -f \"$d/PIONEER_INSTALL_REQUEST\" ]; then echo USBROOT_$d; fi; done")
-            roots = [line.removeprefix("USBROOT_").strip() for line in found.splitlines() if line.startswith("USBROOT_")]
+            found = command(sock, "for d in /media/sd*; do if [ -f \"$d/PIONEER_INSTALL_REQUEST\" ]; then echo USBROOT_$d; fi; done")
+            roots = sorted(set(re.findall(r"USBROOT_(/media/sd[a-z][0-9]+)", found)))
             if len(roots) != 1:
                 raise ValueError("expected exactly one staged USB root")
             usbdir = roots[0]

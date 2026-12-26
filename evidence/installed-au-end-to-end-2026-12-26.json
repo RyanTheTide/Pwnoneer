@@ -1,0 +1,16 @@
+{
+  "target": "owner installed Australian DMH-A5450BT, PIO_WS01_3.0.04",
+  "fresh_stock_installer_result": "cold_boot_root_verified",
+  "temp_usb_hash_removed": true,
+  "stock_driver_backup_sha256": "c316fa6f27a55df0d821d334e054de8dd2b59b7f4825d10c1e9d1e57f628f074",
+  "active_wrapper_sha256": "39944f0460c9bbbdd11c364f7d9b0d4cc5086fdfc1f338f1b654744d5cfb10a0",
+  "receiver_dump_marker": "DUMP_COMPLETE",
+  "receiver_dump_passes": {
+    "logical": 25,
+    "with_oob": 25
+  },
+  "independently_verified_files": 50,
+  "independently_verified_bytes": 553648128,
+  "usb_free_cold_boot": "owner reported separate USB-free boot before dump; not in the installer log",
+  "host_dump_poll": "console connection dropped near completion; receiver finished and USB verifier passed"
+}

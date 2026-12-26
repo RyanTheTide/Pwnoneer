@@ -1,0 +1,23 @@
+{
+  "scope": "Cross-manufacturer TCC897x Android recovery-key candidates tested against Pioneer 20MD 2.01 headers",
+  "offline_only": true,
+  "third_party_source": "https://github.com/cantcs/HKG_Gen5W_ReverseEngineer/blob/main/cwm_tcc897x.img",
+  "third_party_image_sha256": "c594e2aecd7aba40d790744ca10b339dbfdd5a8adb609326afa20e874cc9a555",
+  "third_party_image_bytes": 10207232,
+  "extraction": "Android boot image with gzip-compressed CPIO ramdisk; read res/keys without executing the image",
+  "res_keys_sha256": "380b94c5150e076babc7dad04ecac6d5befbb57d9e3330af6f5a9c8f38fb0848",
+  "parsed_recovery_keys": [
+    {"modulus_bits": 2048, "modulus_sha256": "9be0d75bd0a4947485e874b0b8ca5be4cc938a3cb9b0594d724acaa75aa81ef7"},
+    {"modulus_bits": 2048, "modulus_sha256": "cb7115507aa65a51edb5ffa3623a3c9cc4e7df929a410841e9c6baaed520fe99"},
+    {"modulus_bits": 2048, "modulus_sha256": "0ceaac680404a16b5a04e8699643c178b91eecaac0b24edf72b9e08688e20aaa"}
+  ],
+  "pioneer_inputs": [
+    {"model": "DMH-WT7600NEX", "version": "2.01", "program_prefix_512_sha256": "0d3d2d9525b1bba06a123ad08beea94360e662df9fb9147d5eff3ffed20bd4fa"},
+    {"model": "DMH-Z6350BT", "version": "2.01", "program_prefix_512_sha256": "8f19d1f1f7c3cb80f8abc3d7bc3fe1d52c78f71999a4a190ddef8f819d5fc568"}
+  ],
+  "test": "For each modulus, apply RSA public operation with exponents 3 and 65537 to blocks 0x100 and 0x200 of both Pioneer headers, treating each block as big- and little-endian. Look for shared PKCS#1 type-1/type-2 padding or a PSS trailer in both results.",
+  "joint_padding_hits": 0,
+  "recovery_binary_20md_marker_found": false,
+  "conclusion": "No tested Android recovery key validated as the Pioneer 2.01 header or wrapped-key verifier. The shared TCC897x reference is not evidence of shared OEM update keys.",
+  "not_excluded": ["a Pioneer-specific key", "another exponent or signature encoding", "a key elsewhere in that platform", "an unrelated updater implementation"]
+}

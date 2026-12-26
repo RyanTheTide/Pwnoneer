@@ -494,6 +494,14 @@ recognizable gzip, ZIP or filesystem prefix at `0x200` or `0x300` in six
 rejects only those direct reuse/layout combinations; it does not establish
 the correct cipher or key for the MD family.
 
+A separate [cross-manufacturer TCC897x recovery-image check](../evidence/tcc897x-recovery-key-check.json)
+found three 2048-bit Android recovery keys in a public Hyundai/Kia image.
+None produced joint PKCS#1 padding or a PSS trailer from both Pioneer
+WT7600NEX/Z6350BT 2.01 headers under the tested exponents and byte
+orders. The recovery binary also had no `20MD` marker. The TCC897x
+string observed in a WT7600NEX component does not make another OEM's
+recovery keys Pioneer verifier keys.
+
 We also tested whether the differing `0x100–0x1ff` blocks themselves reveal
 a common public modulus. The [reproducible GMP check](../experimental/recover_md_public_modulus.py)
 computes the gcd of `signature^e − encoded_hash(header)` for model pairs.

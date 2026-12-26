@@ -22,6 +22,24 @@ named receivers. Their installed CarPlay binaries have not been obtained.
   lists wireless CarPlay for DA360DAB but no firmware download on its
   current product page.
 
+## Firmware-derived cross-check
+
+The [official Indian A5450BT WS01 3.0.04 update](https://pioneer-india.in/download-center/335/dmh-a5450bt-firmware-update/)
+has `CUST_PIO.BIN` SHA-256
+`c2f0dd75eacc3421c1bba6960c4be9f184476da43bca6496f903d4c4bb433af5`.
+In its extracted application tree, `libcarplay.so`, `libsettings.so` and
+`libcommon.so.1.0.0` each contain **all three** model identifiers:
+`DMH-W2700NEX`, `DMH-W2770NEX` and `SPH-DA360DAB`. Its bundled
+`carplay_config.xml` and iAP2 device-mode XML name `DMH-W2700NEX`.
+The [hash-pinned file inventory](../evidence/ws01-sibling-strings.json)
+records the exact bytes checked.
+
+These are shipped A5450BT *reference* files. Embedded strings and XML
+defaults can be shared across products or overridden at runtime. They do
+not prove that any retail W2700NEX/W2770NEX/DA360DAB has the identical
+CarPlay executable, supports the same entry payload, or shares the
+A5450BT writable boot path.
+
 The A5450BT `PIO_WS01_3.0.04` ARM/physical result cannot be transferred
 from a WS01 name or shared hardware alone. To advance either NEX model or
 DA360DAB, obtain an authorized exact firmware image or read-only installed

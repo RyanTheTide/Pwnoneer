@@ -1,0 +1,33 @@
+{
+  "reference": "official DMH-A5450BT PIO_WS01_3.0.04 Indian update, extracted offline",
+  "cust_pio_sha256": "c2f0dd75eacc3421c1bba6960c4be9f184476da43bca6496f903d4c4bb433af5",
+  "model_strings": ["DMH-W2700NEX", "DMH-W2770NEX", "SPH-DA360DAB"],
+  "files": [
+    {
+      "path": "spapp/siba/plugins/libcarplay.so",
+      "sha256": "5dcfe03b234fe9fbf21243662a7143306c5e6e19cee5d8cfc4707c8ca58e320a",
+      "contains_all_model_strings": true
+    },
+    {
+      "path": "spapp/siba/plugins/libsettings.so",
+      "sha256": "01ca94692898856cb6e081a34e3cc0c773fb401f3c0d0bf8572efcc9af7f0a9d",
+      "contains_all_model_strings": true
+    },
+    {
+      "path": "spapp/siba/lib/libcommon.so.1.0.0",
+      "sha256": "6dd0ac9f0cba736281825be3577bbaed60dbe7f49d05dd5864e2e06d4fdc9dbc",
+      "contains_all_model_strings": true
+    },
+    {
+      "path": "spapp/siba/etc/carplay_config.xml",
+      "sha256": "b46aefb3bfe63ac5e750438cfc4708009e638c3a41e272f873bc190cc74467d6",
+      "contains_model_strings": ["DMH-W2700NEX"]
+    },
+    {
+      "path": "spapp/siba/etc/iap2_device_mode_config.xml",
+      "sha256": "d00cf46a09061caf693572d7490ad2f45a61f30ad0d07b63e047f6d0d37077b4",
+      "contains_model_strings": ["DMH-W2700NEX"]
+    }
+  ],
+  "limit": "These strings are in an A5450BT update, not a retail W2700NEX/W2770NEX/DA360DAB binary readback. They establish shared-code lineage only."
+}

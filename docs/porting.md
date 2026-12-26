@@ -28,6 +28,8 @@ candidates from being mistaken for physical support.
 | Family | Evidence now | Missing for installation |
 | --- | --- | --- |
 | DMH-A5450BT WS01 3.0.04 | Physical root and cold-boot console | Already the released exact-build profile. Other regional builds need their own GOC/NVM checks. |
+| DMH-W2700NEX / DMH-W2770NEX | [Pioneer FCC lineage evidence](ws01-siblings.md): same hardware/software as each other; test build named `PIO_WS01_0.1.10` | An exact retail firmware image/readback, server/plugin hashes, ARM guest and physical storage gates. Do not infer A5450BT binary identity. |
+| SPH-DA360DAB | [Community WS01 platform lead](ws01-siblings.md) and official wireless CarPlay listing | Exact firmware image/readback and independent ARM/physical gates. |
 | DMH-A5650BT WS02 1.0.07/1.0.08 | Official binary matches; QEMU UID-0 command and stock GOC two-boot wrapper marker | Physical USB ingress, installed hash/NVM readback, reversible YAFFS2 boot and Bluetooth checks. |
 | SPH-DA77DAB WS02 1.0.07/1.0.08 | [Official image comparisons](../evidence/cross-model-firmware.json) match A5650BT at both versions, whose full ARM guests produced UID-0 markers | Physical model/version/ingress and persistence checks. Firmware identity transfers the offline proof, not physical compatibility. |
 | DMH-A5650BT WS02 1.1.00 | Same server, changed plugin; 16-byte key accepted, 17+ rejected in QEMU | A different entry finding. Existing oversized-key payload cannot be retargeted by gadget offsets. |

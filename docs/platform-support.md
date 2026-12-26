@@ -37,10 +37,13 @@ package analysis yet.
 | [DMH-W3000NEX](https://usa.pioneer/products/dmh-w3000nex) / [DMH-W3050NEX](https://usa.pioneer/collections/apple-car-play/products/dmh-w3050nex) | **Catalogued** | Pioneer lists wireless CarPlay and [WS02 1.1.08 updates](https://usa.pioneer/blogs/tech-tips/new-firmware-updates-releasing-shortly-dmh-w3050nex-dmh-w3000nex-dmh-2000nex). Exact package bytes have not been compared with the ARM guests. |
 | [DMH-SZ500](https://jpn.pioneer/ja/carrozzeria/car_av/displayaudio/dmh-sz500/) | **Catalogued** | Pioneer Japan lists wireless CarPlay and a [WS02 1.1.00 update](https://jpn.pioneer/ja/car/dl/dmh-sz500/). Exact package bytes have not been compared with the ARM guests. |
 | [SPH-OD880](https://pioneer-car.eu/sph-od880/sph-od880) | **Catalogued** | Wireless CarPlay is listed; no official firmware download is listed on its product page yet. |
-| [SPH-DA360DAB](https://pioneer-car.eu/sph-da360dab/sph-da360dab) | **Catalogued** | Wireless CarPlay is listed; no firmware download is listed on its current product page. |
+| [SPH-DA360DAB](https://pioneer-car.eu/sph-da360dab/sph-da360dab) | **Catalogued, WS01 community lead** | [Community platform inventory](ws01-siblings.md) groups it with A5450BT/W2700NEX, but no exact firmware image has been compared. |
+| [DMH-W2700NEX / DMH-W2770NEX](https://usa.pioneer/products/dmh-w2770nex) | **WS01 lineage identified** | [Pioneer FCC documents](ws01-siblings.md) report shared hardware/software for the pair and a `PIO_WS01_0.1.10` test build. No exact retail firmware image or ARM guest for these models. |
 
 The wired CarPlay [DMH-A4450BT](porting.md) is tracked separately because
 its USB transport is a different entry problem.
+The [WS01 sibling note](ws01-siblings.md) keeps hardware-lineage evidence
+separate from exact firmware proof.
 
 ## iDatalink models for the dashboard-data goal
 

@@ -320,6 +320,9 @@ We then ran the paired 16/17-byte auth and SETUP controls against the
 four other exact extractable platform images: [AVH18, AVIC18, AVIC19 and
 AVIC20](../evidence/avh18-avic18-avic19-avic20-setup-guest.json). All
 eight runs returned `200` for both methods under guest-only MFi I2C
-responses. This closes the accepted-route gate in each image. It leaves
-the network-time AES stack-write trace, real MFi authentication and any
-physical or root result open for those four images.
+responses. [Four separate GDB traces](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
+then recorded the length-17 stock decrypt call and an adjacent-byte
+change in each image. Thus all five extracted AVH/AVIC platforms now
+have an individually measured network-to-stack-write result under
+synthetic MFi responses. Only AVH19 has a canary-failure run; real MFi
+authentication, code execution, root and physical results remain open.

@@ -54,6 +54,11 @@ GUEST_LIFECYCLE_PROFILES = frozenset((
     "avh19-z9200-1.07", "avh19-z9250-1.07",
     "avic19-z920-z720-1.07", "avic20-z930-1.06", "avic20-eu-zx30-1.06",
 ))
+GUEST_DEBUG_PROFILES = frozenset((
+    "avh18-z9150-1.08", "avic18-z910-z710-1.06",
+    "avh19-z9200-1.07", "avic19-z920-z720-1.07",
+    "avic20-z930-1.06",
+))
 MODULES = ("virtio_mmio", "virtio_blk", "crc16", "crc32c_generic",
            "libcrc32c", "mbcache", "jbd2", "ext4", "e1000")
 
@@ -149,8 +154,8 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
         raise ValueError("guest SETUP plist requires the guest auth/setup client")
     if bool(guest_gdbserver) != bool(guest_gdb_lib_dir):
         raise ValueError("guest gdbserver and its ARM glibc directory are required together")
-    if guest_gdbserver and (not guest_setup_plist or profile_name != "avh19-z9200-1.07"):
-        raise ValueError("guest debugger is pinned to the exact AVH19 SETUP control")
+    if guest_gdbserver and (not guest_setup_plist or profile_name not in GUEST_DEBUG_PROFILES):
+        raise ValueError("guest debugger requires one of the exact tested SETUP profiles")
     if guest_aes_boundary_probe:
         if profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07"):
             raise ValueError("AES boundary probe is pinned to the exact tested AVH19 image")

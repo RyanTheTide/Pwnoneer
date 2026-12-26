@@ -78,5 +78,8 @@ The same paired guest-only MFi I2C controls ran on this **exact AVIC18**
 platform and ramdisk. Stock AirPlay returned auth `200` and SETUP `200`
 with both 16-byte and 17-byte encrypted keys; DIO's PID was unchanged
 across each request. [Hash-pinned results](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
-No network-time AES write, real-chip authentication, root or physical
-behavior is proved for either AVIC model.
+An [exact AVIC18 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
+then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and
+the byte at `sp+0x60` changing across the network call. Real-chip
+authentication, canary-failure behavior, root and physical behavior
+remain unproved for either AVIC model.

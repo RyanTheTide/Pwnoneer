@@ -80,5 +80,8 @@ On this **exact AVIC19** platform and ramdisk, stock AirPlay returned
 auth `200` and SETUP `200` for both 16-byte and 17-byte encrypted-key
 plists with guest-only MFi I2C responses. DIO's PID was unchanged across
 each request. [Paired results](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
-The image shares `libairplay.so` with AVH19, but no AVIC19 debugger trace
-of the network-time AES stack write or physical result has been measured.
+An [exact AVIC19 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
+then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and
+the byte at `sp+0x60` changing across the network call. Real-chip
+authentication, canary-failure behavior, code execution and physical
+receiver behavior remain unproved.

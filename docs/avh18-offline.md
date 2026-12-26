@@ -108,6 +108,9 @@ With this exact AVH18 platform and ramdisk, a guest-only MFi I2C model
 allowed stock AirPlay to return `200` for normal auth and for SETUP with
 both 16-byte and 17-byte encrypted keys. [Paired image evidence](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
 The DIO PID stayed the same across each request. This establishes the
-accepted network route under synthetic hardware conditions; no debugger
-trace of the AES stack write, real-chip session, code execution or
-receiver hardware result has been obtained for AVH18.
+accepted network route under synthetic hardware conditions. A separate
+[exact AVH18 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
+then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and the
+byte at `sp+0x60` changing across the network call. No real-chip
+session, canary-failure test, code execution or receiver hardware result
+has been obtained for AVH18.

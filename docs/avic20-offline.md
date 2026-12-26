@@ -104,4 +104,9 @@ MFi I2C responses. DIO's PID was unchanged across each request.
 The European package identity transfers this offline image result to
 the four named non-camper models, without establishing their installed
 build or hardware behavior. No network-time AES write, real-chip
-authentication, code execution or root is proved on AVIC20.
+authentication, code execution or root was proved by the paired controls.
+A separate [exact AVIC20 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
+then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and
+the byte at `sp+0x60` changing across the network call. Real-chip
+authentication, canary-failure behavior, code execution and root remain
+unproved on AVIC20.

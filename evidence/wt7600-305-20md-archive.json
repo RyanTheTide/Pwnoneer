@@ -1,0 +1,72 @@
+{
+  "scope": "Archived DMH-WT7600NEX 3.05 package and bounded 3.05 sibling-prefix comparison",
+  "offline_only": true,
+  "sources": {
+    "pioneer_305_instructions": "https://www.pioneerelectronics.ca/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/AV%20Receiver_Update_Instruction_OTA3.05.03-04-24.pdf",
+    "archive_index": "https://www.touslesdrivers.com/index.php?v_code=77807&v_langue=en&v_page=23",
+    "archive_mirror": "https://fichiers.touslesdrivers.com/77807/DMH-WT7600NEX.zip",
+    "archived_pioneer_url_from_redirect": "https://www.pioneerelectronics.com/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/DMH-WT7600NEX.zip",
+    "pioneer_url_current_behavior": "Redirects to the generic usa.pioneer site; the mirror supplied the measured archive",
+    "zdi_format_analysis": "https://www.thezdi.com/blog/2025/1/16/looking-at-the-attack-surfaces-of-the-pioneer-dmh-wt7600nex-ivi",
+    "zdi_305_update_advisory": "https://www.zerodayinitiative.com/advisories/ZDI-25-352/"
+  },
+  "wt7600_full_archive": {
+    "zip_bytes": 279878914,
+    "zip_sha256": "1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb",
+    "zip_crc_test_passed": true,
+    "sole_member": "DMH-WT7600NEX.avh",
+    "member_bytes": 279793584,
+    "member_sha256": "9ed4a3578e3da087ef9070ef5b890d9f362a154d9df0fcd84583930845d99437",
+    "magic": "20MD",
+    "model": "DMH-WT7600NEX",
+    "family": "KM950/XNUC",
+    "prefix_512_sha256": "6af1a0fad34386ab1f55f09922ba3541d41f567eb307df0dbf18c631c2cdff6c",
+    "header_0x000_0x100_sha256": "b7297deb17b106d36e377a724bb9f021ec544b43aa97f953bddb1c65b90bf995",
+    "block_0x100_0x200_sha256": "93d8e0b844933f1f8702420d4a90243997963f9898edef4d7465214e3b89a5ff",
+    "block_0x200_0x300_sha256": "177c7fd3693215e19f8beaf4a735590284c6d378fc8adb0c9d25d850bc6575e8",
+    "bytes_from_0x300_sha256": "6786e5722779a984f5d08a60d93f12a427d7163574489300da9b0db4fd1e3f15",
+    "first_payload_mib_entropy_bits_per_byte": 7.999794,
+    "whole_member_raw_marker_hits": {"ELF": 0, "SquashFS_hsqs": 0, "CPIO_070701": 0, "CarPlay": 0}
+  },
+  "sibling_prefixes": [
+    {
+      "model": "DMH-WT7600NEX",
+      "archive_mirror": "https://fichiers.touslesdrivers.com/77807/DMH-WT7600NEX.zip",
+      "first_4096_sha256": "22b10304893585d9c7954f761aa21342a89db75239056bc76b5f4bc0f3dce675",
+      "header_sha256": "b7297deb17b106d36e377a724bb9f021ec544b43aa97f953bddb1c65b90bf995",
+      "model_block_sha256": "93d8e0b844933f1f8702420d4a90243997963f9898edef4d7465214e3b89a5ff"
+    },
+    {
+      "model": "DMH-WT8600NEX",
+      "archive_mirror": "https://fichiers.touslesdrivers.com/77806/DMH-WT8600NEX.zip",
+      "first_4096_sha256": "490025af7303269f9254b8b97b3caf826987546a1741bd6f58513b5f32f4e36e",
+      "header_sha256": "c4b38a7e80b367771587a3b9629879c68b8198bed4a80ab7f3e5eef2a0550261",
+      "model_block_sha256": "94b879bc3a84b176215ac25277a4334faac9622fd472e1dde95ddf3d9ac50ecb"
+    },
+    {
+      "model": "DMH-WC6600NEX",
+      "archive_mirror": "https://fichiers.touslesdrivers.com/77802/DMH-WC6600NEX.zip",
+      "first_4096_sha256": "c356055e142c79c8889ea02117bc8e39f02414be49dad51babe618ddcf396292",
+      "header_sha256": "7168d7968f75ff53942303ab6164b46ddb7eb20c163f31f593ba3d544e22d50a",
+      "model_block_sha256": "d55609a47928edaf9c222916fb10e215069c09bf82a2077dea093b60a4ae4bec"
+    }
+  ],
+  "sibling_shared_prefix": {
+    "block_0x200_0x300_sha256": "177c7fd3693215e19f8beaf4a735590284c6d378fc8adb0c9d25d850bc6575e8",
+    "bytes_0x300_0x1000_sha256": "22ba3a8b8285d4186d2bf2e76843ad4a30ece4495413370cf8f019f492c9354f",
+    "limit": "Only the first 4096 uncompressed bytes of WT8600NEX and WC6600NEX were measured. Their complete payload identities and ZIP CRCs were not checked."
+  },
+  "rsa_hypothesis_checks": {
+    "inputs": "Three separately measured 512-byte model/header blocks",
+    "exponent_3": "36 MD5/SHA-1/SHA-256 digest-encoding and signature-byte-order cases; largest common GCD was 7 bits",
+    "exponent_65537": "SHA-256 PKCS#1 v1.5 DER in big and little signature byte order; both common GCDs were 1 bit",
+    "limit": "These negative conventional-encoding checks do not identify the actual signature scheme or decrypt any update."
+  },
+  "conclusion": "A complete CRC-valid archived 3.05 WT7600NEX package is now hash-pinned. It has the same broad 20MD block layout as the previously measured Australian 3.09 family, but different update blocks. Two other 3.05 model archives share the measured 0x200-0x1000 prefix only. No ARM executable was extracted.",
+  "not_proved": [
+    "full-byte identity across the three 3.05 model archives",
+    "a matching public key, AES key, or decrypted filesystem",
+    "the CVE-2025-5832 issue on WT8600NEX, WC6600NEX, or Australian Z/EVO models",
+    "an ARM/QEMU entry, UID-0 result, installer profile, or physical behavior"
+  ]
+}

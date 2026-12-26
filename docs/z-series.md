@@ -7,11 +7,12 @@ the separate, extractable `AVIC20` generation; its ARM RTSP response result
 and byte-identical [European Zx30 update package](avic20-offline.md)
 do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 
-## Official packages inspected
+## Vendor updates and archived package inspected
 
-| Model | Official package source | Firmware | Container | Local package SHA-256 |
+| Model | Package source | Firmware | Container | Local package SHA-256 |
 | --- | --- | --- | --- | --- |
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
+| DMH-WT7600NEX | [archived 3.05 mirror](https://www.touslesdrivers.com/index.php?v_code=77807&v_langue=en&v_page=23) and [Pioneer update instructions](https://www.pioneerelectronics.ca/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/AV%20Receiver_Update_Instruction_OTA3.05.03-04-24.pdf) | 3.05 | `DMH-WT7600NEX.avh`, `20MD`/`KM950/XNUC` | `1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
 | DMH-Z6350BT | [Pioneer India 1.13 download page](https://pioneer-india.in/download-center/297/dmh-z6350bt-firmware-update-ver-113/) | 1.13 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `fd23c549454e293de7037fa2ae0929a0a3142c1223d69e24358b4be99576d333` |
@@ -201,6 +202,18 @@ be applied to these files.
 
 The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT/EVO64DAB/EVO93DAB
 one analysis path.
+An [archived, CRC-valid WT7600NEX 3.05 ZIP](../evidence/wt7600-305-20md-archive.json)
+adds an exact older North American `20MD` input. Its 279,793,584-byte
+program is `KM950/XNUC`; the full ZIP and member are SHA-256 pinned.
+The first 4096 uncompressed bytes of archived WT8600NEX and WC6600NEX
+3.05 packages have different model headers and `0x100` blocks but match
+the WT7600NEX block at `0x200–0x2ff` and the sample at `0x300–0xfff`.
+Only the WT7600NEX ZIP was fully downloaded and CRC checked, so this
+does not establish complete sibling payload identity. The 3.05 update
+blocks differ from our Australian 3.09 samples. An exponent-3 matrix
+and a conventional exponent-65537 check on the three 3.05 model blocks
+did not recover a modulus-sized common factor. The exact 3.05 program
+still yields no plaintext ARM executable or QEMU entry proof.
 The 3.00 and 3.02 `24MD` groups each have shared program payloads.
 ZF8550BT `23MD` and EVO109DAB `24MD`/`KB122` are separate families. None
 has yet yielded ARM executables,
@@ -283,6 +296,15 @@ python3 experimental/extract_md_program_prefix.py EVO98_1.70.zip evo98-prefix.bi
 python3 experimental/extract_md_program_prefix.py EVO107_1.70.zip evo107-prefix.bin
 python3 experimental/scan_md_modulus_hypotheses.py \
   evo98-prefix.bin evo107-prefix.bin > evo170-hypotheses.json
+```
+
+For the direct North American `20MD` ZIP, the bounded extractor reads
+only its 512-byte program prefix. It reports the package hash and model
+without saving the vendor program into the repository:
+
+```sh
+python3 experimental/extract_direct_md_prefix.py \
+  DMH-WT7600NEX.zip wt7600-prefix.bin
 ```
 
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)

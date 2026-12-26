@@ -218,6 +218,12 @@ common factors, not a 2048-bit modulus. [Exact hypotheses and results](../eviden
 This rules out those **specific** signature conventions on these packages;
 it does not rule out RSA-PSS, a different signed range, another exponent,
 per-model keys, or a different purpose for the block.
+An [expanded exponent-3 check](../evidence/md-rsa-expanded.json) also covers
+MD5/SHA-1/SHA-256 with DER, raw digest, reversed raw digest, zero padding,
+and both signature byte orders on the `20MD` 3.09 and `24MD` 3.02 model
+pairs. All 72 cases produced GCDs of at most 6 bits, far below a 2048-bit
+modulus. The [tool](../experimental/recover_md_public_modulus.py) now exposes
+these encodings, with synthetic positive and wrong-encoding controls.
 
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer

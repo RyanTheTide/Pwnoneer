@@ -1,0 +1,630 @@
+{
+  "method": "GCD of signature^3 minus candidate encoding of digest(header[0:256])",
+  "expected_modulus_bits": 2048,
+  "groups": [
+    {
+      "name": "20MD 3.09",
+      "models": [
+        "DMH-Z6350BT",
+        "DMH-ZF9350BT"
+      ],
+      "member": null,
+      "cases": [
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 6,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        }
+      ],
+      "max_gcd_bits": 6,
+      "recovered_modulus": false,
+      "inputs": [
+        {
+          "model": "DMH-Z6350BT",
+          "avh_sha256": "bad83f0fe5389c882db99f44393572ce8ff0173832d987cd4d0e737f714f9353",
+          "official_zip": "https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip"
+        },
+        {
+          "model": "DMH-ZF9350BT",
+          "avh_sha256": "5b581a49f53d661af803870509c4922e3c18f8187192e40c9599c1758c13570a",
+          "official_zip": "https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip"
+        }
+      ]
+    },
+    {
+      "name": "24MD 3.02",
+      "models": [
+        "DMH-ZF7650BT",
+        "SPH-EVO98DAB"
+      ],
+      "member": "PROGRAM.DAT",
+      "cases": [
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 3,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 3,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 3,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "md5",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha1",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_der",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "pkcs1_raw_reversed",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_tail",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 6,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 4,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "raw_head",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 1,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "big",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        },
+        {
+          "hash": "sha256",
+          "encoding": "zero_raw",
+          "exponent": 3,
+          "signature_byteorder": "little",
+          "raw_gcd_bits": 2,
+          "modulus_sized_candidate": false
+        }
+      ],
+      "max_gcd_bits": 6,
+      "recovered_modulus": false,
+      "inputs": [
+        {
+          "model": "DMH-ZF7650BT",
+          "avh_sha256": "fa914d29befda9fc8d50ca934b22950262bf54d09d70e016fd47b7eb21bd95f6",
+          "official_zip": "https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip"
+        },
+        {
+          "model": "SPH-EVO98DAB",
+          "avh_sha256": "ac3f443923a70c3021b29333f28ec8e76ab98182ced23ed3bf05dd11b3a59b35",
+          "official_zip": "https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip"
+        }
+      ]
+    }
+  ]
+}

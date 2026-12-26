@@ -17,9 +17,12 @@ from pathlib import Path
 
 
 DER_PREFIX = {
+    "md5": bytes.fromhex("3020300c06082a864886f70d020505000410"),
     "sha1": bytes.fromhex("3021300906052b0e03021a05000414"),
     "sha256": bytes.fromhex("3031300d060960864801650304020105000420"),
 }
+ENCODINGS = ("pkcs1_der", "pkcs1_raw", "pkcs1_raw_reversed",
+             "raw_tail", "raw_head", "zero_raw")
 
 
 def signed_header(path: Path, member: str | None, rsa_bytes: int) -> tuple[bytes, bytes]:
@@ -36,13 +39,27 @@ def signed_header(path: Path, member: str | None, rsa_bytes: int) -> tuple[bytes
     return prefix[:256], prefix[256:]
 
 
-def encoded_digest(header: bytes, algorithm: str, rsa_bytes: int) -> int:
+def encoded_digest(header: bytes, algorithm: str, rsa_bytes: int,
+                   encoding: str = "pkcs1_der") -> int:
     digest = hashlib.new(algorithm, header).digest()
-    info = DER_PREFIX[algorithm] + digest
-    count = rsa_bytes - len(info) - 3
-    if count < 8:
-        raise ValueError("RSA width is too short for PKCS#1 v1.5 encoding")
-    return int.from_bytes(b"\x00\x01" + b"\xff" * count + b"\x00" + info, "big")
+    if encoding == "raw_tail":
+        result = digest.rjust(rsa_bytes, b"\0")
+    elif encoding == "raw_head":
+        result = digest.ljust(rsa_bytes, b"\0")
+    elif encoding == "zero_raw":
+        result = b"\0\x01" + b"\0" * (rsa_bytes - len(digest) - 2) + digest
+    elif encoding in ("pkcs1_der", "pkcs1_raw", "pkcs1_raw_reversed"):
+        info = DER_PREFIX[algorithm] + digest if encoding == "pkcs1_der" else (
+            digest[::-1] if encoding == "pkcs1_raw_reversed" else digest)
+        count = rsa_bytes - len(info) - 3
+        if count < 8:
+            raise ValueError("RSA width is too short for PKCS#1 v1.5 encoding")
+        result = b"\x00\x01" + b"\xff" * count + b"\x00" + info
+    else:
+        raise ValueError(f"unsupported digest encoding: {encoding}")
+    if len(result) != rsa_bytes:
+        raise ValueError("RSA width is too short for selected digest encoding")
+    return int.from_bytes(result, "big")
 
 
 class Gmp:
@@ -101,7 +118,8 @@ class GmpValue:
 
 
 def recover(paths: list[Path], member: str | None, algorithm: str,
-            exponent: int, rsa_bytes: int, byteorder: str) -> dict:
+            exponent: int, rsa_bytes: int, byteorder: str,
+            encoding: str = "pkcs1_der") -> dict:
     if len(paths) < 2:
         raise ValueError("at least two model-specific updates are required")
     library = Gmp()
@@ -111,7 +129,7 @@ def recover(paths: list[Path], member: str | None, algorithm: str,
         for path in paths:
             header, signature = signed_header(path, member, rsa_bytes)
             signed = int.from_bytes(signature, byteorder)
-            encoded = encoded_digest(header, algorithm, rsa_bytes)
+            encoded = encoded_digest(header, algorithm, rsa_bytes, encoding)
             base = library.new(signed)
             difference = library.new()
             expected = library.new(encoded)
@@ -138,7 +156,8 @@ def recover(paths: list[Path], member: str | None, algorithm: str,
                    modulus % factor == 0 and
                    (modulus // factor).bit_length() >= rsa_bytes * 8 - 8):
                 modulus //= factor
-        result = {"hash": algorithm, "exponent": exponent, "signature_byteorder": byteorder,
+        result = {"hash": algorithm, "encoding": encoding, "exponent": exponent,
+                  "signature_byteorder": byteorder,
                   "raw_gcd_bits": raw_bits, "candidate_modulus_bits": modulus.bit_length(),
                   "samples": samples,
                   "modulus_sized_candidate": rsa_bytes * 8 - 8 <= modulus.bit_length() <= rsa_bytes * 8}
@@ -146,7 +165,7 @@ def recover(paths: list[Path], member: str | None, algorithm: str,
             result["signature_relations_hold"] = all(
                 pow(int.from_bytes(signed_header(path, member, rsa_bytes)[1], byteorder), exponent,
                     modulus) == encoded_digest(signed_header(path, member, rsa_bytes)[0], algorithm,
-                                               rsa_bytes)
+                                               rsa_bytes, encoding)
                 for path in paths)
             result["candidate_modulus_hex"] = format(modulus, "x")
         return result
@@ -163,9 +182,11 @@ def main() -> None:
     parser.add_argument("--exponent", type=int, default=65537)
     parser.add_argument("--rsa-bytes", type=int, default=256)
     parser.add_argument("--byteorder", choices=("big", "little"), default="big")
+    parser.add_argument("--encoding", choices=ENCODINGS, default="pkcs1_der")
     args = parser.parse_args()
     print(json.dumps(recover(args.updates, args.member, args.hash,
-                             args.exponent, args.rsa_bytes, args.byteorder), indent=2))
+                             args.exponent, args.rsa_bytes, args.byteorder,
+                             args.encoding), indent=2))
 
 
 if __name__ == "__main__":

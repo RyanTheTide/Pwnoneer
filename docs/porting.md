@@ -1,0 +1,38 @@
+# Porting Pwnoneer across receivers
+
+The same Pioneer UI does not establish the same CarPlay binary, network
+entry, or boot loader. A model becomes an installer target only after four
+independent profiles are measured:
+
+| Profile | Required evidence | Current example |
+| --- | --- | --- |
+| **Transport** | A benign connection and exact listener identity. Keep Wi-Fi RTSP and wired USB/iAP2/NCM as separate adapters. | A5450BT: receiver hotspot TCP 7000. A4450BT: wired-only; its USB session is not mapped. |
+| **Entry binary** | Exact installed server/plugin hashes, normal authentication and 16-byte SETUP, matched fault/control in an isolated guest, target-specific continuation. | A5450BT WS01 physical. A5650BT WS02 1.0.07/08 QEMU only; 1.1.00 rejects this key path. |
+| **Stage** | Proven removable-media or network file path, authenticated temporary console, expected UID. | A5450BT `/media/sd*/proof.sh`. Do not infer this path for another model. |
+| **Persistence** | Stock writable loader path, original driver size/hash/ABI/exports, two verified backups, reversible marker, two cold boots and service-health checks. | A5450BT physical. A5650BT 1.0.08 stock `gocsdk` two-boot QEMU marker only. |
+
+The installer should resolve these profiles from **exact evidence**, never
+from a model-name prefix or visual similarity. Before an NVM write it must
+pin the installed SoC version, server/plugin/GOC hashes, original driver
+hash and size, writable mount, and recovery copy. A profile may advertise
+`research`, `offline-entry`, `offline-persistence`, or `physical-install`;
+only the last may enable installation.
+
+## Candidate matrix
+
+| Family | Evidence now | Missing for installation |
+| --- | --- | --- |
+| DMH-A5450BT WS01 3.0.04 | Physical root and cold-boot console | Already the released exact-build profile. Other regional builds need their own GOC/NVM checks. |
+| DMH-A5650BT WS02 1.0.07/1.0.08 | Official binary matches; QEMU UID-0 command and stock GOC two-boot wrapper marker | Physical USB ingress, installed hash/NVM readback, reversible YAFFS2 boot and Bluetooth checks. |
+| DMH-A5650BT WS02 1.1.00 | Same server, changed plugin; 16-byte key accepted, 17+ rejected in QEMU | A different entry finding. Existing oversized-key payload cannot be retargeted by gadget offsets. |
+| DMH-A4450BT SC01-220516 | [Official AU product](https://www.pioneer.com.au/shop/car/multimedia-receivers/av-receivers/dmh-a4450bt/) says wired CarPlay/no Wi-Fi; [official update](https://www.pioneer.com.au/wp-content/uploads/2022/09/DMH-A4450BT-update-26.09.22.zip) has SC01 header | Extract and hash its CarPlay code, map USB iAP2/NCM and listener, then investigate an exact entry and boot path. |
+| DMH-AP6650BT WS05 3.1.16 | [Pioneer AU update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/12/DMH-AP6650BT-Firmware-Update-Instructions-Ver.-3.1.16.pdf) identify WS05 | Firmware binary comparison, transport, and persistence study. Price and UI are not code identity. |
+
+Wired CarPlay can carry IP over USB after iAP2 negotiation, but that does
+not turn an ordinary USB host port into the A5450BT hotspot. The wired
+adapter needs its own USB role, interface, address, and authentication
+evidence before a generic RTSP client can use it. The A4450BT is therefore
+a plausible *port*, not an easy `--interface` switch.
+
+This matrix is a research gate, not a compatibility claim for the listed
+candidate models.

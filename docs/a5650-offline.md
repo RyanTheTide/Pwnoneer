@@ -51,6 +51,17 @@ also returned 200 with 384 bytes. This is unchanged input acceptance, with
 no observed crash or code execution. It does not bypass the newer `ekey`
 length gate or demonstrate a vulnerability.
 
+The [published AirBorne analysis](https://www.oligo.security/blog/airborne)
+describes a `/getProperty` plist type-confusion route in other AirPlay
+implementations. Matched fresh 1.1.00 guests returned 404 to both a
+dictionary and an array on `POST /getProperty`; the listener stayed live.
+The plugin's actual `POST /command` route returned 454 for a dictionary
+without an active session and 400 for a top-level array, again with a live
+listener. These controls do not show that the published type-confusion
+route is reachable in this Pioneer build or that `/command` accepts a
+non-dictionary root object. They do not assess commands within an active
+CarPlay session.
+
 ## GOC persistence gate
 
 In official 1.0.08, the embedded stock GOC driver is a

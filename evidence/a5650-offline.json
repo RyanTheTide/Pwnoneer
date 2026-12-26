@@ -28,6 +28,13 @@
     "setup_ekey16_eiv192_status": 200,
     "setup_ekey16_eiv384_status": 200,
     "setup_ekey16_eiv384_followup_options_status": 200,
+    "plist_route_controls": {
+      "post_getProperty_dictionary_status": 404,
+      "post_getProperty_array_status": 404,
+      "post_command_dictionary_status": 454,
+      "post_command_array_status": 400,
+      "followup_options_status_for_all": 200
+    },
     "stock_server_marker_absent": true
   },
   "physical_a5650_root_or_persistence_verified": false

@@ -1,0 +1,23 @@
+{
+  "scope": "static diff of extracted stock ARM libcarplay_plugin.so plus matched isolated ARM/QEMU SETUP controls",
+  "old": {
+    "models": ["DMH-A5650BT 1.0.07", "DMH-A5650BT 1.0.08", "SPH-DA77DAB 1.0.07", "SPH-DA77DAB 1.0.08"],
+    "plugin_sha256": "457bf51635ede5394c26f96dad12559f4db8e09fcdd8fd367941aeb6442d35c7",
+    "key_length_load": "0xe790: ldr r2, [sp, #92]",
+    "decrypt_call": "0xe794: bl 0x56840",
+    "observed_16_byte_setup_status": 200,
+    "observed_oversized_key_result": "UID-0 marker in full ARM guest"
+  },
+  "new": {
+    "models": ["DMH-A5650BT 1.1.00", "DMH-AP6650BT 3.1.16", "SPH-PF97BT 3.1.16"],
+    "plugin_sha256": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+    "key_length_load": "0xe9ca: ldr r3, [sp, #92]",
+    "key_length_check": "0xe9cc: cmp r3, #16",
+    "mismatch_branch": "0xe9ce: beq 0xe9d4; mismatch flows to error path",
+    "validated_length_to_decrypt": "0xe9de: mov r2, r6; 0xe9e0: bl 0x56e40",
+    "observed_16_byte_setup_status": 200,
+    "observed_17_byte_setup_status": 466,
+    "observed_oversized_key_result": "RTSP 466; UID-0 marker absent; listener responsive"
+  },
+  "limits": "This identifies the blocked ekey path only; it does not establish that other fields or protocol routes are safe."
+}

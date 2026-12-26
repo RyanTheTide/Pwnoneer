@@ -18,6 +18,11 @@ A5650BT. A separate fresh full-userspace QEMU boot used them to call
 stock `system()` with a harmless `id` marker. This is **offline root
 command execution**, not physical AP6650BT access.
 
+The 3.1.16 plugin is byte-identical to A5650BT 1.1.00. Its
+[ARM instruction gate](../evidence/gemini-key-gate.json) checks that the
+retrieved SETUP key length equals 16 before decryption; the 3.0.07
+root-command path requires a longer key and does not cross this gate.
+
 Pioneer Europe's [SPH-PF97BT 3.0.07 update](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip)
 contains a byte-identical `CUST_PIO.BIN` (SHA-256
 `0d9dfedfd8c675e0932a27bf015e76ed1ffc88890020062f5ccf75467d969ddd`).

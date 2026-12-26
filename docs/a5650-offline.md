@@ -34,6 +34,16 @@ RTSP 466 while the listener stayed live. The 1.0.07/1.0.08 oversized-key
 method is therefore **not** a 1.1.00 method. This observed gate does not
 prove the newer firmware has no other vulnerabilities.
 
+The exact gate is now located in the extracted ARM plugin. In 1.0.08,
+`AirPlayReceiverServerControl` loads the supplied key length into `r2`
+at `0xe790` and calls the decrypt routine at `0xe794` without a preceding
+16-byte equality check on that length. In 1.1.00, it loads the key length
+at `0xe9ca`, compares it with 16 at `0xe9cc`, branches away on mismatch,
+then uses the validated 16-byte value for the decrypt call at `0xe9e0`.
+This matches the guest's 16-byte success and 17-byte RTSP 466 response.
+The newer plugin is byte-identical to AP6650BT 3.1.16, so this instruction
+gate is shared by those exact builds. [Curated gate evidence](../evidence/gemini-key-gate.json).
+
 An additional isolated comparison held `ekey` at 16 bytes and varied the
 `eiv` plist field. The 1.1.00 guest returned SETUP 200 for 17-, 192-, and
 384-byte `eiv` values and remained responsive to OPTIONS; the 1.0.08 guest

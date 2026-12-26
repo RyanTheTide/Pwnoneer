@@ -26,7 +26,8 @@ only the last may enable installation.
 | DMH-A5650BT WS02 1.0.07/1.0.08 | Official binary matches; QEMU UID-0 command and stock GOC two-boot wrapper marker | Physical USB ingress, installed hash/NVM readback, reversible YAFFS2 boot and Bluetooth checks. |
 | DMH-A5650BT WS02 1.1.00 | Same server, changed plugin; 16-byte key accepted, 17+ rejected in QEMU | A different entry finding. Existing oversized-key payload cannot be retargeted by gadget offsets. |
 | DMH-A4450BT SC01-220516 | [Official AU product](https://www.pioneer.com.au/shop/car/multimedia-receivers/av-receivers/dmh-a4450bt/) says wired CarPlay/no Wi-Fi; [official update](https://www.pioneer.com.au/wp-content/uploads/2022/09/DMH-A4450BT-update-26.09.22.zip) has SC01 header | Extract and hash its CarPlay code, map USB iAP2/NCM and listener, then investigate an exact entry and boot path. |
-| DMH-AP6650BT WS05 3.1.16 | [Pioneer AU update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/12/DMH-AP6650BT-Firmware-Update-Instructions-Ver.-3.1.16.pdf) identify WS05 | Firmware binary comparison, transport, and persistence study. Price and UI are not code identity. |
+| DMH-AP6650BT WS05 3.0.07 | [Offline matrix](ap6650-offline.md): QEMU UID-0 command and stock GOC two-boot marker | Exact physical version/hash, USB stage, NAND backup, YAFFS2 and service-health checks. |
+| DMH-AP6650BT WS05 3.1.00–3.1.16 | Newer plugin; full 3.1.16 guest rejects 17-byte key with 466 | A different entry finding. Older gadget addresses do not bypass the ingress gate. |
 
 Wired CarPlay can carry IP over USB after iAP2 negotiation, but that does
 not turn an ordinary USB host port into the A5450BT hotspot. The wired

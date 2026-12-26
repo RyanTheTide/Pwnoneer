@@ -1,0 +1,19 @@
+{
+  "scope": "official Australian AP6650BT WS05 firmware in isolated ARM/QEMU guests",
+  "carplay_server_sha256_all_examined_versions": "a94409589b05bac45757bb3ab327bf96315093855feba8b8a92347b627cd0de5",
+  "firmware_3_0_07": {
+    "plugin_sha256": "4cb36f5db18f0fbe777bafdd439cc2623e9aa25c03438ea4525d5e2101b32645",
+    "normal_setup_16_status": 200,
+    "selected_fault_addresses": ["0x4b4b4b4a", "0x4d4d4d4c"],
+    "stock_server_marker": "uid=0(root) gid=0(root)",
+    "stock_gocsdk_guest_boot_marker_lines": [1, 2]
+  },
+  "firmware_3_1_00_through_3_1_16": {
+    "plugin_sha256": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+    "full_guest_tested_version": "3.1.16",
+    "setup_16_status": 200,
+    "setup_17_status": 466,
+    "listener_alive_after_17": true
+  },
+  "physical_ap6650_root_or_persistence_verified": false
+}

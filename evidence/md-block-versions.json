@@ -1,0 +1,54 @@
+{
+  "description": "Offset 0x200–0x2ff changes between measured update releases; its cryptographic role is unverified.",
+  "releases": [
+    {
+      "model": "SPH-EVO93DAB",
+      "version": "3.08",
+      "magic": "20MD",
+      "official_zip_sha256": "e2df6a580b47d2e5987f6cb73b302603559d772aca5d28fc5c4c8737813d4dfe",
+      "block_sha256_200_300": "d35be241176745f8cdc1f6a5b7801b7f8ac21f6b08ab1d1bfa101c63e88a51d3",
+      "tail_sha256_from_512": "9df0df25025e31e921d730ff7b07163763d201e0af42b0a938223a830f5e164e"
+    },
+    {
+      "model": "SPH-EVO93DAB",
+      "version": "3.09",
+      "magic": "20MD",
+      "official_zip_sha256": "a49004e98654c126bf6b9f8d035bc2affa7c2e2976baec56daa9f99651e935b3",
+      "block_sha256_200_300": "9035a3688993f2bb6aff28a1abd634738e03509900db201668f339b1a00b269d",
+      "tail_sha256_from_512": "d02d247b8347010d04d2d08626b7d5104aea4deaeddf92b544d740d73ed3fd17"
+    },
+    {
+      "model": "DMH-ZF7650BT/XNES",
+      "version": "3.00",
+      "magic": "24MD",
+      "official_zip_sha256": "0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759",
+      "block_sha256_200_300": "3faa0bb0eb7f91396936564273a70ed4014fc51627a547ee9c77e053d3e2115f",
+      "tail_sha256_from_512": "ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97"
+    },
+    {
+      "model": "DMH-ZF7650BT/XNES",
+      "version": "3.02",
+      "magic": "24MD",
+      "official_zip_sha256": "61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50",
+      "block_sha256_200_300": "0f62f13a33e07d7b4a6e3b48b3ceeeff43f3b111abc53bd56c21237a6cc278a0",
+      "tail_sha256_from_512": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a"
+    },
+    {
+      "model": "DMH-ZF8550BT",
+      "version": "2.00",
+      "magic": "23MD",
+      "official_zip_sha256": "2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8",
+      "block_sha256_200_300": "0070915123bb5243bf594c6ca21b89ba1a5518f5bb26f4c8e187e8ec84fc30da",
+      "tail_sha256_from_512": "12e9707f09a440829d91257e58702c05ff4722915099c879230071574cdf8e40"
+    },
+    {
+      "model": "SPH-EVO109DAB/XNEU",
+      "version": "1.03",
+      "magic": "24MD",
+      "official_zip_sha256": "498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9",
+      "block_sha256_200_300": "453cee996d5581ca5c774b31e9debd21ec7b453e9e69c0dee5e8ae17d50ae1de",
+      "tail_sha256_from_512": "062b78d12132f9500037c7cdcf7fd1868069f94179140621dfbe7ddcf3064e21"
+    }
+  ],
+  "rsa_aes_layout_verified": false
+}

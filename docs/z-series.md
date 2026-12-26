@@ -185,6 +185,15 @@ all bytes from `0x200` as ciphertext was unjustified: that range may hold
 the second RSA block. Clean extraction still needs this family's updater
 implementation, a matched device image, or a verified decryption path.
 
+The [release-by-release block check](../evidence/md-block-versions.json)
+shows that `0x200–0x2ff` is shared by models with identical program tails,
+but changes between EVO93 3.08/3.09 and ZF7650BT 3.00/3.02. The distinct
+ZF8550BT `23MD` and EVO109DAB `24MD` releases have distinct blocks too.
+That is compatible with a per-update wrapped AES key, but byte comparison
+alone cannot prove its contents or the cipher. It narrows the next test to
+recovering a matching updater verifier/public key, then checking the first
+decrypted bytes against the gzip header described by ZDI.
+
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer
 support for delivery on physical media; it does not list a downloadable

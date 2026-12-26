@@ -318,9 +318,13 @@ variants, so their status remains a measured prefix match.
 
 The newer [PxLink 1.0.15 app sample](../evidence/pxlink-firmware-lead.json)
 lists EVO109DAB/EVO107DAB/EVO98DAB/ZF7650BT among its supported
-receivers and contains a distinct firmware-distribution API path. That
-is a lead for discovering the current `24MD` updates; no API response
-or decrypted bytes were obtained from it.
+receivers and contains a distinct firmware-distribution API path.
+A [Dart 3.11 AOT analysis](../evidence/pxlink-fw-aot-1015.json) located
+the firmware repository and JSON parsers in the exact Android library.
+The distribution parser reads a download URL, file hash, size, release
+time and note. The request and authentication context remain incomplete;
+bounded unauthenticated reads returned no manifest. No PxLink update or
+decrypted bytes were obtained.
 The public `firmware.pofmobilethings.com/24midda/version/SummaryInfo.json`
 path returned S3 `AccessDenied` on 2026-12-26 when checked alongside the
 working `20AVH` and `23MID-DA` indexes. That path is not a verified `24MD` index; PxLink's

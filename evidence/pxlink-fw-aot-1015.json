@@ -1,0 +1,44 @@
+{
+  "scope": "PxLink Android 1.0.15 firmware-distribution AOT code, with bounded unauthenticated endpoint checks",
+  "source": "Pioneer PxLink Android application, as identified in evidence/pxlink-firmware-lead.json",
+  "libapp_sha256": "415b8a454195575551edd6b2d7861944a403e2491d0facdb99a85bae3de9b10b",
+  "analyzer": {
+    "name": "unflutter",
+    "repository": "https://github.com/zboralski/unflutter",
+    "commit": "dbbc2c3c3d898d0726a29da875fb0cf084e21710",
+    "command": "unflutter PxLink-libapp.so --all --out pxlink-unflutter-all",
+    "dart_version_detected": "3.11.0",
+    "function_count": 38297
+  },
+  "firmware_functions": [
+    {"name": "ApiClient.getUrlPath", "pc": "0x7d1b8c", "firmware_path_reference_pc": "0x7d1ce4", "firmware_path": "/fw/v1/fw-distributions/find"},
+    {"name": "FirmwareUpdateRepository.getFirmwareUpdateInfo", "pc": "0x85751c"},
+    {"name": "_$FirmwareUpdateInfoRequestViewObjectToJson", "pc": "0x85759c"},
+    {"name": "_$FirmwareUpdateInfoResponseViewObjectFromJson", "pc": "0x8560d0"},
+    {"name": "_$FirmwareUpdateInfoResponseViewObjectToJson", "pc": "0x84b828"},
+    {"name": "_$FirmwareUpdateDistributionViewObjectFromJson", "pc": "0x856314"}
+  ],
+  "directly_resolved_string_references": {
+    "repository": ["area_type"],
+    "request_json": ["device_serial", "previous_fw_type"],
+    "response_json": ["fw_version", "fw_type"],
+    "distribution_json": ["download_url", "file_hash", "file_size", "release_datetime", "release_note"]
+  },
+  "additional_static_leads": [
+    "The compiled app contains api.pxlink.pgs.pioneer as a hostname, but the precise firmware request URL and headers were not reconstructed.",
+    "A FirmwareTargetsViewObject serializer and a request-object targets getter are present; their full schema was not established."
+  ],
+  "bounded_network_observation": {
+    "date_utc": "2026-12-26",
+    "app_host_path_get": "200 text/html, same HTML as the app host root rather than a firmware manifest",
+    "api_host_path_get": "404 empty response",
+    "api_host_path_post_without_app_context": "404 empty response",
+    "app_credentials_used": false,
+    "firmware_manifest_obtained": false
+  },
+  "not_proven": [
+    "a public firmware API or complete authenticated request schema",
+    "downloaded PxLink update bytes or decryption",
+    "an executable 24MD program, ARM entry, physical behavior or installer support"
+  ]
+}

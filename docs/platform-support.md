@@ -138,7 +138,9 @@ the vehicle cluster.
 Pioneer's [PxLink app listing](https://play.google.com/store/apps/details?id=jp.pioneer.pxlink.prod)
 also names all four pictured models and advertises firmware updates. A
 [static app check](../evidence/pxlink-firmware-lead.json) found its firmware
-distribution API path, but no update response, decrypted program or
+distribution API path; [AOT analysis](../evidence/pxlink-fw-aot-1015.json)
+also recovered distribution response fields including URL, hash and size.
+No update response, decrypted program or
 CarPlay-to-Maestro field was observed.
 
 Pioneer also lists Maestro compatibility for the US

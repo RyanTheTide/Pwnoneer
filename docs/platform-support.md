@@ -28,6 +28,7 @@ package analysis yet.
 | DMH-Z6350BT `2.01` | **Firmware identified** | [Older Indian `20MD` image](z-series.md) is already opaque; no raw ARM executable was found. |
 | DMH-Z6350BT `1.13` | **Firmware identified** | [2020 Indian `20MD` image](z-series.md) is opaque too; no valid raw ARM executable was found. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB `3.02` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md); system payloads differ. No extracted ARM executable yet. |
+| [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) `2.00` | **Firmware identified** | [Distinct `23MD`/`KB045/XNGS` update](z-series.md); no extracted ARM executable yet. |
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT `3.00` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md) across three official Latin American packages. No extracted ARM executable yet. |
 | [SPH-EVO109DAB](https://pioneer-car.eu/sph-evo109dab/sph-evo109dab) `1.03` | **Firmware identified** | [Distinct `KB122/XNEU` `24MD` update](z-series.md) with a 289 MB program. No extracted ARM executable yet. |
 | [DMH-AP8850BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-ap8850bt/) | **Catalogued** | Wireless CarPlay is listed; no exact update package has been analyzed. |
@@ -40,7 +41,7 @@ its USB transport is a different entry problem.
 
 ## iDatalink models for the dashboard-data goal
 
-The four Australian models below are all in the matrix above. Pioneer lists
+The five Australian models below are all in the matrix above. Pioneer lists
 **Secondary Display Support** through a separately sold iDatalink Maestro
 module in a compatible vehicle:
 
@@ -50,6 +51,7 @@ module in a compatible vehicle:
 | [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 3.02 | RR or RR2 |
 | [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 3.02 | RR or RR2 |
 | [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR |
+| [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) | `KB045/XNGS` 2.00 | RR |
 
 This is useful prior art for the owner's Amarok cluster project. An
 [iDatalink VW owner guide](https://images.idatalink.com/corporate/Content/Manuals/RR-VW/KEN-RR%28SR%29-VW01-DS-EN-OG_20140708.pdf)
@@ -76,4 +78,4 @@ The exact Gemini image matches are recorded in the
 To fingerprint another official ZIP without writing its vendor contents into
 this repository, run `python3 experimental/fingerprint_update.py UPDATE.zip`
 from the repository root. It reports exact SHA-256 hashes through nested
-ZIP/AVH containers; it does not decrypt `20MD` or `24MD` program images.
+ZIP/AVH containers; it does not decrypt `20MD`, `23MD`, or `24MD` program images.

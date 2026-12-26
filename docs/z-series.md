@@ -13,6 +13,7 @@ WS01 path has not been shown to run on any Z-series receiver.
 | DMH-Z6350BT | [Pioneer India 1.13 download page](https://pioneer-india.in/download-center/297/dmh-z6350bt-firmware-update-ver-113/) | 1.13 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `fd23c549454e293de7037fa2ae0929a0a3142c1223d69e24358b4be99576d333` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
+| DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
 | SPH-EVO107DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/SPH-EVO107DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96` |
 | DMH-ZF7650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF7650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759` |
@@ -20,7 +21,7 @@ WS01 path has not been shown to run on any Z-series receiver.
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All ten outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
+All eleven outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -56,6 +57,16 @@ had invalid ELF class, endianness and machine fields, so neither is an ELF
 header. The payload SHA-256 from offset 512 is
 `ebc32b27ca86c96388f36398b16e1376f3839b29ae1ce55513be43c954f76477`.
 The oldest obtainable release checked here is therefore opaque too.
+
+ZF8550BT 2.00 uses a distinct `23MD`/`KB045/XNGS` container. The official
+ZIP contains a 262,416,832-byte `.avh`, SHA-256
+`a1dd53d3857a11bc1aeffe19b0b97b391ad44cc1569719f3771d728577e85741`.
+Its header size is consistent, and its payload from offset 512 has SHA-256
+`12e9707f09a440829d91257e58702c05ff4722915099c879230071574cdf8e40`.
+The first payload MiB has 7.999828 bits/byte of entropy; a full payload
+scan found no raw ELF, SquashFS, CPIO, Linux version or `CarPlay` markers.
+It therefore needs its own executable extraction gate and cannot be grouped
+with the measured `20MD` or `24MD` payloads.
 
 The ZF7650BT `.avh` is a ZIP containing a 225,039,152-byte `PROGRAM.DAT` and
 a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies
@@ -109,7 +120,8 @@ be applied to these files.
 
 The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT one analysis path.
 The 3.00 and 3.02 `24MD` groups each have shared program payloads.
-EVO109DAB is a separate newer family. None has yet yielded ARM executables,
+ZF8550BT `23MD` and EVO109DAB `24MD`/`KB122` are separate families. None
+has yet yielded ARM executables,
 so there is no Z/EVO QEMU entry proof.
 
 ## Related public work
@@ -127,5 +139,5 @@ Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files
 currently directs requests for corresponding GPL/LGPL source to customer
 support for delivery on physical media; it does not list a downloadable
 Z-series updater or decryption tool. Such source may omit proprietary update
-and CarPlay components. The official `20MD`/`24MD` packages remain the
+and CarPlay components. The official `20MD`/`23MD`/`24MD` packages remain the
 reproducible firmware input for this analysis.

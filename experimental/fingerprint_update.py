@@ -35,7 +35,7 @@ def digest(stream, skip=0):
 def identity(head):
     magic = head[:4].decode("ascii", "replace")
     result = {"magic": magic}
-    if magic in ("20MD", "24MD"):
+    if len(magic) == 4 and magic[:2].isdigit() and magic[2:] == "MD":
         result["model"] = head[20:52].split(b"\0")[0].decode("ascii", "replace")
         result["family"] = head[53:69].split(b"\0")[0].decode("ascii", "replace")
     return result

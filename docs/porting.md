@@ -38,6 +38,7 @@ candidates from being mistaken for physical support.
 | SPH-PF97BT WS05 3.1.16 | Exact official-image match with AP6650BT 3.1.16 transfers the observed rejection gate | A different entry finding and physical validation. |
 | DMH-Z6350BT / DMH-ZF9350BT 3.09 | [Official package comparison](z-series.md): `20MD` model headers differ, but all 283,794,992 bytes after offset 512 are identical | Decode image, extract exact CarPlay binary, map transport and boot loader. No WS01/02/05 inference. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB 3.02 | [Official package comparison](z-series.md): `24MD` program payload is byte-identical across `KB083/XNES`, `KB082/XNEU` and `KB081/XNEU` | Extract executable program, then independent entry and service gates. `SYSTEM.DAT` differs. |
+| DMH-ZF8550BT 2.00 | [Official package comparison](z-series.md): standalone `23MD`/`KB045/XNGS` opaque program | Independent extraction, entry and service gates. |
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT 3.00 | [Official package comparison](z-series.md): three Latin American `24MD` program payloads are identical | Extract executable program, then independent entry and service gates. This program differs from 3.02. |
 | SPH-EVO109DAB 1.03 | [Official package comparison](z-series.md): `KB122/XNEU` `24MD` program and `DMH-SF1000` system | Independent extraction, entry and service gates. |
 

@@ -111,6 +111,16 @@ python3 experimental/avh19/full_init_guest.py \
   --log avh19-full.log --result avh19-full.json
 ```
 
+Both commands default to the exact `avh19-z9200-1.07` profile. For the
+official [AVIC-Z930DAB 1.06 image](../../docs/avic20-offline.md), use
+`--profile avic20-z930-1.06` on the ramdisk extractor and full-init
+runner, and pass `--member AVIC20/PLATFORM/PJ200PLT.PRG` to the sparse
+platform extractor. The AVIC profile pins its distinct ZIP, ramdisk,
+stock init and platform hashes.
+The European four-model AVIC-Zx30 package uses
+`--profile avic20-eu-zx30-1.06`; its 35 ZIP members are byte-identical
+to the Australian AVIC20 package by SHA-256. Camper variants are excluded.
+
 `--disable-media` is an optional guest diagnostic. The stock init binary
 is left intact; its guest scripts are adapted for QEMU's block devices
 and trigger Pioneer source properties. Both tested variants kept

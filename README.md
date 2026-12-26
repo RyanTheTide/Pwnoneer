@@ -12,7 +12,7 @@ has passed physical checks.
 | **Released hardware support** | DMH-A5450BT `PIO_WS01_3.0.04` | Root access and password-protected console after cold boot on the owner's receiver. |
 | **ARM proof, experimental** | DMH-A5650BT and SPH-DA77DAB `PIO_WS02_1.0.07/1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
 | **Update-derived ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.1.00`; SPH-DA77DAB `PIO_WS02_1.1.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.1.16` | Each exact official ZIP has a hash-pinned offline profile: a private modified Gemini update passes modeled checks and its recarved rootfs executes a harmless UID-0 boot marker in ARM/QEMU. Physical update acceptance and persistence are unproven. |
-| **ARM services live, entry unproven** | AVH-Z9200DAB `1.07` | Official ext4 firmware extracted; stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU, and both `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or root entry yet. |
+| **ARM services live, entry unproven** | AVH-Z9200DAB `1.07`; AVIC-Z930DAB `1.06`; European AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB `1.06` by exact shared package | Both official ext4 platform images were extracted. Stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU, with `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or root entry yet. |
 | **Firmware identified, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8550BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-DA97DAB, SPH-EVO64DAB, SPH-EVO93DAB, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`23MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
 The [platform support matrix](docs/platform-support.md) lists exact versions,
@@ -47,9 +47,13 @@ and service-health validation before becoming supported profiles.
   leads for W2700NEX, W2770NEX and DA360DAB, with their missing gates.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
   ARM filesystem extraction and live stock `IOSMgr`/DIO services.
+- [AVIC20 offline bring-up](docs/avic20-offline.md): official Z930DAB
+  ARM filesystem extraction and live stock `IOSMgr`/DIO services.
 - [Firmware fingerprint tool](experimental/fingerprint_update.py): inspect
   official update ZIPs and nested containers without publishing their vendor
   contents. Run `python3 experimental/fingerprint_update.py UPDATE.zip`.
+- [ZIP member comparator](experimental/compare_update_members.py): verify
+  exact shared firmware bytes across model and region update ZIPs.
 
 Pwnoneer does not ship Pioneer firmware or claim support for a model from a
 shared package alone.

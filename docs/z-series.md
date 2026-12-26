@@ -2,6 +2,10 @@
 
 This is an offline format comparison, not an installer profile. The released
 WS01 path has not been shown to run on any Z-series receiver.
+The similarly named [AVIC-Z930DAB 1.06](avic20-offline.md) belongs to
+the separate, extractable `AVIC20` generation; its ARM service result
+and byte-identical [European Zx30 update package](avic20-offline.md)
+do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 
 ## Official packages inspected
 

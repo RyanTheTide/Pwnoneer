@@ -130,3 +130,9 @@ documents this PRG generation and related regional AVH19 models, including
 AVH-W4500NEX and AVH-Z9250BT. Their installed binary identities have not
 been measured here, so only the exact AVH-Z9200DAB 1.07 package has this
 extraction and runtime evidence.
+
+The separate [AVIC-Z930DAB 1.06 update](avic20-offline.md) has
+byte-identical DIO/AirPlay/IOS manager libraries and its own successful
+stock-init ARM service run. Its boot ramdisk and `SMARTPHONEPlayer`
+differ, so the AVIC result is recorded as an exact profile rather than
+assumed from AVH19 lineage.

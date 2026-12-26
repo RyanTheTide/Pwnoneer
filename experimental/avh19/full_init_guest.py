@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Run an exact AVH-Z9200DAB 1.07 Android-init guest, without vendor files in Git.
+"""Run an exact AVH19 or AVIC20 Android-init guest without vendor files in Git.
 
-The stock init binary and platform filesystem come from the owner's official
-update. Guest-only scripts pre-mount disposable partitions and trigger the
-stock source properties. --disable-media isolates the absent QEMU audio HAL.
+The stock init binary and platform filesystem come from the official
+update. Guest-only scripts pre-mount disposable partitions and trigger
+stock source properties. --disable-media is a guest audio-path diagnostic.
 """
 
 import argparse
@@ -18,8 +18,19 @@ import tempfile
 from pathlib import Path
 
 
-RAMDISK_SHA256 = "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356"
-STOCK_INIT_SHA256 = "d908c94231137bf278d63220099c9a4894d496f3f2d7ea2d2d40d574d320ab84"
+PROFILES = {
+    "avh19-z9200-1.07": {
+        "ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+        "stock_init_sha256": "d908c94231137bf278d63220099c9a4894d496f3f2d7ea2d2d40d574d320ab84",
+        "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    },
+    "avic20-z930-1.06": {
+        "ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",
+        "stock_init_sha256": "3da07b8129c2ed10b6d75fbe4d4d55d425de163a50bda3f0f5bda3d5a1688385",
+        "platform_sha256": "491f0c1a81002ab047121f8bfe24c2972c731cd603eaacf4ca5c8bc09130b7c7",
+    },
+}
+PROFILES["avic20-eu-zx30-1.06"] = dict(PROFILES["avic20-z930-1.06"])
 MODULES = ("virtio_mmio", "virtio_blk", "crc16", "crc32c_generic",
            "libcrc32c", "mbcache", "jbd2", "ext4", "e1000")
 
@@ -88,16 +99,18 @@ def find_module(tree: Path, name: str) -> Path:
 
 
 def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
-                  binder: Path, output: Path, disable_media: bool) -> str:
-    if sha256(stock_ramdisk) != RAMDISK_SHA256:
-        raise ValueError("stock ramdisk hash differs from the tested 1.07 image")
+                  binder: Path, output: Path, disable_media: bool,
+                  profile_name: str = "avh19-z9200-1.07") -> str:
+    profile = PROFILES[profile_name]
+    if sha256(stock_ramdisk) != profile["ramdisk_sha256"]:
+        raise ValueError("stock ramdisk hash differs from the selected profile")
     with tempfile.TemporaryDirectory(prefix="avh19-init-") as directory:
         root = Path(directory)
         archive = gzip.decompress(stock_ramdisk.read_bytes())
         subprocess.run(["cpio", "-id", "--quiet", "--no-absolute-filenames"],
                        input=archive, cwd=root, check=True, capture_output=True)
         original_init = root / "init"
-        if sha256(original_init) != STOCK_INIT_SHA256:
+        if sha256(original_init) != profile["stock_init_sha256"]:
             raise ValueError("stock Android init hash differs from the tested image")
         original_init.rename(root / "init.stock")
         write_executable(root / "init", WRAPPER)
@@ -174,7 +187,11 @@ def tombstone_processes(data_image: Path) -> list[str]:
 
 
 def run(kernel: Path, initrd: Path, platform: Path, log: Path,
-        result: Path, disable_media: bool) -> dict:
+        result: Path, disable_media: bool,
+        profile_name: str = "avh19-z9200-1.07") -> dict:
+    profile = PROFILES[profile_name]
+    if sha256(platform) != profile["platform_sha256"]:
+        raise ValueError("platform image hash differs from the selected profile")
     with tempfile.TemporaryDirectory(prefix="avh19-volumes-") as directory:
         root = Path(directory)
         volumes = {name: root / (name + ".img") for name in ("data", "extdata", "cache")}
@@ -209,7 +226,8 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                             if "AVH19_FULL_LISTENERS" in text and "AVH19_FULL_END" in text else "")
         names = tombstone_processes(volumes["data"])
         report = {
-            "stock_ramdisk_sha256": RAMDISK_SHA256,
+            "profile": profile_name,
+            "stock_ramdisk_sha256": profile["ramdisk_sha256"],
             "kernel_sha256": sha256(kernel), "initrd_sha256": sha256(initrd),
             "platform_sha256": sha256(platform), "media_disabled_in_guest": disable_media,
             "qemu_exit": exit_code, "timed_out": timed_out,
@@ -237,11 +255,13 @@ def main() -> None:
                  "initrd", "log", "result"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--disable-media", action="store_true")
+    parser.add_argument("--profile", choices=sorted(PROFILES),
+                        default="avh19-z9200-1.07")
     args = parser.parse_args()
     digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
-                           args.initrd, args.disable_media)
+                           args.initrd, args.disable_media, args.profile)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
-                 args.disable_media)
+                 args.disable_media, args.profile)
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

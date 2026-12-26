@@ -1,0 +1,264 @@
+{
+  "left_source": "https://www.pioneer.com.au/wp-content/uploads/2024/06/20MY_FW-Update_v1_060100_AVIC.zip",
+  "right_source": "https://pioneer03.s3.amazonaws.com/firmware/AVIC-Zx30BT_DAB_EU5_FW_VER106.ZIP",
+  "eu_applicability_source": "https://pioneer-car.eu/uk/asset/software_and_firmware/FIRMWARE_ID_26970/93b2e36964f8ba654ce7385443ee118bedc3e618/update_instructions",
+  "eu_named_models": [
+    "AVIC-Z630BT",
+    "AVIC-Z730DAB",
+    "AVIC-Z830DAB",
+    "AVIC-Z930DAB"
+  ],
+  "physical_installed_image_identity_proved": false,
+  "left_zip_sha256": "e21213eb534f54038b282ba41c836c6dd05f1de7086a8e85a054e9900d45da78",
+  "right_zip_sha256": "30839443d09bfdf720f711a5e509cfbac38009727e6fffa258f478d575e7906f",
+  "member_count": 35,
+  "identical_member_count": 35,
+  "all_members_identical": true,
+  "members": [
+    {
+      "name": "AVIC20/BOOT/PJ200BOT.PRG",
+      "bytes": 4758016,
+      "left_sha256": "72e06ea7675ef4829fc34119f09bd98123a3c060e667ef064ebc7f09e92b2b24",
+      "right_sha256": "72e06ea7675ef4829fc34119f09bd98123a3c060e667ef064ebc7f09e92b2b24",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/DTV/PJ200DTV.PRG",
+      "bytes": 1582355,
+      "left_sha256": "e2aaccc232dcb3883a9b6f19a325945c07ac92f59d47a1555992d7aacc564e43",
+      "right_sha256": "e2aaccc232dcb3883a9b6f19a325945c07ac92f59d47a1555992d7aacc564e43",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/GPS/PJ200GPS.PRG",
+      "bytes": 392344,
+      "left_sha256": "875c5e1e090304c6f514ba3035160187321c44873d71955b63f2ff1072d547b9",
+      "right_sha256": "875c5e1e090304c6f514ba3035160187321c44873d71955b63f2ff1072d547b9",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/HIBENDIR.VER",
+      "bytes": 188,
+      "left_sha256": "8deeb45637376d6ebc5646fb9805cc9e2c9c5b6e4b4ee7512d216ede6bd21e4b",
+      "right_sha256": "8deeb45637376d6ebc5646fb9805cc9e2c9c5b6e4b4ee7512d216ede6bd21e4b",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/HIBENDIR/HIBENDIR.PRG",
+      "bytes": 75360,
+      "left_sha256": "d07b585c8e8014ef95297a4fbe3b9023aefe5a45243a12adde1cd0ed0726322b",
+      "right_sha256": "d07b585c8e8014ef95297a4fbe3b9023aefe5a45243a12adde1cd0ed0726322b",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200BOT.VER",
+      "bytes": 188,
+      "left_sha256": "8a4a9c6d3abe193448a867f383f5999569e8b25d46f81ea8d22022a6b4f653c5",
+      "right_sha256": "8a4a9c6d3abe193448a867f383f5999569e8b25d46f81ea8d22022a6b4f653c5",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200BTL.VER",
+      "bytes": 188,
+      "left_sha256": "1c54461f22720055c76fc44ebf872ba489c5c407acf2a5774c5599123d067363",
+      "right_sha256": "1c54461f22720055c76fc44ebf872ba489c5c407acf2a5774c5599123d067363",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200DAT_0.VER",
+      "bytes": 188,
+      "left_sha256": "b16370a94489740610f0be3544620e9043f30ee5e5da0c3b9e29117d26deb308",
+      "right_sha256": "b16370a94489740610f0be3544620e9043f30ee5e5da0c3b9e29117d26deb308",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200DAT_1.VER",
+      "bytes": 188,
+      "left_sha256": "4584eb63fa2552842addb42043a5dcc8c4da2bc30e7a5171584e2490c60cec0d",
+      "right_sha256": "4584eb63fa2552842addb42043a5dcc8c4da2bc30e7a5171584e2490c60cec0d",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200DAT_4.VER",
+      "bytes": 188,
+      "left_sha256": "356f97247e37b7fdf168e237390fe3a98944175a3013a8ed2b3aeed4d508446e",
+      "right_sha256": "356f97247e37b7fdf168e237390fe3a98944175a3013a8ed2b3aeed4d508446e",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200DAT_5.VER",
+      "bytes": 188,
+      "left_sha256": "c6b6f6e259884d7a3fb1934783fcf74433547e6af058e153b7f4e85ff7b44448",
+      "right_sha256": "c6b6f6e259884d7a3fb1934783fcf74433547e6af058e153b7f4e85ff7b44448",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200DTV.VER",
+      "bytes": 188,
+      "left_sha256": "dea22168cf125bd50f279278cfcd9814bfa1fb3fcab90946799ad2fb16d13335",
+      "right_sha256": "dea22168cf125bd50f279278cfcd9814bfa1fb3fcab90946799ad2fb16d13335",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200ERY.VER",
+      "bytes": 188,
+      "left_sha256": "2fb89b6cbadd3d94f76ce8ad5927e03058ba8db228b1b54e4461fda07705e586",
+      "right_sha256": "2fb89b6cbadd3d94f76ce8ad5927e03058ba8db228b1b54e4461fda07705e586",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200GPS.VER",
+      "bytes": 188,
+      "left_sha256": "a4049a440f81bd6d28664da29e4f037fe09623b1d61ccbbb3ef917886b281c3a",
+      "right_sha256": "a4049a440f81bd6d28664da29e4f037fe09623b1d61ccbbb3ef917886b281c3a",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200PLT.VER",
+      "bytes": 188,
+      "left_sha256": "10a096b9f258be764d18ba8cdbfb4a7576c787704b5679acb198792d21868ac3",
+      "right_sha256": "10a096b9f258be764d18ba8cdbfb4a7576c787704b5679acb198792d21868ac3",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200REC.VER",
+      "bytes": 188,
+      "left_sha256": "557e312fc302a5884d95676d96fd14cc4d74feda398e7052e7726e19024d1c72",
+      "right_sha256": "557e312fc302a5884d95676d96fd14cc4d74feda398e7052e7726e19024d1c72",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200UPI.VER",
+      "bytes": 188,
+      "left_sha256": "1cafdeb7b81a2c0e1ffa60adcd09ba1135ac224b6a26af5ff8c1d00c4db7e8ab",
+      "right_sha256": "1cafdeb7b81a2c0e1ffa60adcd09ba1135ac224b6a26af5ff8c1d00c4db7e8ab",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PJ200WWR.VER",
+      "bytes": 188,
+      "left_sha256": "a67eb82863b476a194d6f06219922cdcb68053828a77a2a426906cf429fb49d1",
+      "right_sha256": "a67eb82863b476a194d6f06219922cdcb68053828a77a2a426906cf429fb49d1",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/PLATFORM/PJ200PLT.PRG",
+      "bytes": 451379032,
+      "left_sha256": "eb5dd6887657dfb9d0bcaef8f136eb1f473a787036a730c60d3dd646c1d2994a",
+      "right_sha256": "eb5dd6887657dfb9d0bcaef8f136eb1f473a787036a730c60d3dd646c1d2994a",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/RECOVERY/PJ200REC.PRG",
+      "bytes": 10924544,
+      "left_sha256": "7fde0d598b45cb5e84afb59f30ac91b5dc9e387707f56d770a2d4b3a75356af0",
+      "right_sha256": "7fde0d598b45cb5e84afb59f30ac91b5dc9e387707f56d770a2d4b3a75356af0",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/RECOVERYEASY/PJ200ERY.PRG",
+      "bytes": 4129280,
+      "left_sha256": "f880cb442d50bfb466ff9c61ecf6a07de3833fab8e6ad7710ae1d07b0e4fc2e6",
+      "right_sha256": "f880cb442d50bfb466ff9c61ecf6a07de3833fab8e6ad7710ae1d07b0e4fc2e6",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT/SNAPSHOT_0.PRG",
+      "bytes": 268304896,
+      "left_sha256": "a87116f89d2fe1f565d44f58227e9b66c0590e1c47cc586f94ef7644714c7d45",
+      "right_sha256": "a87116f89d2fe1f565d44f58227e9b66c0590e1c47cc586f94ef7644714c7d45",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT/SNAPSHOT_1.PRG",
+      "bytes": 268304896,
+      "left_sha256": "b58d2cf1b0661dbf8d949dcb8076db141b43c88cfad9a23d6e4b1221ec8ba37f",
+      "right_sha256": "b58d2cf1b0661dbf8d949dcb8076db141b43c88cfad9a23d6e4b1221ec8ba37f",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT/SNAPSHOT_4.PRG",
+      "bytes": 268304896,
+      "left_sha256": "beff4e8ca39d1219ccd16b3c9cd7e394325513b5daa55575c4529cd4588fa696",
+      "right_sha256": "beff4e8ca39d1219ccd16b3c9cd7e394325513b5daa55575c4529cd4588fa696",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT/SNAPSHOT_5.PRG",
+      "bytes": 268304896,
+      "left_sha256": "7f3e15ca53726bc8a3829746a7e9327ca4b0d0661415241cb3a77a3e76128ed3",
+      "right_sha256": "7f3e15ca53726bc8a3829746a7e9327ca4b0d0661415241cb3a77a3e76128ed3",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT_0.VER",
+      "bytes": 188,
+      "left_sha256": "ddd9cec5f2782dc320c38305d2c02059617da048682245a455c1cfd7db726f29",
+      "right_sha256": "ddd9cec5f2782dc320c38305d2c02059617da048682245a455c1cfd7db726f29",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT_1.VER",
+      "bytes": 188,
+      "left_sha256": "e0ac2fd85d625d39c79a85f69c61aaf941bfb39fd63e8c799f1caab6f82b41a8",
+      "right_sha256": "e0ac2fd85d625d39c79a85f69c61aaf941bfb39fd63e8c799f1caab6f82b41a8",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT_4.VER",
+      "bytes": 188,
+      "left_sha256": "15b72a50c053be4af07018a715f2baf6375cf0dd227f93f6833b1b3d0c620203",
+      "right_sha256": "15b72a50c053be4af07018a715f2baf6375cf0dd227f93f6833b1b3d0c620203",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/SNAPSHOT_5.VER",
+      "bytes": 188,
+      "left_sha256": "2ce318aa3d4e21544f0ce7875ad4342a1bbb6ab63478a76ee514c9fba6c6861a",
+      "right_sha256": "2ce318aa3d4e21544f0ce7875ad4342a1bbb6ab63478a76ee514c9fba6c6861a",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/USERAPI/PJ200UPI.PRG",
+      "bytes": 4608,
+      "left_sha256": "9afddeed61bb4626315367b32520a65676a25cfc0a502afcf0b27e01c0d88969",
+      "right_sha256": "9afddeed61bb4626315367b32520a65676a25cfc0a502afcf0b27e01c0d88969",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/USERDATA/PJ200DAT_0.PRG",
+      "bytes": 4748364,
+      "left_sha256": "62c02392be2eb9840ebd1d2452aed069e0a5af859317623a0f8504982ef94696",
+      "right_sha256": "62c02392be2eb9840ebd1d2452aed069e0a5af859317623a0f8504982ef94696",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/USERDATA/PJ200DAT_1.PRG",
+      "bytes": 4727856,
+      "left_sha256": "5bf631a3eeaaf7c6c7606ce97861feb39e767e39d0890b3ed4d5eb1160f8ddbf",
+      "right_sha256": "5bf631a3eeaaf7c6c7606ce97861feb39e767e39d0890b3ed4d5eb1160f8ddbf",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/USERDATA/PJ200DAT_4.PRG",
+      "bytes": 4719664,
+      "left_sha256": "200b3aec3a68e5a171f205610f1befb61e508c630c93560519b180950db5044a",
+      "right_sha256": "200b3aec3a68e5a171f205610f1befb61e508c630c93560519b180950db5044a",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/USERDATA/PJ200DAT_5.PRG",
+      "bytes": 4789324,
+      "left_sha256": "53945bc3066d18613a9b5b219bc0798cac88a45ed8571ab751d8a396dec507cf",
+      "right_sha256": "53945bc3066d18613a9b5b219bc0798cac88a45ed8571ab751d8a396dec507cf",
+      "identical": true
+    },
+    {
+      "name": "AVIC20/WWR/PJ200WWR.PRG",
+      "bytes": 1114704,
+      "left_sha256": "d9f2b240b2ebee60e3ab4689c10f81bb08dd22ededa62e30da83af91c13fbfe0",
+      "right_sha256": "d9f2b240b2ebee60e3ab4689c10f81bb08dd22ededa62e30da83af91c13fbfe0",
+      "identical": true
+    }
+  ]
+}

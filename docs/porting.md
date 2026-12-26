@@ -29,6 +29,8 @@ candidates from being mistaken for physical support.
 | --- | --- | --- |
 | DMH-A5450BT WS01 3.0.04 | Physical root and cold-boot console | Already the released exact-build profile. Other regional builds need their own GOC/NVM checks. |
 | AVH-Z9200DAB AVH19 1.07 | [Extracted ext4 and full-init ARM guest](avh19-offline.md): stock `IOSMgr` and DIO Binder services register | Deliver an iAP2 event, observe the RTSP listener, test a matched entry and boot path, then perform physical checks. No UID-0 proof. |
+| AVIC-Z930DAB AVIC20 1.06 | [Extracted ext4 and full-init ARM guest](avic20-offline.md): stock `IOSMgr` and DIO Binder services register | Deliver an iAP2 event, observe the RTSP listener, test a matched entry and boot path, then perform physical checks. No UID-0 proof. |
+| AVIC-Z630BT / Z730DAB / Z830DAB / Z930DAB European AVIC20 1.06 | [Exact shared European package](avic20-offline.md): all 35 files match the tested Australian image | Independent installed-version, iAP2 event and physical recovery gates for each model; camper variants are excluded. |
 | AVH-W4500NEX / AVH-Z9250BT regional AVH19 | Same generation in [independent firmware tooling](https://github.com/LennartF22/pioneer-firmware) | Exact regional package/installed binary hashes and their own ARM/physical gates. |
 | DMH-W2700NEX / DMH-W2770NEX | [Pioneer FCC lineage evidence](ws01-siblings.md): same hardware/software as each other; test build named `PIO_WS01_0.1.10` | An exact retail firmware image/readback, server/plugin hashes, ARM guest and physical storage gates. Do not infer A5450BT binary identity. |
 | SPH-DA360DAB | [Community WS01 platform lead](ws01-siblings.md) and official wireless CarPlay listing | Exact firmware image/readback and independent ARM/physical gates. |

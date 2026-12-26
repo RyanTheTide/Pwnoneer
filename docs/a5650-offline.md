@@ -34,6 +34,13 @@ RTSP 466 while the listener stayed live. The 1.0.07/1.0.08 oversized-key
 method is therefore **not** a 1.1.00 method. This observed gate does not
 prove the newer firmware has no other vulnerabilities.
 
+An additional isolated comparison held `ekey` at 16 bytes and varied the
+`eiv` plist field. The 1.1.00 guest returned SETUP 200 for 17-, 192-, and
+384-byte `eiv` values and remained responsive to OPTIONS; the 1.0.08 guest
+also returned 200 with 384 bytes. This is unchanged input acceptance, with
+no observed crash or code execution. It does not bypass the newer `ekey`
+length gate or demonstrate a vulnerability.
+
 ## GOC persistence gate
 
 In official 1.0.08, the embedded stock GOC driver is a

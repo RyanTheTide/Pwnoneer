@@ -14,7 +14,9 @@
     "goc_stock_driver_bytes": 1120764,
     "goc_stock_driver_sha256": "34678da8710493c9d6f9b57e3aac2f72cc768339a1557bae51e67adcabd6bd47",
     "hard_float_wrapper_sha256": "b66d5b0c42ed854b845e7e95e732e5a3a5ad7f7bf3f9a9e3955fc937a77157e0",
-    "stock_gocsdk_guest_boot_marker_lines": [1, 2]
+    "stock_gocsdk_guest_boot_marker_lines": [1, 2],
+    "setup_ekey16_eiv384_status": 200,
+    "setup_ekey16_eiv384_followup_options_status": 200
   },
   "firmware_1_1_00": {
     "same_carplay_server_as_1_0_08": true,
@@ -22,6 +24,10 @@
     "setup_16_status": 200,
     "setup_17_status": 466,
     "setup_192_status": 466,
+    "setup_ekey16_eiv17_status": 200,
+    "setup_ekey16_eiv192_status": 200,
+    "setup_ekey16_eiv384_status": 200,
+    "setup_ekey16_eiv384_followup_options_status": 200,
     "stock_server_marker_absent": true
   },
   "physical_a5650_root_or_persistence_verified": false

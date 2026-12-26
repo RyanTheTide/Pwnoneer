@@ -119,6 +119,13 @@ support status:
 | [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR | Not yet |
 | [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) | `KB045/XNGS` 2.00 | RR | Not yet |
 
+The [WT6000NEX service-parts excerpt](https://www.pacparts.com/images/reference/950/DMHWT6000NEX.pdf)
+also names EVO107DAB and ZF7650BT in the same exploded-view family;
+their media service units have different part numbers. This strengthens
+the hardware-lineage lead for those two models without proving identical
+boards, the Maestro output, or an installer path. EVO98DAB and EVO109DAB
+are not named in that service excerpt.
+
 Pioneer's [PxLink app listing](https://play.google.com/store/apps/details?id=jp.pioneer.pxlink.prod)
 also names all four pictured models and advertises firmware updates. A
 [static app check](../evidence/pxlink-firmware-lead.json) found its firmware

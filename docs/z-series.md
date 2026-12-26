@@ -221,6 +221,16 @@ lineage lead, not an extracted executable or proof that the Australian
 models use the same board or processor. The exact SoC, storage layout
 and executable architecture remain unverified for those models.
 
+A [Pioneer service-parts excerpt](https://www.pacparts.com/images/reference/950/DMHWT6000NEX.pdf)
+names WT6000NEX/XNUC, EVO107DAB/XNEU and ZF7650BT/XNES in one
+exploded-view set (printed pages 30–36). It lists model-specific media
+service units: `CXY8751` for WT6000NEX, `CXY8753` for EVO107DAB and
+`CXY8760` for ZF7650BT. The shared service document supports physical
+family lineage, while the distinct media-unit numbers make board identity
+an open question. It does not include EVO98DAB, EVO109DAB or WT5000NEX
+in that set. The service-parts evidence cannot establish where CarPlay
+runs, how the `24MD` payload is decrypted, or what Maestro sends.
+
 The same-region WT6000NEX/WT5000NEX pair also gives two different
 model-specific `0x100–0x1ff` blocks over one common encrypted program.
 An [offline RSA hypothesis check](../evidence/us-maestro-24md-rsa-hypotheses.json)

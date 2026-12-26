@@ -153,8 +153,23 @@ Binder name was registered while this call was still in progress.
 The [hash-pinned result](../evidence/avh19-dio-guest-gate.json) therefore
 separates Binder registration from completed DIO manager setup. It does
 not identify the internal wait or prove that a physical receiver stalls.
-Completing that stock instantiate call in the guest is the next gate to
-`IOSDeviceIF` registration and callback delivery.
+An isolated debugger snapshot located the wait in Binder's lookup for
+`media.audio_policy`. In a media-enabled guest, that service sometimes
+registered; in other runs, init reported `Permission denied` when starting
+`mediaserver`. These are guest-environment behaviors, not receiver findings.
+
+The [next guest-only experiment](../evidence/avh19-audio-guest-gate.json)
+disabled automatic `mediaserver` startup, launched the stock media server
+as guest root, and waited until `media.audio_policy` registered before
+starting DIO. A second guest shim returned success from the failing
+`AudioTrack::mute` call without changing the stock library on disk.
+In **two runs with the same guest initramfs**, stock
+`DIOService::instantiate` returned, and the DIO client slot was present
+when the synthetic `IOSMgr` Wi-Fi status call returned. Both Binder
+services stayed registered. No RTSP listener appeared. The remaining
+gate is to observe the DIO callback itself, then satisfy its setting and
+readiness checks. This does not prove a real CarPlay session, root entry,
+or physical hardware behavior.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

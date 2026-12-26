@@ -103,5 +103,6 @@
     }
   },
   "synthetic_iap2_status_gate": "evidence/avh19-ios-guest-gate.json",
-  "dio_instantiate_guest_gate": "evidence/avh19-dio-guest-gate.json"
+  "dio_instantiate_guest_gate": "evidence/avh19-dio-guest-gate.json",
+  "audio_supported_guest_gate": "evidence/avh19-audio-guest-gate.json"
 }

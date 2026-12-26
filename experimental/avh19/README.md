@@ -189,3 +189,23 @@ Run the same full-init command with `--disable-media` and
 resolved the stock `DIOService::instantiate`, but observed no return
 before the monitor, despite the DIO Binder name being registered.
 This remains a guest lifecycle diagnostic, not an entry or receiver test.
+
+To pass the guest audio dependency, rebuild the DIO shim with the
+guest-only `AudioTrack::mute` stub by adding `--stub-audio-mute` to its
+builder command and choosing a new output file. Then run the full-init
+command with both shim paths and these flags:
+
+```sh
+--wait-audio-policy --guest-root-media \
+--guest-ios-status-shim guest-ios-status-shim.so \
+--guest-dio-trace-shim guest-dio-audio-shim.so
+```
+
+`--guest-root-media` disables the stock media service's automatic start
+**inside the disposable initramfs**, launches the stock `mediaserver`
+there as guest root, and waits for `media.audio_policy` before requesting
+DIO. In [two measured runs](../../evidence/avh19-audio-guest-gate.json),
+stock DIO instantiate returned, the audio stub was called, and the DIO
+client slot was present when the synthetic status returned. No DIO
+callback or RTSP listener was observed. These are guest setup controls;
+they are not installer options and do not change any receiver.

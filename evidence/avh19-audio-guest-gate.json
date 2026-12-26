@@ -1,0 +1,215 @@
+{
+  "model": "AVH-Z9200DAB",
+  "firmware": "1.07 / WL_v1.070100",
+  "guest_only": true,
+  "official_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "exact_inputs": {
+    "platform_ext4_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "bionic_libc_sha256": "38fe26eec934399fd60c6026b9e3b498824d610340d2d4e518fac176f031da27",
+    "bionic_libdl_sha256": "1e44ed53cb5238de749d2f4cddc43bbe2026aa9d531a9c5446f39bbfe8c3aab6",
+    "libiosmgr_sha256": "2d89ad06e35d1dc446a28b1c0051ae478172f198984587da6f13e3c6f7e336a1",
+    "guest_ios_status_shim_sha256": "dfe74c1cd37d03fbd038e24f9d480e77492c1d77d8f52ae543147c1919ebb6ba",
+    "guest_dio_trace_audio_shim_sha256": "072810fa25005d2df6b9eb57748720790c3ac897d12c199ca565ba1e3b5824ef"
+  },
+  "guest_changes": [
+    "disable stock mediaserver auto-start",
+    "launch stock mediaserver as guest root if media.audio_policy is absent",
+    "wait for media.audio_policy before DIO source property",
+    "guest-only AudioTrack::mute no-op in DIOPlayer",
+    "synthetic IOSMgr Wi-Fi status in SMARTPHONEPlayer"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "policy_checks": [
+        "policy-1 Service media.audio_policy: not found",
+        "policy-2 Service media.audio_policy: not found",
+        "policy-3 Service media.audio_policy: found"
+      ],
+      "observed_markers": {
+        "GUEST_IOS_SHIM_MARKER": [
+          "shim-loaded",
+          "shim-loaded",
+          "shim-loaded",
+          "shim-loaded",
+          "shim-start",
+          "manager-found",
+          "client-present",
+          "client-valid",
+          "status-returned",
+          "GUEST_DIO_INSTANTIATE_MARKER",
+          "instantiate-enter",
+          "instantiate-resolved",
+          "instantiate-returned",
+          "GUEST_AUDIO_MUTE_MARKER",
+          "mute-stub-called"
+        ],
+        "GUEST_DIO_INSTANTIATE_MARKER": [
+          "instantiate-enter",
+          "instantiate-resolved",
+          "instantiate-returned",
+          "GUEST_AUDIO_MUTE_MARKER",
+          "mute-stub-called"
+        ]
+      },
+      "result": {
+        "profile": "avh19-z9200-1.07",
+        "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+        "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+        "initrd_sha256": "0e48fcbd860a661d24b35f4b3ef70e273d5f6857e5c3ba416f17895a82cd2da9",
+        "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+        "media_disabled_in_guest": false,
+        "qemu_exit": 0,
+        "timed_out": false,
+        "platform_mounted_readonly": true,
+        "stock_init_reached_monitor": true,
+        "data_manager_alive": true,
+        "setting_server_alive": true,
+        "mediaserver_alive": true,
+        "smartphone_player_alive": true,
+        "dio_player_alive": true,
+        "dio_binder_registered": true,
+        "smp_binder_registered": false,
+        "iosmgr_binder_registered": true,
+        "rtsp_listener_observed": false,
+        "tombstone_processes": [
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger",
+          "/system/bin/surfaceflinger",
+          "/system/bin/surfaceflinger",
+          "/system/bin/surfaceflinger",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger"
+        ],
+        "guest_end": true,
+        "synthetic_iap2_status": {
+          "guest_only": true,
+          "shim_loaded": true,
+          "manager_found": true,
+          "client_slot_present": true,
+          "client_slot_missing": false,
+          "status_call_returned": true,
+          "callback_delivery_proved": false
+        },
+        "dio_instantiate_trace": {
+          "guest_only": true,
+          "stock_call_entered": true,
+          "stock_symbol_resolved": true,
+          "stock_call_returned": true,
+          "audio_mute_stub_called": true
+        },
+        "audio_policy_gate": {
+          "guest_only": true,
+          "ready_before_dio": true,
+          "registered_at_snapshot": true,
+          "guest_root_media_launched": true
+        },
+        "stock_media_autostart_disabled_in_guest": true
+      }
+    },
+    {
+      "run": 2,
+      "policy_checks": [
+        "policy-1 Service media.audio_policy: not found",
+        "policy-2 Service media.audio_policy: not found",
+        "policy-3 Service media.audio_policy: found"
+      ],
+      "observed_markers": {
+        "GUEST_IOS_SHIM_MARKER": [
+          "shim-loaded",
+          "shim-loaded",
+          "shim-loaded",
+          "shim-loaded",
+          "shim-start",
+          "manager-found",
+          "client-present",
+          "client-valid",
+          "status-returned",
+          "GUEST_DIO_INSTANTIATE_MARKER",
+          "instantiate-enter",
+          "instantiate-resolved",
+          "instantiate-returned",
+          "GUEST_AUDIO_MUTE_MARKER",
+          "mute-stub-called"
+        ],
+        "GUEST_DIO_INSTANTIATE_MARKER": [
+          "instantiate-enter",
+          "instantiate-resolved",
+          "instantiate-returned",
+          "GUEST_AUDIO_MUTE_MARKER",
+          "mute-stub-called"
+        ]
+      },
+      "result": {
+        "profile": "avh19-z9200-1.07",
+        "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+        "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+        "initrd_sha256": "0e48fcbd860a661d24b35f4b3ef70e273d5f6857e5c3ba416f17895a82cd2da9",
+        "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+        "media_disabled_in_guest": false,
+        "qemu_exit": 0,
+        "timed_out": false,
+        "platform_mounted_readonly": true,
+        "stock_init_reached_monitor": true,
+        "data_manager_alive": true,
+        "setting_server_alive": true,
+        "mediaserver_alive": true,
+        "smartphone_player_alive": true,
+        "dio_player_alive": true,
+        "dio_binder_registered": true,
+        "smp_binder_registered": false,
+        "iosmgr_binder_registered": true,
+        "rtsp_listener_observed": false,
+        "tombstone_processes": [
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger",
+          "/system/bin/surfaceflinger",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger",
+          "/system/bin/VoicePlaybackService",
+          "/system/bin/surfaceflinger"
+        ],
+        "guest_end": true,
+        "synthetic_iap2_status": {
+          "guest_only": true,
+          "shim_loaded": true,
+          "manager_found": true,
+          "client_slot_present": true,
+          "client_slot_missing": false,
+          "status_call_returned": true,
+          "callback_delivery_proved": false
+        },
+        "dio_instantiate_trace": {
+          "guest_only": true,
+          "stock_call_entered": true,
+          "stock_symbol_resolved": true,
+          "stock_call_returned": true,
+          "audio_mute_stub_called": true
+        },
+        "audio_policy_gate": {
+          "guest_only": true,
+          "ready_before_dio": true,
+          "registered_at_snapshot": true,
+          "guest_root_media_launched": true
+        },
+        "stock_media_autostart_disabled_in_guest": true
+      }
+    }
+  ],
+  "conclusion": "In two isolated guest runs, audio policy was present before DIO started, the audio mute stub was called, stock DIOService::instantiate returned, the DIO client slot was present, and synthetic IOSMgr status returned. No DIO callback delivery or RTSP listener was observed.",
+  "not_proved": [
+    "real iAP2 phone event",
+    "DIO callback delivery",
+    "CarPlay session",
+    "root entry",
+    "persistence",
+    "physical receiver behavior"
+  ]
+}

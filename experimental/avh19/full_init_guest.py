@@ -119,11 +119,20 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   binder: Path, output: Path, disable_media: bool,
                   profile_name: str = "avh19-z9200-1.07",
                   guest_ios_status_shim: Path | None = None,
-                  guest_dio_trace_shim: Path | None = None) -> str:
+                  guest_dio_trace_shim: Path | None = None,
+                  wait_audio_policy: bool = False,
+                  guest_root_media: bool = False) -> str:
     profile = PROFILES[profile_name]
+    if wait_audio_policy and disable_media:
+        raise ValueError("audio-policy wait requires the guest media service")
+    if guest_root_media and (disable_media or not wait_audio_policy):
+        raise ValueError("guest root media requires audio-policy wait without --disable-media")
     if ((guest_ios_status_shim or guest_dio_trace_shim) and
             profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07")):
         raise ValueError("guest lifecycle probes are pinned to exact AVH19 binaries")
+    if guest_root_media and profile_name not in ("avh19-z9200-1.07",
+                                                 "avh19-z9250-1.07"):
+        raise ValueError("guest root media is pinned to exact AVH19 binaries")
     if sha256(stock_ramdisk) != profile["ramdisk_sha256"]:
         raise ValueError("stock ramdisk hash differs from the selected profile")
     with tempfile.TemporaryDirectory(prefix="avh19-init-") as directory:
@@ -192,17 +201,44 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
             if probe.count(marker) != 1:
                 raise ValueError("guest probe layout changed")
             probe = probe.replace(marker, "echo GUEST_DIO_INSTANTIATE_MARKER\n"
-                                  "/bin/busybox cat /data/dio-instantiate.log 2>&1\n" + marker)
+                                  "/bin/busybox cat /data/dio-instantiate.log 2>&1\n"
+                                  "echo GUEST_AUDIO_MUTE_MARKER\n"
+                                  "/bin/busybox cat /data/audio-mute-stub.log 2>&1\n" + marker)
+        if wait_audio_policy:
+            marker = "LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.source.dio 1\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest DIO source trigger layout changed")
+            retry = ("  if [ \"$attempt\" = 1 ]; then\n"
+                     "    echo GUEST_ROOT_MEDIA_START\n"
+                     "    LD_LIBRARY_PATH=/system/lib /system/bin/mediaserver >/dev/console 2>&1 &\n"
+                     "  fi\n" if guest_root_media else
+                     "  LD_LIBRARY_PATH=/system/lib /system/bin/start media\n")
+            gate = ("echo GUEST_AUDIO_POLICY_WAIT\n"
+                    "for attempt in 1 2 3 4 5 6 7 8; do\n"
+                    "  policy=$(LD_LIBRARY_PATH=/system/lib /system/bin/service check media.audio_policy 2>&1)\n"
+                    "  echo \"policy-$attempt $policy\"\n"
+                    "  case \"$policy\" in \"Service media.audio_policy: found\"*) break ;; esac\n"
+                    + retry +
+                    "  /bin/busybox sleep 1\n"
+                    "done\n" + marker)
+            probe = probe.replace(marker, gate)
+            marker = "echo AVH19_FULL_LISTENERS\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest listener probe layout changed")
+            probe = probe.replace(marker, "echo GUEST_AUDIO_POLICY_FINAL\n"
+                                  "LD_LIBRARY_PATH=/system/lib /system/bin/service check media.audio_policy 2>&1\n"
+                                  + marker)
         write_executable(root / "avh19_probe.sh", probe)
-        if disable_media:
+        if disable_media or guest_root_media:
             rc = root / "init.rc"
             source = rc.read_text()
             marker = "service media /system/bin/mediaserver\n    class main\n"
             if source.count(marker) != 1 or source.count("    onrestart restart media\n") != 2:
                 raise ValueError("stock media service layout changed")
             source = source.replace(marker, marker + "    disabled\n")
-            source = source.replace("    onrestart restart media\n",
-                                    "    # guest: media disabled for audio HAL isolation\n")
+            comment = ("    # guest: no automatic media restart\n" if guest_root_media
+                       else "    # guest: media disabled for audio HAL isolation\n")
+            source = source.replace("    onrestart restart media\n", comment)
             rc.write_text(source)
 
         entries = [Path("."), *sorted((path.relative_to(root) for path in root.rglob("*")),
@@ -243,7 +279,9 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         result: Path, disable_media: bool,
         profile_name: str = "avh19-z9200-1.07",
         synthetic_iap2_status: bool = False,
-        dio_instantiate_trace: bool = False) -> dict:
+        dio_instantiate_trace: bool = False,
+        wait_audio_policy: bool = False,
+        guest_root_media: bool = False) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -324,7 +362,25 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "stock_call_entered": "instantiate-enter\n" in section,
                 "stock_symbol_resolved": "instantiate-resolved\n" in section,
                 "stock_call_returned": "instantiate-returned\n" in section,
+                "audio_mute_stub_called": "mute-stub-called\n" in section,
             }
+        if wait_audio_policy:
+            normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+            wait = (normalized.split("GUEST_AUDIO_POLICY_WAIT\n", 1)[1]
+                    .split("AVH19_FULL_PROPERTIES", 1)[0]
+                    if "GUEST_AUDIO_POLICY_WAIT\n" in normalized else "")
+            final = (normalized.split("GUEST_AUDIO_POLICY_FINAL\n", 1)[1]
+                     .split("AVH19_FULL_LISTENERS", 1)[0]
+                     if "GUEST_AUDIO_POLICY_FINAL\n" in normalized else "")
+            report["audio_policy_gate"] = {
+                "guest_only": True,
+                "ready_before_dio": bool(re.search(
+                    r"policy-\d+ Service media\.audio_policy: found", wait)),
+                "registered_at_snapshot": "Service media.audio_policy: found" in final,
+                "guest_root_media_launched": "GUEST_ROOT_MEDIA_START\n" in wait,
+            }
+        if guest_root_media:
+            report["stock_media_autostart_disabled_in_guest"] = True
         result.write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -339,15 +395,21 @@ def main() -> None:
                         help="guest-only AVH19 iAP2 status diagnostic library")
     parser.add_argument("--guest-dio-trace-shim", type=Path,
                         help="guest-only AVH19 DIO instantiate call/return trace")
+    parser.add_argument("--wait-audio-policy", action="store_true",
+                        help="wait for guest media.audio_policy before starting DIO")
+    parser.add_argument("--guest-root-media", action="store_true",
+                        help="start stock mediaserver as guest root after disabling its auto-start")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
     digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
                            args.initrd, args.disable_media, args.profile,
-                           args.guest_ios_status_shim, args.guest_dio_trace_shim)
+                           args.guest_ios_status_shim, args.guest_dio_trace_shim,
+                           args.wait_audio_policy, args.guest_root_media)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
                  args.disable_media, args.profile, bool(args.guest_ios_status_shim),
-                 bool(args.guest_dio_trace_shim))
+                 bool(args.guest_dio_trace_shim), args.wait_audio_policy,
+                 args.guest_root_media)
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

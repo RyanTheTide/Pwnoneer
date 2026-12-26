@@ -29,12 +29,15 @@ candidates from being mistaken for physical support.
 | --- | --- | --- |
 | DMH-A5450BT WS01 3.0.04 | Physical root and cold-boot console | Already the released exact-build profile. Other regional builds need their own GOC/NVM checks. |
 | DMH-A5650BT WS02 1.0.07/1.0.08 | Official binary matches; QEMU UID-0 command and stock GOC two-boot wrapper marker | Physical USB ingress, installed hash/NVM readback, reversible YAFFS2 boot and Bluetooth checks. |
+| SPH-DA77DAB WS02 1.0.08 | [Official update](https://www.pioneer.com.au/wp-content/uploads/2024/02/SPH-DA77DAB-1.0.08.zip) contains the exact same `CUST_PIO.BIN` (SHA-256 `f1054d25...26c90f8`) as A5650BT 1.0.08, whose full ARM guest produced a UID-0 marker | Physical model/version/ingress and persistence checks. Firmware identity transfers the offline proof, not physical compatibility. |
 | DMH-A5650BT WS02 1.1.00 | Same server, changed plugin; 16-byte key accepted, 17+ rejected in QEMU | A different entry finding. Existing oversized-key payload cannot be retargeted by gadget offsets. |
 | DMH-A4450BT SC01-220516 | [Official AU product](https://www.pioneer.com.au/shop/car/multimedia-receivers/av-receivers/dmh-a4450bt/) says wired CarPlay/no Wi-Fi; [official update](https://www.pioneer.com.au/wp-content/uploads/2022/09/DMH-A4450BT-update-26.09.22.zip) has SC01 header | Extract and hash its CarPlay code, map USB iAP2/NCM and listener, then investigate an exact entry and boot path. |
 | DMH-AP6650BT WS05 3.0.07 | [Offline matrix](ap6650-offline.md): QEMU UID-0 command and stock GOC two-boot marker | Exact physical version/hash, USB stage, NAND backup, YAFFS2 and service-health checks. |
 | DMH-AP6650BT WS05 3.1.00–3.1.16 | Newer plugin; full 3.1.16 guest rejects 17-byte key with 466 | A different entry finding. Older gadget addresses do not bypass the ingress gate. |
 | DMH-Z6350BT / DMH-ZF9350BT 3.09 | [Official package comparison](z-series.md): `20MD` model headers differ, but all 283,794,992 bytes after offset 512 are identical | Decode image, extract exact CarPlay binary, map transport and boot loader. No WS01/02/05 inference. |
-| DMH-ZF7650BT 3.02 | [Official package comparison](z-series.md): `.avh` ZIP contains `24MD` program/system images for `KB083/XNES` | Independent extraction, entry and service gates. |
+| DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB 3.02 | [Official package comparison](z-series.md): `24MD` program payload is byte-identical across `KB083/XNES`, `KB082/XNEU` and `KB081/XNEU` | Extract executable program, then independent entry and service gates. `SYSTEM.DAT` differs. |
+| DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT 3.00 | [Official package comparison](z-series.md): three Latin American `24MD` program payloads are identical | Extract executable program, then independent entry and service gates. This program differs from 3.02. |
+| SPH-EVO109DAB 1.03 | [Official package comparison](z-series.md): `KB122/XNEU` `24MD` program and `DMH-SF1000` system | Independent extraction, entry and service gates. |
 
 Wired CarPlay can carry IP over USB after iAP2 negotiation, but that does
 not turn an ordinary USB host port into the A5450BT hotspot. The wired

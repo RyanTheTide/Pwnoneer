@@ -13,6 +13,8 @@ WS05 3.0.07 result and the newer 3.1.x key-length gate; it is not an
 installer profile either.
 The [porting matrix](docs/porting.md) tracks other models and the evidence
 needed to add them without weakening the exact-build gates.
+The [wireless CarPlay target matrix](docs/wireless-targets.md) tracks shared
+firmware images and the current ARM proof level across families.
 [Experimental WS02/WS05 installer candidates](experimental/multimodel/README.md)
 are available for review in the RC; they have QEMU proof only.
 

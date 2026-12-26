@@ -10,8 +10,14 @@ WS01 path has not been shown to run on any Z-series receiver.
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
+| SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
+| SPH-EVO107DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/SPH-EVO107DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96` |
+| DMH-ZF7650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF7650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759` |
+| DMH-ZF8750BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF8750BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `6d015b752aeade0bd9fe4ffe31f9ccb2fccb584e8d9e0c90d1b7a40fb1af0d68` |
+| DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
+| SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All three outer ZIPs passed a CRC check. The `20MD` headers identify the
+All nine outer ZIPs passed a CRC check. The `20MD` headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -29,6 +35,32 @@ a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies
 `DMH-ZF7650BT/XNES` and `KB083/XNES`. The system header identifies
 `DMH-SF900` in the same family. This is a separate container lineage from the
 Z6350BT/ZF9350BT pair.
+
+The SPH-EVO98DAB and SPH-EVO107DAB 3.02 `.avh` files have the same nested
+layout. Their `PROGRAM.DAT` headers identify `KB082/XNEU` and `KB081/XNEU`
+respectively. **All three 3.02 program payloads from offset 512 onward are
+byte-identical**, despite their different model headers:
+
+`SHA-256(PROGRAM.DAT[512:]) = 13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a`
+
+Their `SYSTEM.DAT` payload hashes differ, so only program-level analysis is
+shared at this point. The inner ZIP CRC checks passed.
+
+The Latin American ZF7650BT/ZF8750BT/ZF9650BT 3.00 packages have the same
+224,975,456-byte `PROGRAM.DAT` size and identical program bytes after their
+512-byte `24MD` headers. Their family IDs are `KB083/XNES`, `KB082/XNES`,
+and `KB081/XNES` respectively:
+
+`SHA-256(PROGRAM.DAT[512:]) = ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97`
+
+That 3.00 payload differs from the 3.02 payload above, as expected for a
+separate program release. These three packages have an extra outer ZIP layer
+with documentation and checksum utilities. We did not run those utilities.
+
+SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
+bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the
+225 MB `KB081`–`KB083` program and `DMH-SF900` system group. No shared
+payload has been established for EVO109DAB.
 
 The large payload areas have near-8-bit-per-byte entropy. Bounded scans found
 no raw ELF, SquashFS, or plaintext CarPlay/AirPlay strings. That is consistent
@@ -48,8 +80,10 @@ be applied to these files.
    writable boot path and a reversible physical recovery method.
 4. Only after physical validation, add an exact-build installer profile.
 
-The shared 3.09 payload means the first two models can share *analysis* once
-the container is decoded; the ZF7650BT needs its own extraction work.
+The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT one analysis path.
+The 3.00 and 3.02 `24MD` groups each have shared program payloads.
+EVO109DAB is a separate newer family. None has yet yielded ARM executables,
+so there is no Z/EVO QEMU entry proof.
 
 ## Related public work
 

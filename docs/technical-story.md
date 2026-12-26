@@ -247,3 +247,23 @@ iteration; Ryan set the scope, supplied the units, ran the physical tests,
 and called out results that did not match the easy story. That combination
 is why the dead ends are here too. They tell the next person which parts
 were actually measured.
+
+## Beyond the A5450BT
+
+Pwnoneer now tracks Pioneer models by exact update bytes in the
+[platform matrix](platform-support.md). The newer Z/EVO `20MD`/`23MD`/`24MD`
+updates have not yielded ARM executables; shared encrypted payloads are
+research groups, not installer profiles. The older AVH18/19 and AVIC18/19/20
+PRG updates are extractable. Five exact platform images have reached stock
+Android-init service startup in isolated ARM/QEMU guests.
+
+The [AVH19 guest work](avh19-offline.md) went farther. A plain guest had
+`IOSMgr` and DIO Binder names but no CarPlay listener. We traced the
+missing audio-policy service, an audio-track fault, the DIO client
+registration, the notification's CarPlay-ready bit, wireless setup type,
+and a wait for Bluetooth address. With each missing guest condition supplied
+explicitly inside QEMU, the extracted stock `DIOPlayer` owned IPv4 and
+IPv6 TCP listeners on port 7000 in repeated runs. That is an ARM
+runtime milestone for the exact AVH-Z9200DAB 1.07 image and its
+byte-identical Z9250BT 1.07 sibling. It is still an offline listener,
+with no phone handshake, new-model root entry, or receiver installation.

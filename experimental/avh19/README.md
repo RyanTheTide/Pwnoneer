@@ -209,3 +209,40 @@ stock DIO instantiate returned, the audio stub was called, and the DIO
 client slot was present when the synthetic status returned. No DIO
 callback or RTSP listener was observed. These are guest setup controls;
 they are not installer options and do not change any receiver.
+
+## Guest-only RTSP listener proof
+
+The final [AVH19 guest evidence](../../evidence/avh19-rtsp-listener-guest.json)
+adds an authenticated-state bit, wireless setup response and synthetic
+Bluetooth address to the disposable QEMU guest. Build the two shims from
+the exact libraries extracted above:
+
+```sh
+python3 experimental/avh19/build_guest_ios_status_shim.py \
+  --compiler ARM_CROSS_GCC --bionic-libc libc.so \
+  --libiosmgr libiosmgr.so --mark-carplay-ready \
+  --output guest-ios-ready.so
+python3 experimental/avh19/build_guest_dio_trace_shim.py \
+  --compiler ARM_CROSS_GCC --bionic-libc libc.so --bionic-libdl libdl.so \
+  --stub-audio-mute --stub-smartphone-setup --seed-bt-address \
+  --output guest-dio-listener.so
+```
+
+Run the full-init command above with the exact `avh19-z9200-1.07` profile
+and these options (omit `--disable-media`):
+
+```sh
+--wait-audio-policy --guest-root-media \
+--guest-ios-status-shim guest-ios-ready.so \
+--guest-dio-trace-shim guest-dio-listener.so
+```
+
+The `--guest-root-media` option starts stock `mediaserver` as root **inside
+QEMU** after disabling its automatic guest start. The shims run only in the
+guest processes; the official `/system` image is read-only. QEMU uses
+`restrict=on` and exposes no host port. Three bounded runs observed IPv4
+and IPv6 TCP listeners on port 7000, and `/proc` socket inodes identified
+`DIOPlayer` as their owner. The byte-identical AVH-Z9250BT 1.07 package
+has the same offline result by exact firmware identity. This is a local
+listener proof, not a phone handshake, vulnerability, root or hardware
+proof.

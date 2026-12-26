@@ -20,17 +20,22 @@ def sha256(path: Path) -> str:
 
 
 def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
-          output: Path, stub_audio_mute: bool = False) -> dict:
+          output: Path, stub_audio_mute: bool = False,
+          stub_smartphone_setup: bool = False,
+          seed_bt_address: bool = False) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
     for label, path in (("bionic_libc", bionic_libc), ("bionic_libdl", bionic_libdl)):
         actual = sha256(path)
         if actual != INPUTS[label]:
             raise ValueError(f"{label} SHA-256 mismatch: {actual}")
-    source = Path(__file__).with_name("guest_dio_instantiate_trace.c")
+    source = Path(__file__).with_name("guest_dio_bt_seed.c" if seed_bt_address
+                                     else "guest_dio_instantiate_trace.c")
     sources = [str(source)]
     if stub_audio_mute:
         sources.append(str(source.with_name("guest_audio_mute_stub.c")))
+    if stub_smartphone_setup:
+        sources.append(str(source.with_name("guest_setting_get_stub.c")))
     command = [str(compiler), "-shared", "-fPIC", "-mfloat-abi=softfp",
                "-fno-stack-protector", "-nostdlib", "-Wl,--hash-style=sysv",
                "-Wl,--allow-shlib-undefined", "-Wl,--no-as-needed",
@@ -47,14 +52,20 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
     for name in ("libc.so", "libdl.so"):
         if f"[{name}]" not in dynamic:
             raise ValueError(f"missing Android DT_NEEDED dependency: {name}")
-    if stub_audio_mute:
+    if stub_audio_mute or stub_smartphone_setup:
         symbols = subprocess.run(["readelf", "-Ws", str(output)], check=True,
                                  capture_output=True, text=True).stdout
-        if "_ZN7android10AudioTrack4muteEb" not in symbols:
+        if stub_audio_mute and "_ZN7android10AudioTrack4muteEb" not in symbols:
             raise ValueError("guest audio mute shim symbol missing")
+        if (stub_smartphone_setup and
+                "_ZN7android19SettingServerClient22getSmartphoneSetupTypeERiS1_"
+                not in symbols):
+            raise ValueError("guest smartphone setup shim symbol missing")
     return {"output_sha256": sha256(output), "bionic_libc_sha256": INPUTS["bionic_libc"],
             "bionic_libdl_sha256": INPUTS["bionic_libdl"], "guest_only": True,
-            "audio_mute_stub": stub_audio_mute}
+            "audio_mute_stub": stub_audio_mute,
+            "smartphone_setup_stub": stub_smartphone_setup,
+            "synthetic_bt_address": seed_bt_address}
 
 
 def main() -> None:
@@ -65,9 +76,14 @@ def main() -> None:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--stub-audio-mute", action="store_true",
                         help="emulate the failing AudioTrack::mute call in the guest only")
+    parser.add_argument("--stub-smartphone-setup", action="store_true",
+                        help="return guest wireless setup type 2 from the stock getter boundary")
+    parser.add_argument("--seed-bt-address", action="store_true",
+                        help="supply a synthetic Bluetooth address inside guest DIOManager")
     args = parser.parse_args()
     print(json.dumps(build(args.compiler, args.bionic_libc, args.bionic_libdl,
-                           args.output, args.stub_audio_mute), indent=2))
+                           args.output, args.stub_audio_mute,
+                           args.stub_smartphone_setup, args.seed_bt_address), indent=2))
 
 
 if __name__ == "__main__":

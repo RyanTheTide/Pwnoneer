@@ -1,0 +1,241 @@
+{
+  "models": [
+    "AVH-Z9200DAB 1.07",
+    "AVH-Z9250BT 1.07 by exact 23-member package identity"
+  ],
+  "evidence_scope": "isolated ARM/QEMU guest only",
+  "official_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "platform_ext4_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+  "guest_shims_sha256": {
+    "ios_ready": "cbd68368c761ce0f298027f3073842d44bb2e6a2be2924e99f2eae861bb1f801",
+    "dio_trace_audio_setting_bt": "f6ca12f47b794f3db6d9df65ad30ccb1a671a4072e352c9122fcf22db776b4f6"
+  },
+  "guest_inputs": [
+    "stock mediaserver launched as guest root after automatic service disabled",
+    "media.audio_policy readiness before DIO source trigger",
+    "AudioTrack::mute no-op in guest",
+    "IOSMgr CarPlay-ready bit and synthetic Wi-Fi status 2/1",
+    "DIO wireless setup getter response enabled=1 type=2",
+    "synthetic Bluetooth address 02:00:00:00:00:01"
+  ],
+  "qemu_network": "user-mode restrict=on; no host port forwarding",
+  "runs": [
+    {
+      "profile": "avh19-z9200-1.07",
+      "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+      "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+      "initrd_sha256": "10ab3fa1a9020a23b8055cd7c259230178d419019e5556f98ad69d657fe401cc",
+      "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+      "media_disabled_in_guest": false,
+      "qemu_exit": 0,
+      "timed_out": false,
+      "platform_mounted_readonly": true,
+      "stock_init_reached_monitor": true,
+      "data_manager_alive": true,
+      "setting_server_alive": true,
+      "mediaserver_alive": true,
+      "smartphone_player_alive": true,
+      "dio_player_alive": true,
+      "dio_binder_registered": true,
+      "smp_binder_registered": false,
+      "iosmgr_binder_registered": true,
+      "rtsp_listener_observed": true,
+      "tombstone_processes": [
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/DIOPlayer",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService"
+      ],
+      "guest_end": true,
+      "synthetic_iap2_status": {
+        "guest_only": true,
+        "shim_loaded": true,
+        "manager_found": true,
+        "client_slot_present": true,
+        "client_slot_missing": false,
+        "ready_bit_set_in_guest": true,
+        "status_call_returned": true,
+        "status_transition_observed": true,
+        "callback_delivery_proved": false
+      },
+      "dio_instantiate_trace": {
+        "guest_only": true,
+        "stock_call_entered": true,
+        "stock_symbol_resolved": true,
+        "stock_call_returned": true,
+        "audio_mute_stub_called": true,
+        "smartphone_setup_stub_called": true,
+        "synthetic_bt_address_seeded": true
+      },
+      "audio_policy_gate": {
+        "guest_only": true,
+        "ready_before_dio": true,
+        "registered_at_snapshot": true,
+        "guest_root_media_launched": true
+      },
+      "stock_media_autostart_disabled_in_guest": true
+    },
+    {
+      "profile": "avh19-z9200-1.07",
+      "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+      "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+      "initrd_sha256": "10ab3fa1a9020a23b8055cd7c259230178d419019e5556f98ad69d657fe401cc",
+      "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+      "media_disabled_in_guest": false,
+      "qemu_exit": 0,
+      "timed_out": false,
+      "platform_mounted_readonly": true,
+      "stock_init_reached_monitor": true,
+      "data_manager_alive": true,
+      "setting_server_alive": true,
+      "mediaserver_alive": true,
+      "smartphone_player_alive": true,
+      "dio_player_alive": true,
+      "dio_binder_registered": true,
+      "smp_binder_registered": false,
+      "iosmgr_binder_registered": true,
+      "rtsp_listener_observed": true,
+      "tombstone_processes": [
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger"
+      ],
+      "guest_end": true,
+      "synthetic_iap2_status": {
+        "guest_only": true,
+        "shim_loaded": true,
+        "manager_found": true,
+        "client_slot_present": true,
+        "client_slot_missing": false,
+        "ready_bit_set_in_guest": true,
+        "status_call_returned": true,
+        "status_transition_observed": true,
+        "callback_delivery_proved": false
+      },
+      "dio_instantiate_trace": {
+        "guest_only": true,
+        "stock_call_entered": true,
+        "stock_symbol_resolved": true,
+        "stock_call_returned": true,
+        "audio_mute_stub_called": true,
+        "smartphone_setup_stub_called": true,
+        "synthetic_bt_address_seeded": true
+      },
+      "audio_policy_gate": {
+        "guest_only": true,
+        "ready_before_dio": true,
+        "registered_at_snapshot": true,
+        "guest_root_media_launched": true
+      },
+      "stock_media_autostart_disabled_in_guest": true
+    },
+    {
+      "profile": "avh19-z9200-1.07",
+      "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+      "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+      "initrd_sha256": "6d081f497dba0f608567e07afda529a773a5c3eaeaf9a835cb7664ce9f1d9e3c",
+      "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+      "media_disabled_in_guest": false,
+      "qemu_exit": 0,
+      "timed_out": false,
+      "platform_mounted_readonly": true,
+      "stock_init_reached_monitor": true,
+      "data_manager_alive": true,
+      "setting_server_alive": true,
+      "mediaserver_alive": true,
+      "smartphone_player_alive": true,
+      "dio_player_alive": true,
+      "dio_binder_registered": true,
+      "smp_binder_registered": false,
+      "iosmgr_binder_registered": true,
+      "rtsp_listener_observed": true,
+      "tombstone_processes": [
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/surfaceflinger",
+        "/system/bin/surfaceflinger",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger",
+        "/system/bin/VoicePlaybackService",
+        "/system/bin/surfaceflinger"
+      ],
+      "guest_end": true,
+      "synthetic_iap2_status": {
+        "guest_only": true,
+        "shim_loaded": true,
+        "manager_found": true,
+        "client_slot_present": true,
+        "client_slot_missing": false,
+        "ready_bit_set_in_guest": true,
+        "status_call_returned": true,
+        "status_transition_observed": true,
+        "callback_delivery_proved": false
+      },
+      "dio_instantiate_trace": {
+        "guest_only": true,
+        "stock_call_entered": true,
+        "stock_symbol_resolved": true,
+        "stock_call_returned": true,
+        "audio_mute_stub_called": true,
+        "smartphone_setup_stub_called": true,
+        "synthetic_bt_address_seeded": true
+      },
+      "rtsp_port7000_owned_by_dio": true,
+      "audio_policy_gate": {
+        "guest_only": true,
+        "ready_before_dio": true,
+        "registered_at_snapshot": true,
+        "guest_root_media_launched": true
+      },
+      "stock_media_autostart_disabled_in_guest": true
+    }
+  ],
+  "socket_ownership": {
+    "ipv4_and_ipv6_port_7000_inodes": [
+      "11924",
+      "11925"
+    ],
+    "dio_fd_inodes": [
+      "11922",
+      "11923",
+      "11924",
+      "11925",
+      "11926",
+      "11928"
+    ],
+    "all_listener_inodes_in_DIOPlayer_fds": true
+  },
+  "debugger_gates": {
+    "listener_callback": "Clean GDB breakpoint at IAP2Wrapper::IAP2listener::onDeviceStatus, mode=2 status=1 in synthetic-ready guest",
+    "setting_off": "isDioSettingValid(2) returned 0 with stock setup enabled=1 type=0",
+    "setting_on": "isDioSettingValid(2) returned 1 with guest setup getter enabled=1 type=2",
+    "certification_readiness": "startDIOCertification readiness byte was 1",
+    "apple_dio_readiness": "startAppleDio early gate value was 1",
+    "bluetooth_wait": "With empty guest Bluetooth address, DIOManager::waitForBt breakpoint fired"
+  },
+  "proved": "Stock DIOPlayer in the isolated guest owned IPv4 and IPv6 TCP listeners on port 7000 when the listed synthetic guest inputs were supplied.",
+  "not_proved": [
+    "RTSP request or CarPlay handshake",
+    "real iAP2 phone negotiation",
+    "root entry",
+    "persistence",
+    "physical receiver behavior",
+    "applicability to encrypted Z/EVO families"
+  ]
+}

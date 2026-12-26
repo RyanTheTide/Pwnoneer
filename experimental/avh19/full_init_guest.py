@@ -203,7 +203,24 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
             probe = probe.replace(marker, "echo GUEST_DIO_INSTANTIATE_MARKER\n"
                                   "/bin/busybox cat /data/dio-instantiate.log 2>&1\n"
                                   "echo GUEST_AUDIO_MUTE_MARKER\n"
-                                  "/bin/busybox cat /data/audio-mute-stub.log 2>&1\n" + marker)
+                                  "/bin/busybox cat /data/audio-mute-stub.log 2>&1\n"
+                                  "echo GUEST_SETTING_GET_MARKER\n"
+                                  "/bin/busybox cat /data/guest-setting-get.log 2>&1\n"
+                                  "echo GUEST_BT_SEED_MARKER\n"
+                                  "/bin/busybox cat /data/guest-bt-seed.log 2>&1\n" + marker)
+            marker = "echo AVH19_FULL_END\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest final probe layout changed")
+            sockets = ("echo GUEST_PORT7000_PROC\n"
+                       "/bin/busybox cat /proc/net/tcp /proc/net/tcp6 | /bin/busybox grep ':1B58'\n"
+                       "echo GUEST_DIO_FDS\n"
+                       "for pid in $(/bin/busybox pidof DIOPlayer); do\n"
+                       "  for fd in /proc/$pid/fd/*; do\n"
+                       "    link=$(/bin/busybox readlink \"$fd\" 2>/dev/null)\n"
+                       "    case \"$link\" in socket:*) echo \"$pid $fd $link\" ;; esac\n"
+                       "  done\n"
+                       "done\n")
+            probe = probe.replace(marker, sockets + marker)
         if wait_audio_policy:
             marker = "LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.source.dio 1\n"
             if probe.count(marker) != 1:
@@ -349,7 +366,10 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "manager_found": "manager-found\n" in section,
                 "client_slot_present": "client-present\n" in section,
                 "client_slot_missing": "client-missing\n" in section,
+                "ready_bit_set_in_guest": "ready-bit-set\n" in section,
                 "status_call_returned": "status-returned\n" in section,
+                "status_transition_observed": ("status-not-1\n" in section and
+                                               "status-now-1\n" in section),
                 "callback_delivery_proved": False,
             }
         if dio_instantiate_trace:
@@ -363,7 +383,22 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "stock_symbol_resolved": "instantiate-resolved\n" in section,
                 "stock_call_returned": "instantiate-returned\n" in section,
                 "audio_mute_stub_called": "mute-stub-called\n" in section,
+                "smartphone_setup_stub_called": "setup-get-stub-called\n" in section,
+                "synthetic_bt_address_seeded": "guest-bt-seeded\n" in section,
             }
+            port_marker = "GUEST_PORT7000_PROC\n"
+            fd_marker = "GUEST_DIO_FDS\n"
+            ports = (normalized.split(port_marker, 1)[1].split(fd_marker, 1)[0]
+                     if port_marker in normalized and fd_marker in normalized else "")
+            fds = (normalized.split(fd_marker, 1)[1].split("AVH19_FULL_END", 1)[0]
+                   if fd_marker in normalized else "")
+            port_inodes = set()
+            for line in ports.splitlines():
+                fields = line.split()
+                if len(fields) > 9 and fields[1].endswith(":1B58") and fields[3] == "0A":
+                    port_inodes.add(fields[9])
+            dio_inodes = set(re.findall(r"/proc/\d+/fd/\d+ socket:\[(\d+)\]", fds))
+            report["rtsp_port7000_owned_by_dio"] = bool(port_inodes & dio_inodes)
         if wait_audio_policy:
             normalized = text.replace("\r\n", "\n").replace("\r", "\n")
             wait = (normalized.split("GUEST_AUDIO_POLICY_WAIT\n", 1)[1]

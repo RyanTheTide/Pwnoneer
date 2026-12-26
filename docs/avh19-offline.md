@@ -166,10 +166,40 @@ starting DIO. A second guest shim returned success from the failing
 In **two runs with the same guest initramfs**, stock
 `DIOService::instantiate` returned, and the DIO client slot was present
 when the synthetic `IOSMgr` Wi-Fi status call returned. Both Binder
-services stayed registered. No RTSP listener appeared. The remaining
-gate is to observe the DIO callback itself, then satisfy its setting and
-readiness checks. This does not prove a real CarPlay session, root entry,
-or physical hardware behavior.
+services stayed registered. No RTSP listener appeared in those runs.
+At that stage, callback delivery and its setting/readiness checks were
+still open. This did not prove a real CarPlay session, root entry, or
+physical hardware behavior.
+
+## Stock RTSP listener with synthetic guest inputs
+
+The [reproducible ARM guest recipe](../experimental/avh19/README.md#guest-only-synthetic-iap2-status-gate)
+then supplied three additional **guest-only** conditions: the stock
+`IOSMgr` CarPlay-ready bit, smartphone setup type `2` at DIO's setting
+getter, and a synthetic Bluetooth address in the DIO manager. These
+were needed in this display-less, phone-less QEMU environment. The stock
+AVH19 platform image remained mounted read-only; no vendor binary on disk
+was patched.
+
+The exact-binary debugger trace reached `IAP2Wrapper::onDeviceStatus`
+with Wi-Fi mode/status `2/1`. With the stock guest setting type `0`,
+`isDioSettingValid(2)` returned `0`. With the guest getter returning
+type `2`, it returned `1`; `startMdnsAndDio` and
+`startDIOCertification` ran, with certification readiness byte `1`.
+`startAppleDio` was reached, but waited in `DIOManager::waitForBt`
+while the guest Bluetooth address was empty. The synthetic address
+removed that guest wait.
+
+In [three bounded runs built from the public sources](../evidence/avh19-rtsp-listener-guest.json),
+the extracted stock `DIOPlayer` opened IPv4 and IPv6 TCP listeners on
+port **7000**. A separate `/proc` socket-inode check matched both listener
+inodes to `DIOPlayer` file descriptors. QEMU networking was restricted
+and exposed no host port. These runs prove the firmware-derived local
+RTSP listener can start with the specified synthetic guest inputs. They
+do **not** prove an RTSP request/response, a real iPhone/iAP2 handshake,
+an entry vulnerability, UID-0 execution, persistence, or behavior on a
+physical receiver. The next protocol gate is a benign RTSP exchange
+against the guest listener, followed by an exact-binary entry test.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

@@ -18,6 +18,17 @@
   "test": "For each modulus, apply RSA public operation with exponents 3 and 65537 to blocks 0x100 and 0x200 of both Pioneer headers, treating each block as big- and little-endian. Look for shared PKCS#1 type-1/type-2 padding or a PSS trailer in both results.",
   "joint_padding_hits": 0,
   "recovery_binary_20md_marker_found": false,
+  "lk_rom_raw_modulus_check": {
+    "source": "https://github.com/rgerganov/gen5fw/files/10799884/lk.rom.zip",
+    "zip_sha256": "059d9d092eb213555d8584246cba464182926b89912f9c8431c8ea53475ad60e",
+    "lk_rom_sha256": "d8f60bd5c30068fb9b47a596d6e3f8c40de2404164abff378cedca6977e4b40d",
+    "lk_rom_bytes": 296856,
+    "scan": "Every four-byte-aligned 256-byte window, big- and little-endian modulus, at least 2040 bits and odd; test first WT7600NEX 2.01 block 0x100 under exponents 3/65537 and both signature byte orders for PKCS#1 type-1 padding or a PSS trailer, then require the same form on Z6350BT 2.01.",
+    "candidate_moduli": 61607,
+    "first_signature_padding_hits": 1428,
+    "joint_padding_hits": 0,
+    "rom_20md_marker_found": false
+  },
   "conclusion": "No tested Android recovery key validated as the Pioneer 2.01 header or wrapped-key verifier. The shared TCC897x reference is not evidence of shared OEM update keys.",
   "not_excluded": ["a Pioneer-specific key", "another exponent or signature encoding", "a key elsewhere in that platform", "an unrelated updater implementation"]
 }

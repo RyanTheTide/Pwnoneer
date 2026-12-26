@@ -501,6 +501,16 @@ WT7600NEX/Z6350BT 2.01 headers under the tested exponents and byte
 orders. The recovery binary also had no `20MD` marker. The TCC897x
 string observed in a WT7600NEX component does not make another OEM's
 recovery keys Pioneer verifier keys.
+An additional bounded scan of a public TCC897x `lk.rom` tested 61,607
+four-byte-aligned raw modulus candidates; none gave joint PKCS#1
+type-1 or PSS-trailer evidence on the two Pioneer 2.01 headers. That
+does not exclude an unaligned or differently encoded key.
+
+The extra [Windows checksum files](../evidence/zf7650-300-outer-tools.json)
+in the Latin American ZF7650BT 3.00 ZIP were inspected without running
+them. The supplied batch file calls `md5sum.exe --check Navi.md5`, and
+the MD5 list targets the inner update ZIP. That is an archive integrity
+check, not an observed `24MD` signature or decrypt operation.
 
 We also tested whether the differing `0x100–0x1ff` blocks themselves reveal
 a common public modulus. The [reproducible GMP check](../experimental/recover_md_public_modulus.py)

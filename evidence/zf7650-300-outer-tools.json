@@ -1,0 +1,15 @@
+{
+  "scope": "Static inspection of utility files bundled with Latin American ZF7650BT 3.00 update",
+  "offline_only": true,
+  "official_package": "https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF7650BT_ES_03000800.zip",
+  "official_package_sha256": "0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759",
+  "outer_files": [
+    {"name": "md5sum.exe", "bytes": 30720, "sha256": "f1b858e8fef2b5d385bff47022049a6e2e1f71e3e382f0d1d8fdfa2977328271", "format": "PE32 Windows console executable"},
+    {"name": "CheckMd5.bat", "bytes": 245, "sha256": "f481addc0c531bd4ea36afb97605ce9e193bea10d07ed116cf02ab9fc59ec3b5"},
+    {"name": "Navi.md5", "bytes": 55, "sha256": "8103c172697ea744a4a2a8e986f10e6566efe1d7488b4454cbe3be60a8ed7ce9"}
+  ],
+  "observed_batch_action": "md5sum.exe --check Navi.md5",
+  "md5_target": "DMH-ZF7650BT_ES.zip",
+  "conclusion": "The bundled batch file checks the inner update ZIP's MD5. These files do not provide a demonstrated 24MD signature verifier or decryptor.",
+  "not_proven": ["any decryption key in the receiver", "the full behavior of the Windows executable", "24MD verification logic"]
+}

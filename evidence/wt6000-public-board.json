@@ -1,0 +1,35 @@
+{
+  "scope": "Public WT6000NEX internal photographs and media-board service-part revision lead",
+  "source_model": "DMH-WT6000NEX",
+  "fcc_id": "AJDK125",
+  "public_filings": [
+    {
+      "url": "https://fccid.io/m/50375c272e44e44e399be7cb92dc7398a00be9f6fe7ac682bccddf63edcb0dde.pdf",
+      "document_id": "7360379",
+      "pages": 5,
+      "pdf_sha256": "50375c272e44e44e399be7cb92dc7398a00be9f6fe7ac682bccddf63edcb0dde"
+    },
+    {
+      "url": "https://fccid.io/m/14025f6bbca78ae4d6c1826472f5dba89d1450cf67a1671d768b1303a90919cf.pdf",
+      "document_id": "7360383",
+      "pages": 5,
+      "pdf_sha256": "14025f6bbca78ae4d6c1826472f5dba89d1450cf67a1671d768b1303a90919cf"
+    }
+  ],
+  "observations": [
+    "Both FCC photo sets label a DMH-WT6000NEX side view and show internal boards, PCB sides A/B and an RF module.",
+    "The main-board photographs show several IC packages and connectors, but the available image resolution did not establish the main SoC or nonvolatile storage part number."
+  ],
+  "parts_sources": [
+    {
+      "url": "https://www.pacparts.com/images/reference/950/DMHWT6000NEX.pdf",
+      "finding": "Pioneer service-parts excerpt lists WT6000NEX media unit CXY8751, EVO107DAB CXY8753 and ZF7650BT CXY8760."
+    },
+    {
+      "url": "https://www.pacparts.com/pioneer-dmhwt6000nex-2",
+      "finding": "Parts distributor lists WT6000NEX media units GXA1709 and CXY8751 on opposite sides of a serial-number cutoff around EI**12086; the listing's 'below' and 'above' phrases overlap at the cutoff itself."
+    }
+  ],
+  "conclusion": "The public photographs and parts listing strengthen physical-family mapping and show that WT6000NEX has at least a listed media-unit revision boundary. They do not supply executable firmware, readable processor/storage markings, a board pinout or a safe read-only dump procedure for Z/EVO models.",
+  "not_proven": ["WT5000NEX or Australian-model board identity", "exact SoC", "storage type and capacity", "UART pinout", "ARM entry", "installer compatibility"]
+}

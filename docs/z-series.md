@@ -268,6 +268,14 @@ an open question. It does not include EVO98DAB, EVO109DAB or WT5000NEX
 in that set. The service-parts evidence cannot establish where CarPlay
 runs, how the `24MD` payload is decrypted, or what Maestro sends.
 
+The [WT6000NEX FCC internal photos](../evidence/wt6000-public-board.json)
+show PCB sides A/B and the RF module. They do not expose legible SoC or
+storage markings at the filed resolution. A parts distributor separately
+lists two WT6000NEX media-unit part numbers across a serial-number
+boundary. This makes board revision an explicit hardware gate even for
+that single US model; it cannot be used as a pinout or flash map for
+EVO107DAB or ZF7650BT.
+
 The same-region WT6000NEX/WT5000NEX pair also gives two different
 model-specific `0x100–0x1ff` blocks over one common encrypted program.
 An [offline RSA hypothesis check](../evidence/us-maestro-24md-rsa-hypotheses.json)

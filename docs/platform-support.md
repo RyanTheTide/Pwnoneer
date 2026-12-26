@@ -125,7 +125,9 @@ also names EVO107DAB and ZF7650BT in the same exploded-view family;
 their media service units have different part numbers. This strengthens
 the hardware-lineage lead for those two models without proving identical
 boards, the Maestro output, or an installer path. EVO98DAB and EVO109DAB
-are not named in that service excerpt.
+are not named in that service excerpt. [WT6000NEX FCC photos and parts
+listings](../evidence/wt6000-public-board.json) also leave the chip markings
+unreadable and identify a media-unit revision boundary within WT6000NEX.
 
 Pioneer's [EVO107DAB-UNI](https://pioneer-car.eu/sph-evo107dab)
 and [EVO109DAB-UNI](https://pioneer-car.eu/sph-EVO109dab) descriptions

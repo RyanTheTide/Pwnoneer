@@ -67,8 +67,8 @@ is known, with no suitable package analysis yet.
 | DMH-WT3800NEX `2.00` | **Firmware grouped** | The [complete `23MD` OTA program](../evidence/ota-20md-23md-families.json) matches Australian ZF8550BT 2.00 from `0x200` onward. Six other current `23MD` delivery variants match its first 8 MiB payload and later chunk CRC lists; their full bytes remain unchecked. No decrypted executable or ARM entry proof. |
 | DMH-WT7600NEX `3.05` | **Firmware identified** | A [complete archived 3.05 ZIP](../evidence/wt7600-305-20md-archive.json) passed CRC and contains a hash-pinned `20MD`/`KM950/XNUC` program. [ZDI reports an update-verification flaw on this version](https://www.zerodayinitiative.com/advisories/ZDI-25-352/), fixed in 3.07. We have no matching updater binary, decrypted executable, QEMU entry or hardware result. |
 | DMH-WT8600NEX / DMH-WC6600NEX `3.05` | **Firmware prefix identified** | The first 4096 program bytes of their archived ZIPs have model-specific headers and the same measured `0x200–0xfff` update data as the WT7600NEX 3.05 sample. [Bounded evidence](../evidence/wt7600-305-20md-archive.json). Complete package identity, vulnerability applicability and ARM behavior are unproved. |
-| [DMH-WT8000NEX SPHERA](https://usa.pioneer/products/dmh-wt8000nex) US `1.03` | **Catalogued** | Pioneer lists wireless CarPlay and a [model-specific 1.03 update](https://usa.pioneer/blogs/tech-tips/firmware-version-1-03-now-available-for-pioneer-sphera-dmh-wt8000nex). Exact package bytes, container and ARM implementation have not been checked; no identity with EVO109DAB is assumed. |
-| [DMH-WT6000NEX](https://usa.pioneer/products/dmh-wt6000nex) / [DMH-WT5000NEX](https://usa.pioneer/products/dmh-wt5000nex) US `3.00` | **Catalogued Maestro models** | Pioneer lists wireless CarPlay and iDatalink Maestro for both, and its [current update notice](https://usa.pioneer/blogs/tech-tips/firmware-version-1-03-now-available-for-pioneer-sphera-dmh-wt8000nex) names separate 3.00 packages. Their exact firmware bytes, CarPlay metadata output and ARM behavior remain unverified. |
+| [DMH-WT8000NEX SPHERA](https://usa.pioneer/products/dmh-wt8000nex) US `1.03` | **Firmware identified** | Its [exact current ZIP](../evidence/us-maestro-24md-packages.json) contains a `24MD` `KB122/XNUC` program and no system member. The program differs in size and complete payload hash from EVO109DAB `KB122/XNEU` 1.03. No decrypted ARM executable or entry proof. |
+| [DMH-WT6000NEX](https://usa.pioneer/products/dmh-wt6000nex) / [DMH-WT5000NEX](https://usa.pioneer/products/dmh-wt5000nex) US `3.02` | **Firmware grouped** | Both [exact current ZIPs](../evidence/us-maestro-24md-packages.json) have `24MD` program bytes from `0x200` onward identical to ZF7650BT/EVO98DAB/EVO107DAB 3.02; their `SYSTEM.DAT` bytes differ. No decrypted ARM executable, CarPlay metadata output or physical/installer proof. |
 | [DMH-W3000NEX](https://usa.pioneer/products/dmh-w3000nex) / [DMH-W3050NEX](https://usa.pioneer/collections/apple-car-play/products/dmh-w3050nex) `PIO_WS02_1.1.08` | **Offline update-derived UID-0 proof; prior wireless entry rejected** | Their [exact current model ZIPs](ws02-us-1108-offline.md) contain the same complete Gemini image as DA77DAB 1.1.08. Its stock CarPlay guest rejected the older oversized-key path. Separate private rebuilt updates for each US ZIP passed modeled checks and booted UID-0 markers in ARM/QEMU. [Independent W3050 hardware modification](gemini-update-path.md) is prior art, not a Pwnoneer hardware result. No physical install or persistence proof. |
 | DMH-W3000NEX `PIO_WS02_1.0.05` | **ARM proof, archived firmware** | The [exact archived image](w3000-1005-offline.md) passed stock update checks, has byte-identical CarPlay server/plugin to A5650BT 1.0.07, and ran a UID-0 command in a stock-only W3000 ARM guest under synthetic MFi/MMIO; two earlier runs agreed. No physical W3000, persistence or current 1.1.08 result. |
 | [DMH-SZ500](https://jpn.pioneer/ja/carrozzeria/car_av/displayaudio/dmh-sz500/) | **Catalogued** | Pioneer Japan lists wireless CarPlay and a [WS02 1.1.00 update](https://jpn.pioneer/ja/car/dl/dmh-sz500/). Exact package bytes have not been compared with the ARM guests. |
@@ -125,10 +125,11 @@ also names all four pictured models and advertises firmware updates. A
 distribution API path, but no update response, decrypted program or
 CarPlay-to-Maestro field was observed.
 
-Pioneer also lists Maestro compatibility for the catalogued US
+Pioneer also lists Maestro compatibility for the US
 [WT6000NEX](https://usa.pioneer/products/dmh-wt6000nex) and
-[WT5000NEX](https://usa.pioneer/products/dmh-wt5000nex). Their update
-bytes and receiver-to-cluster CarPlay fields have not been checked here.
+[WT5000NEX](https://usa.pioneer/products/dmh-wt5000nex). Their current
+3.02 update bytes are [grouped above](../evidence/us-maestro-24md-packages.json);
+receiver-to-cluster CarPlay fields have not been checked here.
 
 This is useful prior art for the owner's Amarok cluster project. An
 [iDatalink VW owner guide](https://images.idatalink.com/corporate/Content/Manuals/RR-VW/KEN-RR%28SR%29-VW01-DS-EN-OG_20140708.pdf)

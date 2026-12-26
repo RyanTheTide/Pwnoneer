@@ -22,6 +22,8 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | SPH-EVO93DAB | [Pioneer Europe 3.09 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver309.ZIP) | 3.09 | `SPH-EVO93DAB.avh`, `20MD` | `a49004e98654c126bf6b9f8d035bc2affa7c2e2976baec56daa9f99651e935b3` |
 | SPH-EVO93DAB | [Pioneer Europe 3.08 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver308.ZIP) | 3.08 | `SPH-EVO93DAB.avh`, `20MD` | `e2df6a580b47d2e5987f6cb73b302603559d772aca5d28fc5c4c8737813d4dfe` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
+| DMH-WT6000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt6000nex) | 3.02 | `.avh` ZIP containing `24MD` program and system | `4fe9a41bf259040d23b137abb0f834c222231d272b4e64bedb6365742e5aafa8` |
+| DMH-WT5000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt5000nex) | 3.02 | `.avh` ZIP containing `24MD` program and system | `b0cbf56fe58f80cc1c4af3ded72322d940ef3c9e9432e3e59948ac8e94c5e13e` |
 | DMH-ZF7650BT / DMH-ZF9650BT XNES | [Pioneer India 1.03 download](https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/) | 1.03 | direct `DMH-SF900_Firm241000.PRG`, no plaintext `24MD` header | `08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0` |
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | DMH-WT3800NEX | [Pioneer OTA index](https://firmware.pofmobilethings.com/23midda/version/SummaryInfo.json) | 2.00 | Reconstructed `DMH-WT3800NEX.avh`, `23MD` | Program SHA-256 `85794c586c103ef6bae4b50e18fff75ac8c73f8dff3a9a9f20310d43b8f2c976` |
@@ -34,8 +36,9 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
+| DMH-WT8000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt8000nex) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `326ef32e4695db3c8ab51b345050ec5ab11d110ac2e824a560eaad3031c6b04b` |
 
-All seventeen outer ZIPs passed a CRC check. The separate direct 1.03 PRG
+The downloaded ZIPs passed CRC checks. The separate direct 1.03 PRG
 has no ZIP CRC. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
@@ -183,8 +186,31 @@ not establish identical system data or a common installer target.
 
 SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
 bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the
-225 MB `KB081`–`KB083` program and `DMH-SF900` system group. No shared
+225 MB `KB081`–`KB084` program and `DMH-SF900` system group. No shared
 payload has been established for EVO109DAB.
+
+The current US WT6000NEX and WT5000NEX 3.02 ZIPs add `KB081/XNUC`
+and `KB084/XNUC` to the 225,039,152-byte `24MD` program group. Both
+have the same complete program bytes from offset `0x200` as ZF7650BT,
+EVO98DAB and EVO107DAB 3.02:
+
+`SHA-256(PROGRAM.DAT[0x200:]) = 13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a`
+
+Their `SYSTEM.DAT` members differ in size and hash. The current US
+WT8000NEX 1.03 is a separate `KB122/XNUC` update: its 289,640,704-byte
+program has payload SHA-256
+`a72500dd37d4394dd461b033d628159ed4cd00b4847c32388f15bcb88c129abe`.
+It differs from EVO109DAB's `KB122/XNEU` 1.03 program in size and
+payload hash, and the WT8000NEX ZIP lacks `SYSTEM.DAT`. A shared KB122
+platform label does not establish firmware identity. [All five nested
+package fingerprints](../evidence/us-maestro-24md-packages.json) were
+produced by the read-only [inspector](../experimental/inspect_nested_md_package.py):
+
+```sh
+python3 experimental/inspect_nested_md_package.py WT6000NEX.zip
+python3 experimental/inspect_nested_md_package.py WT5000NEX.zip
+python3 experimental/inspect_nested_md_package.py WT8000NEX.zip
+```
 
 The large payload areas have near-8-bit-per-byte entropy. Bounded scans found
 no raw ELF, SquashFS, or plaintext CarPlay/AirPlay strings. That is consistent

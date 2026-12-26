@@ -1,0 +1,176 @@
+{
+  "scope": "Current US PxLink/Maestro Pioneer nested 24MD packages, compared with Australian/European model families",
+  "offline_only": true,
+  "retrieved_utc": "2026-12-26T19:37:24Z",
+  "analyzer": "experimental/inspect_nested_md_package.py",
+  "analyzer_sha256": "bb21d40d9ee6814cb13a17e8929ebc6aa318b72ab79774924c01b3b8ab1988ce",
+  "us_models": [
+    {
+      "model": "DMH-WT6000NEX",
+      "support_version": "3.02",
+      "pioneer_support_page": "https://support.usa.pioneer/portal/en/kb/articles/dmh-wt6000nex",
+      "pioneer_file_page": "https://workdrive.zohoexternal.com/file/t6av5306cb894962e4053a56f63c8f6616efd",
+      "outer_zip_sha256": "4fe9a41bf259040d23b137abb0f834c222231d272b4e64bedb6365742e5aafa8",
+      "outer_avh_name": "Update/DMH-WT6000NEX_UC.avh",
+      "outer_avh_bytes": 225352544,
+      "outer_avh_sha256": "11def92f15f5d3530598cebb3291ff208ce45d27252db8a29f3837d6f10a5d0e",
+      "outer_and_inner_zip_crc_passed": true,
+      "members": [
+        {
+          "name": "PROGRAM.DAT",
+          "bytes": 225039152,
+          "sha256": "148c878176250a5bbd7f7247c57c54cbba89ea14426483be55f82aa1fb571ded",
+          "magic": "24MD",
+          "model": "DMH-WT6000NEX/XNUC",
+          "family": "KB081/XNUC",
+          "version_field_hex": "000302030101",
+          "header_512_sha256": "78e61e05e2fe84904a900de73d2776b6f9cbbc6081286df2381e456015c50657",
+          "block_0x200_0x300_sha256": "0f62f13a33e07d7b4a6e3b48b3ceeeff43f3b111abc53bd56c21237a6cc278a0",
+          "bytes_after_0x200_sha256": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+          "first_payload_mib_entropy_bits_per_byte": 7.999831,
+          "raw_marker_hits": {
+            "\u007fELF": 0,
+            "hsqs": 0,
+            "070701": 0,
+            "CarPlay": 0
+          }
+        },
+        {
+          "name": "SYSTEM.DAT",
+          "bytes": 313104,
+          "sha256": "48a27893bb9f75d85918251bc607d8364a6fd6f32ccb67b784a3b472f9489d58",
+          "magic": "24MD",
+          "model": "DMH-SF900",
+          "family": "KB081/XNUC",
+          "version_field_hex": "000007080101",
+          "header_512_sha256": "a8525b64a4e24ee8e877882630f581d490953304e5036e0a0394158ee8d290d2",
+          "block_0x200_0x300_sha256": "bb3e66d6e2b6cb6d0a4a4dbc325116a4c1febcdf61a97838f8de2c7b8ed6a137",
+          "bytes_after_0x200_sha256": "ae21c7bb74455d314a8f09bb2dc4420b80d246b781012b975b2fea9609bcb310",
+          "first_payload_mib_entropy_bits_per_byte": 7.999324,
+          "raw_marker_hits": {
+            "\u007fELF": 0,
+            "hsqs": 0,
+            "070701": 0,
+            "CarPlay": 0
+          }
+        }
+      ],
+      "analyzer_result_sha256": "fa386d499c74633a207aef0d272b59276062ad91ba2c0dab4db307f071a57375"
+    },
+    {
+      "model": "DMH-WT5000NEX",
+      "support_version": "3.02",
+      "pioneer_support_page": "https://support.usa.pioneer/portal/en/kb/articles/dmh-wt5000nex",
+      "pioneer_file_page": "https://workdrive.zohoexternal.com/file/t6av550dbb517c7d242c38c6a57d4d1c4efd6",
+      "outer_zip_sha256": "b0cbf56fe58f80cc1c4af3ded72322d940ef3c9e9432e3e59948ac8e94c5e13e",
+      "outer_avh_name": "Update/DMH-WT5000NEX_UC.avh",
+      "outer_avh_bytes": 225334928,
+      "outer_avh_sha256": "97ccaa8ff7ccdf0f5157bdb0ce9714c633974223aa0312a353b2667f94312767",
+      "outer_and_inner_zip_crc_passed": true,
+      "members": [
+        {
+          "name": "PROGRAM.DAT",
+          "bytes": 225039152,
+          "sha256": "fb667c455b3be4d21e5ec2e66a0fc5049ec78bf2a086fc4b5793833851c5eb5f",
+          "magic": "24MD",
+          "model": "DMH-WT5000NEX/XNUC",
+          "family": "KB084/XNUC",
+          "version_field_hex": "000302030101",
+          "header_512_sha256": "31a30769843c8d2a6ec957a9db68d1f7395f99e1155f5d5d4ad3d537284af568",
+          "block_0x200_0x300_sha256": "0f62f13a33e07d7b4a6e3b48b3ceeeff43f3b111abc53bd56c21237a6cc278a0",
+          "bytes_after_0x200_sha256": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+          "first_payload_mib_entropy_bits_per_byte": 7.999831,
+          "raw_marker_hits": {
+            "\u007fELF": 0,
+            "hsqs": 0,
+            "070701": 0,
+            "CarPlay": 0
+          }
+        },
+        {
+          "name": "SYSTEM.DAT",
+          "bytes": 295488,
+          "sha256": "6f34b52b3e62535ff9d005a50ae75db7533038ae65374834228f603a20686b58",
+          "magic": "24MD",
+          "model": "DMH-SF900",
+          "family": "KB084/XNUC",
+          "version_field_hex": "000007080101",
+          "header_512_sha256": "caab1a5b46abe47ed04be94b8e3d216e1f3ea77751d2c97f4acde7e6c91417c1",
+          "block_0x200_0x300_sha256": "be9d84b045936e0293bdf26ce9a035d9a459ae901a6740d22a15ebf7735563d2",
+          "bytes_after_0x200_sha256": "8627a46a965115b9be165c281d4bce2e5606341e2d9d75f03876b0e477259e8d",
+          "first_payload_mib_entropy_bits_per_byte": 7.999449,
+          "raw_marker_hits": {
+            "\u007fELF": 0,
+            "hsqs": 0,
+            "070701": 0,
+            "CarPlay": 0
+          }
+        }
+      ],
+      "analyzer_result_sha256": "6bfe9e99b4c38cc2da910e6297e770d07c3c29167303a67851ad7760f53aba1c"
+    },
+    {
+      "model": "DMH-WT8000NEX",
+      "support_version": "1.03",
+      "pioneer_support_page": "https://support.usa.pioneer/portal/en/kb/articles/dmh-wt8000nex",
+      "pioneer_zip_url": "https://images.salsify.com/raw/upload/s--r67UU4RT--/lbowlss3wfj9bdaldrvy.zip",
+      "outer_zip_sha256": "326ef32e4695db3c8ab51b345050ec5ab11d110ac2e824a560eaad3031c6b04b",
+      "outer_avh_name": "Update/DMH-WT8000NEX_UC.avh",
+      "outer_avh_bytes": 289640860,
+      "outer_avh_sha256": "a395d9e45e8a886a1bf4db4f7070ac1ca47c51ee186c332e541b3fbf2f0c4f06",
+      "outer_and_inner_zip_crc_passed": true,
+      "members": [
+        {
+          "name": "PROGRAM.DAT",
+          "bytes": 289640704,
+          "sha256": "9b5314f4602a2390f03c8929cff0a389e86353489b60a4c21e28310207fbb871",
+          "magic": "24MD",
+          "model": "DMH-WT8000NEX/XNUC",
+          "family": "KB122/XNUC",
+          "version_field_hex": "000002010101",
+          "header_512_sha256": "3d4a7d315cf28375df0e085258b5b4a37f5ae3aed258a3dd29a70c4c8c8760e3",
+          "block_0x200_0x300_sha256": "d76701869c16352af4b7227c8ca63b6d8884a54fd4d4aa648b1995caae305ae1",
+          "bytes_after_0x200_sha256": "a72500dd37d4394dd461b033d628159ed4cd00b4847c32388f15bcb88c129abe",
+          "first_payload_mib_entropy_bits_per_byte": 7.99983,
+          "raw_marker_hits": {
+            "\u007fELF": 0,
+            "hsqs": 0,
+            "070701": 0,
+            "CarPlay": 0
+          }
+        }
+      ],
+      "analyzer_result_sha256": "d912faaa7e91fb0822b9b655b4e7bddc9b144b19807e250d9621352616ac70ae"
+    }
+  ],
+  "reference_packages": [
+    {
+      "model": "DMH-ZF7650BT",
+      "version": "3.02",
+      "official_zip_sha256": "61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50",
+      "program_bytes_after_0x200_sha256": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+      "program_block_0x200_0x300_sha256": "0f62f13a33e07d7b4a6e3b48b3ceeeff43f3b111abc53bd56c21237a6cc278a0"
+    },
+    {
+      "model": "SPH-EVO109DAB",
+      "version": "1.03",
+      "official_zip_sha256": "498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9",
+      "program_bytes_after_0x200_sha256": "062b78d12132f9500037c7cdcf7fd1868069f94179140621dfbe7ddcf3064e21",
+      "program_block_0x200_0x300_sha256": "453cee996d5581ca5c774b31e9debd21ec7b453e9e69c0dee5e8ae17d50ae1de"
+    }
+  ],
+  "comparisons": {
+    "wt6000_wt5000_zf7650_302_program_payload_identical_from_0x200": true,
+    "shared_302_program_payload_sha256": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+    "wt6000_and_wt5000_system_dat_different": true,
+    "wt8000_103_and_evo109_103_program_payload_different": true,
+    "wt8000_program_bytes": 289640704,
+    "evo109_program_bytes": 289642992
+  },
+  "not_proved": [
+    "a decrypted ARM executable or CarPlay implementation for any of the three US models",
+    "shared system firmware, boot behavior or iDatalink output",
+    "an entry path, UID-0 ARM guest result, physical root or installer profile",
+    "firmware identity between WT8000NEX and EVO109DAB from their common KB122 platform code"
+  ]
+}

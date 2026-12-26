@@ -360,6 +360,15 @@ The separate [PxLink app lead](../evidence/pxlink-firmware-lead.json)
 identifies a firmware-distribution path for the newer EVO/ZF models,
 with no API response or executable extraction yet.
 
+Pioneer's current WT6000NEX and WT5000NEX 3.02 ZIPs extend the
+`24MD` program group across the US and Australian/European regions.
+Their complete program payloads after the 512-byte header match the
+ZF7650BT/EVO98DAB/EVO107DAB 3.02 bytes, while `SYSTEM.DAT` differs.
+The WT8000NEX 1.03 ZIP is `KB122/XNUC` but its program differs from
+EVO109DAB `KB122/XNEU` in size and payload hash. The [read-only nested
+package checks](../evidence/us-maestro-24md-packages.json) identify
+these analysis groups without extracting a CarPlay executable.
+
 ## Archived W3000NEX ARM guest
 
 An [archived W3000NEX 1.0.05 ZIP](w3000-1005-offline.md) supplied a
@@ -371,8 +380,9 @@ then observed a `uid=0(root)` marker from the bounded command test in
 a guest built from W3000 stock userland alone. Two earlier runs with
 reference helpers agreed. [Hash-pinned runs](../evidence/w3000-1005-arm-guest.json). This
 adds offline proof for that archived W3000 build. Pioneer lists
-model-specific current 1.1.08 packages, which remain unchecked here;
-no W3000 hardware or persistence result is implied.
+model-specific current 1.1.08 packages; this old wireless entry does
+not transfer to their newer CarPlay code. No W3000 hardware or
+persistence result is implied.
 The [published guest harness](../experimental/ws02_guest/README.md)
 rebuilds the W3000 userspace image and guest-only models from source;
 its normal auth, SETUP and UID-0 stages reproduced the result.

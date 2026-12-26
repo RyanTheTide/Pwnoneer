@@ -1,0 +1,25 @@
+{
+  "format": "20MD / direct .avh",
+  "version": "3.09",
+  "program_bytes": 283795504,
+  "shared_payload_sha256_from_512": "d02d247b8347010d04d2d08626b7d5104aea4deaeddf92b544d740d73ed3fd17",
+  "shared_block_sha256_200_300": "9035a3688993f2bb6aff28a1abd634738e03509900db201668f339b1a00b269d",
+  "models": [
+    {
+      "model": "DMH-Z6350BT",
+      "family": "KM837/XNCS",
+      "official_zip_sha256": "2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a",
+      "header_sha256_0_100": "23c8f40ac53b5dfb8ec251b4a3fe76aa21d709afc3feb68cef58aa2a2931f6e6",
+      "block_sha256_100_200": "002d3d26fd49ff579e89d5dde75406ff14dd4f4b946b75b275fe2fc9f851f973"
+    },
+    {
+      "model": "DMH-ZF9350BT",
+      "family": "KM951/XNGS",
+      "official_zip_sha256": "583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647",
+      "header_sha256_0_100": "a2933481f6feaa66ef57dd1f033c008724218d2635265f793aeb7a2fd31d297c",
+      "block_sha256_100_200": "da671e2c5b3024a814ec93b3a9fcd8cf2036c3cf0083bf4c62d24015cffbbf9f"
+    }
+  ],
+  "program_executable_extracted": false,
+  "rsa_aes_layout_verified": false
+}

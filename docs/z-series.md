@@ -30,7 +30,14 @@ Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
 
+Here and below, “payload from offset 512” means the wrapper tail used for
+hash comparison; it may include a second RSA block. It does not assert that
+encrypted filesystem data starts at offset 512.
+
 `SHA-256(AVH[512:]) = d02d247b8347010d04d2d08626b7d5104aea4deaeddf92b544d740d73ed3fd17`
+
+The [Z6350/ZF9350 block fingerprints](../evidence/z20md-header.json)
+show different `0x100–0x1ff` blocks and the same `0x200–0x2ff` block.
 
 The official European SPH-EVO64DAB 3.09 (`KM975/XNEW`) and SPH-EVO93DAB
 3.09 (`KM830/XNEW5`) `.avh` files are the same 283,795,504-byte size and
@@ -104,7 +111,9 @@ shared at this point. The inner ZIP CRC checks passed.
 The [header/block fingerprints](../evidence/z24md-header.json) are
 reproducible from the three official ZIPs with
 `python3 experimental/fingerprint_update.py <ZIP>...`: the `0x100–0x1ff`
-blocks differ for every model while the program bytes from `0x200` match.
+blocks differ for every model, while the `0x200–0x2ff` block and all
+following program bytes match. The shared `0x200–0x2ff` block could be
+an encrypted key block rather than the start of the encrypted filesystem.
 
 The Latin American ZF7650BT/ZF8750BT/ZF9650BT 3.00 packages have the same
 224,975,456-byte `PROGRAM.DAT` size and identical program bytes after their
@@ -166,14 +175,15 @@ tracked [separately](avh19-offline.md).
 
 [ZDI's DMH-WT7600NEX hardware analysis](https://www.thezdi.com/blog/2025/1/16/looking-at-the-attack-surfaces-of-the-pioneer-dmh-wt7600nex-ivi)
 found an encrypted update with a `0x100` header, two `0x100` RSA blocks,
-then AES-256-CBC data. The measured 3.02 `24MD` packages here have their
-model header in `0x000–0x0ff`, different model-specific bytes in
-`0x100–0x1ff`, and byte-identical program data from `0x200` across
-ZF7650BT/EVO98DAB/EVO107DAB. Thus the published WT7600NEX **offsets and
-extraction steps cannot simply be applied** to these updates. The
-`0x100–0x1ff` block may contain a signature or wrapped key, but its role
-is unverified. A clean extraction still needs either this family's updater
-implementation or a matched device image.
+then AES-256-CBC data beginning at `0x300`. Our measured `20MD` and
+3.02 `24MD` packages have a `0x000–0x0ff` model header, a per-model
+`0x100–0x1ff` block, and a shared `0x200–0x2ff` block. The file lengths
+remain divisible by 16 after `0x300`. These observations are **consistent
+with** the ZDI layout. They do not verify RSA operations, AES mode, key
+material or decryption on these exact firmware families. Earlier treating
+all bytes from `0x200` as ciphertext was unjustified: that range may hold
+the second RSA block. Clean extraction still needs this family's updater
+implementation, a matched device image, or a verified decryption path.
 
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer

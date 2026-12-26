@@ -3,6 +3,7 @@
   "version": "3.02",
   "program_bytes": 225039152,
   "shared_payload_sha256_from_512": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+  "shared_block_sha256_200_300": "0f62f13a33e07d7b4a6e3b48b3ceeeff43f3b111abc53bd56c21237a6cc278a0",
   "models": [
     {
       "model": "DMH-ZF7650BT/XNES",
@@ -26,5 +27,6 @@
       "block_sha256_100_200": "023ce9503fb23cc6c289ea5175bce9b5fd8a00de6dbf19bb2980b07518907e8e"
     }
   ],
-  "program_executable_extracted": false
+  "program_executable_extracted": false,
+  "rsa_aes_layout_verified": false
 }

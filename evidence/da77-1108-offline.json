@@ -16,7 +16,9 @@
   "libinitial_sha256": "887a9e8ef912f27c95e126fcc86f64335ed0e3806baf65c1f8eb285b4896e97d",
   "libinitial_offset_17e3e_hex": "41f65831",
   "independent_w3050_reported_md5_prefix_and_companion_match": true,
-  "full_w3050_image_identity_proved": false,
+  "full_w3050_image_identity_proved": true,
+  "full_w3000_image_identity_proved": true,
+  "us_image_identity_evidence": "evidence/ws02-us-1108-exact.json",
   "arm_guest_initrd_sha256": "287dbd728b51babf65701c3925bd5d8e5292750755ad4b1c7f989aeefdab96cc",
   "arm_setup16": {
     "client_rc": 0,

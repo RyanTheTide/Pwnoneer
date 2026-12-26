@@ -1,0 +1,178 @@
+{
+  "scope": "Exact current Pioneer US DMH-W3000NEX and DMH-W3050NEX PIO_WS02_1.1.08 packages",
+  "offline_only": true,
+  "models": [
+    {
+      "model": "DMH-W3000NEX",
+      "pioneer_support_page": "https://support.usa.pioneer/portal/en/kb/articles/dmh-w3000nex",
+      "pioneer_zip_url": "https://images.salsify.com/raw/upload/s--r727wSiS--/otb9o7annha9mki18ods.zip",
+      "zip_sha256": "1997a3b821d2934d95d986fce913bd5f56787ca8a2b4ab627c2434d5be87ee0e",
+      "zip_crc_passed": true,
+      "zip_members": {
+        "update/CUST_PIO.BIN": {
+          "bytes": 157204480,
+          "sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202"
+        },
+        "update/CUST_PIO.md5": {
+          "bytes": 33,
+          "sha256": "ba555fb1c98281e17661d97447d93fb5a0f26125aef1930670e74be1384c5027"
+        },
+        "CheckMd5.bat": {
+          "bytes": 245,
+          "sha256": "f481addc0c531bd4ea36afb97605ce9e193bea10d07ed116cf02ab9fc59ec3b5"
+        },
+        "md5sum.exe": {
+          "bytes": 30720,
+          "sha256": "f1b858e8fef2b5d385bff47022049a6e2e1f71e3e382f0d1d8fdfa2977328271"
+        },
+        "Navi.md5": {
+          "bytes": 114,
+          "sha256": "4b191365bc54c9490ba62549cc4c614f31205506ab6ad0c47513ceade55dd915"
+        }
+      },
+      "gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+      "stock_update_checks": {
+        "version": "PIO_WS02_1.1.08",
+        "gemini_bytes": 157204480,
+        "companion_salted_md5_match": true,
+        "body_md5_match": true,
+        "partition_count": 17,
+        "partition_md5_matches": 17,
+        "chunk_count": 85,
+        "chunk_literals_matched": 85,
+        "modeled_stock_checks_match": true
+      },
+      "component_sha256": {
+        "apple_carplay_server": "ca55ebbb8766d19ee55dc813465ce5ddd664da784478d2eb643b6031c10b2dd8",
+        "libcarplay_plugin": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+        "gocsdk": "0e51e4a2841424e6bac3729a4b93daea9be1bcc699356d8976a6d005ead76c5e",
+        "libGbtsTask": "c961bac097fd506dda48066f84556254eecbd354de08e4d93b97b6a777631b1f",
+        "libinitial": "887a9e8ef912f27c95e126fcc86f64335ed0e3806baf65c1f8eb285b4896e97d"
+      },
+      "update_boot_profile": {
+        "profile": "w3000-ws02-1.1.08",
+        "model": "DMH-W3000NEX",
+        "soc_version": "PIO_WS02_1.1.08",
+        "official_zip_sha256": "1997a3b821d2934d95d986fce913bd5f56787ca8a2b4ab627c2434d5be87ee0e",
+        "official_gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+        "modified_gemini_sha256": "909d50b75a3cca29a99d33b26875d6097d0f3661612a2f259007b045cadbd4e6",
+        "modified_rootfs_sha256": "5889e29be95250d63ebaccaa840e62109dc95ef0d70951bd9748491f66905ce8",
+        "modified_zip_retained": false,
+        "modeled_update_checks_match": true,
+        "partition_md5_matches": 17,
+        "partition_count": 17,
+        "chunk_literals_matched": 85,
+        "chunk_count": 85,
+        "rootfs_changed_chunks": 2,
+        "rootfs_mkfs_time": 0,
+        "stock_guest_initrd_sha256": "5744929703e31a2c6dd72a43f532a31a20ce7eba6cbb52744184909d5a2c057f",
+        "modified_guest_initrd_sha256": "fba3a17569cd3f9a6b5d66a4d4e779131b347c147cf080d7d629c9ed3591488c",
+        "stock_guest_marker": false,
+        "modified_guest_uid0_marker": true,
+        "stock_guest_timed_out": true,
+        "modified_guest_timed_out": true,
+        "physical_update_or_persistence_proved": false
+      },
+      "stock_boot_log_sha256": "a135537b07ebb44d62fc530c40980e8d5b8ea0cb28b8caa2b9335a495f4cb529",
+      "modified_boot_log_sha256": "efc750a4aa27c843873dceb4dc621d93a2e7b2370a6a1d6e15f594e5fda95d7e",
+      "update_boot_result_sha256": "01a342e9439228ee831f70fc1d7809a0825995774dfc08a83ded8fe1db5fc689"
+    },
+    {
+      "model": "DMH-W3050NEX",
+      "pioneer_support_page": "https://support.usa.pioneer/portal/en/kb/articles/dmh-w3050nex",
+      "pioneer_zip_url": "https://images.salsify.com/raw/upload/s--ZVMXIlrk--/cdzpwhpazzmnwgjelb0j.zip",
+      "zip_sha256": "4b232ab09238e48cc80f923fa95f57f7e524913e6bddcb2c33d3e4ce978cfb73",
+      "zip_crc_passed": true,
+      "zip_members": {
+        "update/CUST_PIO.BIN": {
+          "bytes": 157204480,
+          "sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202"
+        },
+        "update/CUST_PIO.md5": {
+          "bytes": 33,
+          "sha256": "ba555fb1c98281e17661d97447d93fb5a0f26125aef1930670e74be1384c5027"
+        },
+        "CheckMd5.bat": {
+          "bytes": 245,
+          "sha256": "f481addc0c531bd4ea36afb97605ce9e193bea10d07ed116cf02ab9fc59ec3b5"
+        },
+        "md5sum.exe": {
+          "bytes": 30720,
+          "sha256": "f1b858e8fef2b5d385bff47022049a6e2e1f71e3e382f0d1d8fdfa2977328271"
+        },
+        "Navi.md5": {
+          "bytes": 114,
+          "sha256": "4b191365bc54c9490ba62549cc4c614f31205506ab6ad0c47513ceade55dd915"
+        }
+      },
+      "gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+      "stock_update_checks": {
+        "version": "PIO_WS02_1.1.08",
+        "gemini_bytes": 157204480,
+        "companion_salted_md5_match": true,
+        "body_md5_match": true,
+        "partition_count": 17,
+        "partition_md5_matches": 17,
+        "chunk_count": 85,
+        "chunk_literals_matched": 85,
+        "modeled_stock_checks_match": true
+      },
+      "component_sha256": {
+        "apple_carplay_server": "ca55ebbb8766d19ee55dc813465ce5ddd664da784478d2eb643b6031c10b2dd8",
+        "libcarplay_plugin": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+        "gocsdk": "0e51e4a2841424e6bac3729a4b93daea9be1bcc699356d8976a6d005ead76c5e",
+        "libGbtsTask": "c961bac097fd506dda48066f84556254eecbd354de08e4d93b97b6a777631b1f",
+        "libinitial": "887a9e8ef912f27c95e126fcc86f64335ed0e3806baf65c1f8eb285b4896e97d"
+      },
+      "update_boot_profile": {
+        "profile": "w3050-ws02-1.1.08",
+        "model": "DMH-W3050NEX",
+        "soc_version": "PIO_WS02_1.1.08",
+        "official_zip_sha256": "4b232ab09238e48cc80f923fa95f57f7e524913e6bddcb2c33d3e4ce978cfb73",
+        "official_gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+        "modified_gemini_sha256": "f2e1423f475d7c18b71382692e77ae5694ce6b3ed4876fb08d46015caea29291",
+        "modified_rootfs_sha256": "7c24cc0cf73ed8a6aad1a84896b1d09a7229e4da8a3147a9d27de2ff11a13a2a",
+        "modified_zip_retained": false,
+        "modeled_update_checks_match": true,
+        "partition_md5_matches": 17,
+        "partition_count": 17,
+        "chunk_literals_matched": 85,
+        "chunk_count": 85,
+        "rootfs_changed_chunks": 2,
+        "rootfs_mkfs_time": 0,
+        "stock_guest_initrd_sha256": "c053cd7e867763d4b389b2dc7c29ffdf58aee087d9b4c5690694696d20d8551f",
+        "modified_guest_initrd_sha256": "0ff56335c01466b4e855295a16252cf6fd05513e87fb15f76d70b36c870d39df",
+        "stock_guest_marker": false,
+        "modified_guest_uid0_marker": true,
+        "stock_guest_timed_out": true,
+        "modified_guest_timed_out": true,
+        "physical_update_or_persistence_proved": false
+      },
+      "stock_boot_log_sha256": "40b301bf77f5f29f62d77f18f40192548f5fa1c376029f4ec364868923a301ba",
+      "modified_boot_log_sha256": "2fad3c64bb44333506c98ac7638285241e8d187f56e7d93d49ee8a7107f4563f",
+      "update_boot_result_sha256": "998df5ae7a2cfb86a94250fa1d41c7bf5eb78abf4a872ff5673c183895ff7c1c"
+    }
+  ],
+  "cross_model_identity": {
+    "us_zip_sha256_different": true,
+    "all_non_directory_zip_members_identical_between_us_models": true,
+    "gemini_identical_to_official_sph_da77dab_1108": true,
+    "da77_official_zip_sha256": "ee9be5e5a893dd176f0dfed58cc8376f0062ba5b19542e998e47e20131007d6d",
+    "common_gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202"
+  },
+  "carplay_guest_gate_from_identical_da77_bytes": "The independently run DA77 1.1.08 guest accepted auth and 16-byte SETUP with 200, rejected 17-byte ekey with 466, and kept OPTIONS responsive. Because CUST_PIO.BIN is byte-identical, this is the same stock server/plugin code in the two US packages; installed hardware behavior remains untested.",
+  "update_boot_method": "Each model ZIP was independently hash-gated by experimental/gemini_update_boot_probe.py. A private modified image with only a rootfs startup marker passed modeled checks, was recarved and booted under generic ARM/QEMU beside a stock-rootfs control. The temporary modified ZIP was deleted.",
+  "not_proved": [
+    "wireless CarPlay code execution on either 1.1.08 receiver",
+    "physical acceptance or boot of the Pwnoneer modified update",
+    "persistent root, installed storage layout, service health or recovery on US hardware",
+    "permission to cross-flash a model-specific package despite identical member bytes",
+    "installer support for W3000NEX or W3050NEX"
+  ],
+  "reproduction_tools_sha256": {
+    "experimental/verify_gemini_update.py": "ba2bb603e205f925fe742f287f7efc5277e6a8e3e9b1c0ac81901ab6afb5b114",
+    "experimental/check_ws02_components.py": "a895f100c731c7e141ec16de0a7c580fa44479c09db1b41457fa670249f0d498",
+    "experimental/gemini_update_boot_probe.py": "8eb3abb1cab4026385b77b3eb0af0ce2f9dc85ffd12ea38ceba31da912763d10"
+  },
+  "wrong_model_zip_rejected_before_private_build": true
+}

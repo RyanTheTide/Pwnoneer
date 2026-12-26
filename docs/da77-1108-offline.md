@@ -24,14 +24,13 @@ rootfs printed `DA77_UPDATE_GUEST_UID=0` during generic ARM/QEMU boot.
 The stock-rootfs control did not. The modified ZIP was deleted after
 each run. [Two-run proof](../evidence/da77-1108-update-boot.json).
 
-An [independent W3050NEX 1.1.08 project](https://github.com/TechIdiots-LLC/W3050NEX-firmware/tree/783b8df57c446191b035fa09d70c416f9eb23dd4)
-reports the same Gemini file size, the first eight hex digits of its
-stock BIN MD5 (`50045f9b`), the same stock `CUST_PIO.md5` value
-(`5d7eef0f774d4fa6db8a964891742499`), and the same `libinitial.so`
-timer instruction bytes at offset `0x17e3e`. These are strong lineage
-cross-checks, **not a full-image hash comparison**. Their physical
-modified-update result cannot be claimed for DA77 hardware from those
-shared observations alone.
+Pioneer's current [W3000NEX and W3050NEX 1.1.08 ZIPs](ws02-us-1108-offline.md)
+have now been measured directly. Their complete `CUST_PIO.BIN` images
+have the same SHA-256 as this DA77DAB image, closing the earlier
+indirect MD5-prefix lineage lead. An [independent W3050NEX project](https://github.com/TechIdiots-LLC/W3050NEX-firmware/tree/783b8df57c446191b035fa09d70c416f9eb23dd4)
+also reports a physical modified-update boot on its own unit. That
+hardware result does not establish DA77 physical update acceptance or
+permission to cross-flash these model-specific packages.
 
 No modified DA77 image has been installed on hardware here. Physical
 update acceptance, installed first-stage recovery, persistence and any

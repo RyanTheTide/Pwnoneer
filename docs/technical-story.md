@@ -376,3 +376,13 @@ no W3000 hardware or persistence result is implied.
 The [published guest harness](../experimental/ws02_guest/README.md)
 rebuilds the W3000 userspace image and guest-only models from source;
 its normal auth, SETUP and UID-0 stages reproduced the result.
+
+Pioneer subsequently published model-specific W3000NEX and W3050NEX
+1.1.08 ZIPs. [Direct hashes](../evidence/ws02-us-1108-exact.json) show
+their five member files match each other, and their complete Gemini
+image matches the earlier DA77DAB 1.1.08 update. This makes the
+newer CarPlay key-length gate an exact-code result for both US packages.
+Each US ZIP then passed its own modeled modified-update check and
+generic ARM stock/modified rootfs boot pair, with a UID-0 marker only
+in the modified guest. Hardware acceptance, persistence and recovery
+remain model-specific gates.

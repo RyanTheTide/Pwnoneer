@@ -53,6 +53,18 @@ PROFILES = {
         "bin_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
         "marker_label": "DA77_UPDATE_GUEST_UID",
     },
+    "w3000-ws02-1.1.08": {
+        "model": "DMH-W3000NEX", "soc_version": "PIO_WS02_1.1.08",
+        "zip_sha256": "1997a3b821d2934d95d986fce913bd5f56787ca8a2b4ab627c2434d5be87ee0e",
+        "bin_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+        "marker_label": "W3000_UPDATE_GUEST_UID",
+    },
+    "w3050-ws02-1.1.08": {
+        "model": "DMH-W3050NEX", "soc_version": "PIO_WS02_1.1.08",
+        "zip_sha256": "4b232ab09238e48cc80f923fa95f57f7e524913e6bddcb2c33d3e4ce978cfb73",
+        "bin_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+        "marker_label": "W3050_UPDATE_GUEST_UID",
+    },
 }
 GUEST_INIT = """#!/bin/sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev

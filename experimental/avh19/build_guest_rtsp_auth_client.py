@@ -27,7 +27,7 @@ def build(compiler: Path, sysroot: Path, output: Path,
     return {"output_sha256": hashlib.sha256(elf).hexdigest(),
             "guest_only": True, "request_body_bytes": 33,
             "can_send_setup": setup_client,
-            "setup_key_lengths": [16, 17] if setup_client else [],
+            "setup_key_lengths": [16, 17, 160] if setup_client else [],
             "allows_one_byte_long_key": setup_client}
 
 

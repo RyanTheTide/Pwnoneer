@@ -254,11 +254,18 @@ now pins the missing call. At the stock `MFiSAP_Decrypt` call site, the
 output pointer was `sp+0x50` in both runs. With a 16-byte key, the byte at
 `sp+0x60` remained `0x00` before and after the call. With a 17-byte key,
 that byte changed from `0x00` to `0xd6` across the call. Both requests
-returned SETUP `200` and stock DIOPlayer remained alive at the guest
-snapshot. This proves a **network-driven one-byte stack write beyond the
+returned SETUP `200`. This proves a **network-driven one-byte stack write beyond the
 16-byte local output** in the AVH19 image under synthetic MFi responses.
-The handler has a stack canary; return-address control, code execution,
-real-chip behavior and physical recovery are unproved.
+
+The exact handler places its four-byte canary at `sp+0xec`, 156 bytes
+beyond the decrypt output pointer. A [single 160-byte guest-only
+request](../evidence/avh19-network-canary-abort-guest.json) changed all
+four canary bytes. GDB then hit that handler's stock `__stack_chk_fail`
+call. SETUP received no response, and the guest's DIOPlayer PID changed
+from 909 to 2810 after the request. This confirms a detected process
+failure and restart under synthetic MFi responses. Return-address
+control, code execution, real-chip behavior and physical recovery remain
+unproved.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

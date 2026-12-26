@@ -10,7 +10,8 @@ from pathlib import Path
 LIBAIRPLAY_SHA256 = "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e"
 
 
-def create(libairplay: Path, socket: Path, output: Path) -> dict:
+def create(libairplay: Path, socket: Path, output: Path,
+           watch_canary: bool = False) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
     if any(character.isspace() for character in str(socket)):
@@ -64,12 +65,36 @@ def create(libairplay: Path, socket: Path, output: Path) -> dict:
         "detach",
         "quit",
     ]
+    if watch_canary:
+        before = lines.index("        return False")
+        lines[before:before] = [
+            "        canary = bytes(gdb.selected_inferior().read_memory(output + 156, 4))",
+            "        state['canary_before'] = canary",
+            "        gdb.write('SETUP_CANARY_BEFORE ' + canary.hex() + '\\n')",
+        ]
+        after = next(i for i, line in enumerate(lines)
+                     if line.startswith("        gdb.write('SETUP_DECRYPT_AFTER result="))
+        lines[after + 1:after + 1] = [
+            "        canary = bytes(gdb.selected_inferior().read_memory(output + 156, 4))",
+            "        gdb.write('SETUP_CANARY_AFTER ' + canary.hex() + ' changed=' + str(canary != state['canary_before']) + '\\n')",
+        ]
+        actual_return = lines.index("        return True", after + 1)
+        lines[actual_return] = "        return False"
+        breakpoint_index = lines.index("After('*' + hex(base + 0x77f90))") + 1
+        lines[breakpoint_index:breakpoint_index] = [
+            "class CanaryFail(gdb.Breakpoint):",
+            "    def stop(self):",
+            "        gdb.write('SETUP_STACK_CANARY_FAIL_CALL\\n')",
+            "        return True",
+            "CanaryFail('*' + hex(base + 0x78114))",
+        ]
     script = "\n".join(lines) + "\n"
     output.write_text(script)
     return {"libairplay_sha256": digest,
             "script_sha256": hashlib.sha256(script.encode()).hexdigest(),
             "guest_only": True,
-            "before_call_site": "0x77f8c", "after_call_site": "0x77f90"}
+            "before_call_site": "0x77f8c", "after_call_site": "0x77f90",
+            "watch_canary": watch_canary}
 
 
 def main() -> None:
@@ -77,8 +102,11 @@ def main() -> None:
     parser.add_argument("--libairplay", type=Path, required=True)
     parser.add_argument("--socket", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--watch-canary", action="store_true",
+                        help="also compare the four-byte stack canary at output+156")
     args = parser.parse_args()
-    print(json.dumps(create(args.libairplay, args.socket, args.output), indent=2))
+    print(json.dumps(create(args.libairplay, args.socket, args.output,
+                            args.watch_canary), indent=2))
 
 
 if __name__ == "__main__":

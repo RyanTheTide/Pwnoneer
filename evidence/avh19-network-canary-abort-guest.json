@@ -1,0 +1,61 @@
+{
+  "scope": "One bounded 160-byte encrypted-key SETUP request at the stock AVH19 AirPlay handler's four-byte canary boundary in isolated ARM/QEMU",
+  "offline_only": true,
+  "profile": "avh19-z9200-1.07",
+  "stock_platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+  "stock_libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_dio_mfi_model_sha256": "dc4091968ab017a9276bf6bfdf4f7ee3a4a77b249a180a2ca0b7e7d0e84f482c",
+  "guest_setup_client_sha256": "025f8171e4434dbb8a79a47606f1c8174bc085f3d249e648ffb78939818ee259",
+  "guest_debugger_sha256": "49a43e02ee3c120763c1b52d7bc251b21041d50ceaace924c68dc42755b2c7a8",
+  "setup_plist_bytes": 273,
+  "setup_plist_sha256": "141548be7685e67532dfa087263909cca3ec9cd863bc543c63f80ad9e212f6d0",
+  "encrypted_key_bytes": 160,
+  "guest_initrd_sha256": "0fe952ec53479def406a6fc522538ff18bcb43fdd91074c1acd083ecaed2e349",
+  "gdb_script_sha256": "49f936f87542fabc42222bf44a24872d046e02e024135aa668439bb2bfcae026",
+  "gdb_log_sha256": "240eb4cc1355aaea9361e709eee55d422a03985496556d05cce7d75df805e53a",
+  "guest_log_sha256": "a056128325ca7bf52c1696a3349692613b5116dc245b0b00c39c0a498d9e8004",
+  "guest_conditions": "Stock read-only platform and AirPlay handler; guest-only audio, iAP2-ready, wireless setup, Bluetooth and synthetic MFi I2C responses. QEMU networking restrict=on with no host forwarding. GDB breakpoints alter only disposable process memory.",
+  "static_stack_layout": {
+    "decrypt_output": "stack +0x50",
+    "four_byte_canary": "stack +0xec",
+    "canary_minus_output_bytes": 156,
+    "canary_check_site": "libairplay base +0x78114 calls __stack_chk_fail on mismatch"
+  },
+  "observed": {
+    "normal_auth_status_code": 200,
+    "setup_status_code": null,
+    "setup_no_response": true,
+    "decrypt_length_register": 160,
+    "decrypt_output_minus_stack_pointer": 80,
+    "byte_at_output_plus_16_before": 0,
+    "byte_at_output_plus_16_after": 1,
+    "canary_before_hex": "62c42ea6",
+    "canary_after_hex": "8ab22464",
+    "canary_changed": true,
+    "stock_stack_canary_failure_call_hit": true,
+    "dio_pid_before_request": 909,
+    "dio_pid_after_request": 2810,
+    "dio_process_restarted": true,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "gdb_return": 1,
+    "gdb_return_note": "GDB observed the canary-failure call, then detach reported the original process had already exited; the guest runner exited normally."
+  },
+  "prior_control": "evidence/avh19-network-aes-stack-write-guest.json",
+  "tooling": {
+    "plist_generator": "experimental/avh19/make_guest_setup_plist.py --key-length 160 --canary-boundary",
+    "gdb_script_generator": "experimental/avh19/make_setup_gdb_script.py --watch-canary",
+    "gdb_orchestrator": "experimental/avh19/run_setup_gdb_trace.py",
+    "guest_runner": "experimental/avh19/full_init_guest.py with --guest-gdbserver and --guest-setup-plist"
+  },
+  "measured_conclusion": "The network-delivered encrypted-key length overwrote the stack canary and reached the stock __stack_chk_fail call in this exact isolated guest with synthetic MFi responses.",
+  "not_proved": [
+    "return-address control or code execution despite the canary",
+    "root, persistence or safe physical recovery",
+    "real MFi chip or iPhone authentication",
+    "installed receiver behavior or CVE-2025-24132 patch attribution",
+    "the same network path on other AVH/AVIC images or opaque Z/EVO firmware"
+  ]
+}

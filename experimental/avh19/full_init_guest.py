@@ -312,8 +312,11 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                         decoded["name"] != "PwnoneerGuest" or decoded["et"] != 16 or
                         decoded["eiv"] != bytes(16) or
                         decoded["ekey"] not in (bytes([0x5a]) * 16,
-                                                bytes([0x5a]) * 17)):
+                                                bytes([0x5a]) * 17,
+                                                bytes([0x5a]) * 160)):
                     raise ValueError("guest SETUP plist does not match bounded control")
+                if len(decoded["ekey"]) == 160 and not guest_gdbserver:
+                    raise ValueError("160-byte guest canary check requires GDB attachment")
                 shutil.copy2(guest_setup_plist, guest / "guest-setup.bplist")
             marker = "echo AVH19_FULL_END\n"
             if probe.count(marker) != 1:
@@ -334,10 +337,17 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
             request = (debug_attach +
                        "/bin/busybox rm -f /data/mfi-open-trace.log\n"
                        "/bin/busybox rm -f /data/mfi-model.log\n"
+                       "echo GUEST_DIO_PRE_SETUP_PID\n"
+                       "/bin/busybox pidof DIOPlayer\n"
                        "echo GUEST_RTSP_AUTH_SETUP_BEGIN\n"
                        "/bin/busybox timeout 5 /guest/guest-rtsp-auth-client" +
                        client_argument + " 2>&1\n"
                        "echo GUEST_RTSP_AUTH_SETUP_END\n"
+                       "echo GUEST_DIO_POST_SETUP_PID\n"
+                       "/bin/busybox pidof DIOPlayer\n"
+                       "echo GUEST_SETUP_DMESG\n"
+                       "/bin/busybox dmesg | /bin/busybox tail -n 18\n"
+                       "echo GUEST_SETUP_DMESG_END\n"
                        "echo GUEST_MFI_OPEN_TRACE\n"
                        "/bin/busybox cat /data/mfi-open-trace.log 2>&1\n"
                        "echo GUEST_MFI_OPEN_TRACE_END\n"
@@ -588,6 +598,14 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
             model_section = (normalized.split(model_marker, 1)[1].split(model_end, 1)[0]
                              if model_marker in normalized and model_end in normalized
                              else "")
+            before_pid_section = (normalized.split("GUEST_DIO_PRE_SETUP_PID\n", 1)[1]
+                                  .split("GUEST_RTSP_AUTH_SETUP_BEGIN\n", 1)[0]
+                                  if "GUEST_DIO_PRE_SETUP_PID\n" in normalized else "")
+            after_pid_section = (normalized.split("GUEST_DIO_POST_SETUP_PID\n", 1)[1]
+                                 .split("GUEST_SETUP_DMESG\n", 1)[0]
+                                 if "GUEST_DIO_POST_SETUP_PID\n" in normalized else "")
+            before_pid = re.search(r"(?m)^(\d+)$", before_pid_section)
+            after_pid = re.search(r"(?m)^(\d+)$", after_pid_section)
             report["guest_auth_setup_control"] = {
                 "guest_only": True,
                 "probe_completed": bool(section),
@@ -608,6 +626,10 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "synthetic_mfi_i2c_used": "mfi-fake-open\n" in model_section,
                 "synthetic_mfi_commands": re.findall(r"(?m)^mfi-command-([0-9a-f]{2})$",
                                                      model_section),
+                "dio_pid_before_setup": (int(before_pid.group(1)) if before_pid else None),
+                "dio_pid_after_setup": (int(after_pid.group(1)) if after_pid else None),
+                "dio_pid_changed_after_setup": bool(before_pid and after_pid and
+                                                    before_pid.group(1) != after_pid.group(1)),
             }
             if guest_setup_plist:
                 report["guest_auth_setup_control"]["setup_plist_sha256"] = sha256(

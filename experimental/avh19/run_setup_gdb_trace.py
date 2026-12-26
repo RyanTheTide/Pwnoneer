@@ -42,6 +42,7 @@ def run(guest_log: Path, gdb_script: Path, gdb_log: Path,
         "gdb_return": debugger.returncode,
         "before_call_observed": "SETUP_DECRYPT_BEFORE" in debugger_text,
         "after_call_observed": "SETUP_DECRYPT_AFTER result=" in debugger_text,
+        "stack_canary_failure_call_observed": "SETUP_STACK_CANARY_FAIL_CALL" in debugger_text,
         "guest_only": True,
     }
     print(json.dumps(result, indent=2))

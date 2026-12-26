@@ -396,3 +396,15 @@ In the 16-byte control the byte at `sp+0x60` stayed `0x00`; with the
 the isolated guest under synthetic MFi I2C responses. It does not prove
 real-chip authentication, return-address control, code execution, root
 or behavior on a physical receiver.
+
+For the [separate canary-boundary run](../../evidence/avh19-network-canary-abort-guest.json),
+generate `--key-length 160 --canary-boundary` with
+`make_guest_setup_plist.py` and pass `--watch-canary` to
+`make_setup_gdb_script.py`. The guest runner accepts this size only when
+the debugger is attached. The exact stock handler stores its canary at
+`sp+0xec`; the output starts at `sp+0x50`, so 160 bytes cover the four
+canary bytes. GDB observed them change and reached the stock
+`__stack_chk_fail` call. SETUP returned no response and DIOPlayer
+restarted in QEMU. The debugger's attempted detach returned an error
+because the original process had exited. This is a guest-only detected
+crash, not return-address control, code execution or a physical test.

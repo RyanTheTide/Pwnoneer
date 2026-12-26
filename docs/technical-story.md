@@ -291,9 +291,9 @@ The exact SETUP code forwards an encrypted-key length to an AES decrypt
 routine with a 16-byte stack output. A [direct AVH19 ARM guest
 probe](../evidence/avh19-airplay-aes-boundary-guest.json) kept an adjacent
 guard intact at length 16 and changed it at 17 and 32. This establishes
-a concrete output-boundary primitive under synthetic MFi state, not a
-network trigger or a working root path. The handler has a stack canary;
-its authenticated SETUP reachability still needs independent proof.
+a concrete output-boundary primitive under synthetic MFi state. At that
+stage network delivery and root remained unproved; the handler's stack
+canary still needed an exact guest check.
 
 The [first normal auth request](../evidence/avh19-auth-setup-mfi-gate-guest.json)
 from a binary-safe client reached the AVH19 stock listener and returned
@@ -308,3 +308,10 @@ then measured the stock decrypt output pointer at `sp+0x50`. The byte at
 the 17-byte network call. That closes the isolated network-to-stack-write
 gate for this AVH19 image under synthetic MFi responses. Real MFi
 authentication, code execution, root and physical support remain open.
+
+The [canary-boundary run](../evidence/avh19-network-canary-abort-guest.json)
+sent one 160-byte encrypted-key SETUP in the isolated guest. GDB saw the
+four-byte canary change, then stopped at the stock handler's
+`__stack_chk_fail` call. The client received no SETUP response and the
+guest DIO process restarted. This supports a network-triggered crash
+under synthetic MFi responses, not a code-execution or hardware result.

@@ -413,12 +413,15 @@ The [four other exact-image control pairs](../../evidence/avh18-avic18-avic19-av
 reuse the bounded 16/17-byte plists and synthetic MFi I2C model with
 their own profile, stock platform and ramdisk. AVH18/AVIC18 require the
 hash-pinned `avh18-avic18` IOSMgr shim. All eight runs returned `200`
-for auth and SETUP. Only AVH19 currently has the before/after network
-stack-write trace and canary-failure result from the earlier set of runs.
+for auth and SETUP. AVH19 has the original before/after network
+stack-write trace and canary-failure result.
 The [four separate GDB follow-ups](../../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
 now pin length `17`, output at `sp+0x50` and a changed byte at `sp+0x60`
 in each remaining exact image. Their debugger runs use the same
 `make_setup_gdb_script.py` and `run_setup_gdb_trace.py` tools, with the
-matching profile/platform/ramdisk and a unique socket. The AVH19
-canary-failure result does not automatically transfer to those four
-images; no real-chip or physical result is claimed.
+matching profile/platform/ramdisk and a unique socket. A
+[separate 160-byte run in each of those four exact images](../../evidence/avh18-avic18-avic19-avic20-network-canary-guest.json)
+changed the canary and hit the stock `__stack_chk_fail` call. The
+immediate DIO PID check found replacements for AVIC18 and AVIC20 and
+no PID for AVH18 and AVIC19. These are guest-only detected crashes;
+no real-chip, code-execution or physical result is claimed.

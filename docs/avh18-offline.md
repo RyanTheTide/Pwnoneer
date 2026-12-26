@@ -111,6 +111,9 @@ The DIO PID stayed the same across each request. This establishes the
 accepted network route under synthetic hardware conditions. A separate
 [exact AVH18 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
 then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and the
-byte at `sp+0x60` changing across the network call. No real-chip
-session, canary-failure test, code execution or receiver hardware result
-has been obtained for AVH18.
+byte at `sp+0x60` changing across the network call. A separate
+[bounded 160-byte SETUP test](../evidence/avh18-avic18-avic19-avic20-network-canary-guest.json)
+changed the stock canary and reached `__stack_chk_fail`. The original
+DIO PID was absent at the immediate post-request check. This does not
+prove return-address control, code execution, a real-chip session or
+receiver hardware behavior.

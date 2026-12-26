@@ -331,5 +331,9 @@ responses. [Four separate GDB traces](../evidence/avh18-avic18-avic19-avic20-net
 then recorded the length-17 stock decrypt call and an adjacent-byte
 change in each image. Thus all five extracted AVH/AVIC platforms now
 have an individually measured network-to-stack-write result under
-synthetic MFi responses. Only AVH19 has a canary-failure run; real MFi
-authentication, code execution, root and physical results remain open.
+synthetic MFi responses. A [separate 160-byte canary-boundary run in
+each of the other four images](../evidence/avh18-avic18-avic19-avic20-network-canary-guest.json)
+also changed the stock canary and reached `__stack_chk_fail`. AVIC18
+and AVIC20 had a replacement DIO PID at the immediate check; AVH18
+and AVIC19 had none then. Real MFi authentication, code execution,
+root and physical results remain open.

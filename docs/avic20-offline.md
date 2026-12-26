@@ -107,6 +107,8 @@ build or hardware behavior. No network-time AES write, real-chip
 authentication, code execution or root was proved by the paired controls.
 A separate [exact AVIC20 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
 then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and
-the byte at `sp+0x60` changing across the network call. Real-chip
-authentication, canary-failure behavior, code execution and root remain
-unproved on AVIC20.
+the byte at `sp+0x60` changing across the network call. A separate
+[bounded 160-byte SETUP test](../evidence/avh18-avic18-avic19-avic20-network-canary-guest.json)
+changed the stock canary and reached `__stack_chk_fail`; DIO had a new
+PID at the immediate post-request check. Real-chip authentication, code
+execution and root remain unproved on AVIC20.

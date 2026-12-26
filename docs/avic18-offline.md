@@ -80,6 +80,8 @@ with both 16-byte and 17-byte encrypted keys; DIO's PID was unchanged
 across each request. [Hash-pinned results](../evidence/avh18-avic18-avic19-avic20-setup-guest.json).
 An [exact AVIC18 GDB trace](../evidence/avh18-avic18-avic19-avic20-network-stack-write-guest.json)
 then recorded `MFiSAP_Decrypt` length `17`, output at `sp+0x50`, and
-the byte at `sp+0x60` changing across the network call. Real-chip
-authentication, canary-failure behavior, root and physical behavior
-remain unproved for either AVIC model.
+the byte at `sp+0x60` changing across the network call. A separate
+[bounded 160-byte SETUP test](../evidence/avh18-avic18-avic19-avic20-network-canary-guest.json)
+changed the stock canary and reached `__stack_chk_fail`; DIO had a new
+PID at the immediate post-request check. Real-chip authentication, code
+execution, root and physical behavior remain unproved for either model.

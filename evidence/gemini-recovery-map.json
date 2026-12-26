@@ -212,6 +212,76 @@
         "all_identified_xrefs_call_f19308": true,
         "f19308_calls_f19290": true
       }
+    },
+    {
+      "model": "SPH-DA77DAB",
+      "official_zip_sha256": "ee9be5e5a893dd176f0dfed58cc8376f0062ba5b19542e998e47e20131007d6d",
+      "gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+      "version": "PIO_WS02_1.1.08",
+      "main_script_sha256": "5f07c334eebe7f79134506ff4966bc4727ba932bfcfaedf42d7c6a0f56abdeac",
+      "erase_targets": [
+        "uboot2",
+        "ecos2",
+        "kernel2",
+        "rootfs2.",
+        "opt2.",
+        "spsdk2.",
+        "spapp2.",
+        "pq2",
+        "iop_car2",
+        "iop_sby2",
+        "tcon2",
+        "vi2",
+        "runtime_cfg2",
+        "isp_logo2",
+        "pat_logo2",
+        "ver_info2",
+        "anm_logo2"
+      ],
+      "erase_count": 17,
+      "write_command_count": 85,
+      "readback_command_count": 85,
+      "literal_write_targets": [
+        "ecos2",
+        "iop_car2",
+        "iop_sby2",
+        "isp_logo2",
+        "kernel2",
+        "pat_logo2",
+        "pq2",
+        "rootfs2.",
+        "runtime_cfg2",
+        "spapp2.",
+        "spsdk2.",
+        "tcon2",
+        "uboot2",
+        "ver_info2",
+        "vi2"
+      ],
+      "nvm_erase_or_write_literal": false,
+      "uboot0a_erase_or_write_literal": false,
+      "selector_setenv_in_script": false,
+      "saveenv_in_script": false,
+      "partition_layout_guard": true,
+      "uboot2_sha256": "5a9c7f619a5414704ea258b6abc586ae0dcf00d2167af536e5a2fab3ee503bec",
+      "uboot2_string_counts": {
+        "ota_uboot12": 2,
+        "isp_retry_cnt": 3,
+        "ISPBOOOT.BIN": 2,
+        "bootdelaykey": 2
+      },
+      "selector_reference_trace": {
+        "uboot_load_address": "0xf00040",
+        "selector_name_address": "0xf55050",
+        "selector_literal_count": 16,
+        "selector_xref_count": 17,
+        "all_literals_referenced": true,
+        "first_call_targets": [
+          "0xf19308"
+        ],
+        "all_identified_xrefs_call_f19308": true,
+        "f19308_calls_f19290": true
+      }
     }
   ]
 }

@@ -239,6 +239,40 @@
       "chunk_literals_matched": 85,
       "rootfs_chunk_count": 2,
       "rootfs_chunk_literals_matched": 2
+    },
+    {
+      "model": "SPH-DA77DAB",
+      "official_zip_sha256": "ee9be5e5a893dd176f0dfed58cc8376f0062ba5b19542e998e47e20131007d6d",
+      "gemini_bytes": 157204480,
+      "gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+      "version": "PIO_WS02_1.1.08",
+      "companion_salted_md5_match": true,
+      "body_md5_match": true,
+      "partition_count": 17,
+      "partition_md5_matches": 17,
+      "scripts": [
+        {
+          "name": "Init update script",
+          "offset": 1056,
+          "payload_bytes": 799,
+          "header_crc_match": true,
+          "data_crc_match": true
+        },
+        {
+          "name": "main update script",
+          "offset": 157092864,
+          "payload_bytes": 111004,
+          "header_crc_match": true,
+          "data_crc_match": true
+        }
+      ],
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2,
+      "spapp_chunk_count": 37,
+      "spapp_chunk_literals_matched": 37,
+      "modeled_stock_checks_match": true
     }
   ],
   "negative_control": {

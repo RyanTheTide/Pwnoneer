@@ -1,7 +1,7 @@
 # Gemini update path across WS02 and WS05
 
-This is a **read-only update-format result**, not a flashable package,
-root proof on current firmware, or installer profile.
+This records read-only stock-format checks and **offline ARM boot
+proofs**. It is not a physical root result or installer profile.
 
 An [independent W3050NEX firmware project](https://github.com/TechIdiots-LLC/W3050NEX-firmware/tree/783b8df57c446191b035fa09d70c416f9eb23dd4)
 reports that a modified `PIO_WS02_1.1.08` Gemini application image passed
@@ -23,6 +23,7 @@ python3 experimental/verify_gemini_update.py OFFICIAL_UPDATE.zip
 | DMH-A5650BT `PIO_WS02_1.0.08` | match | match / 17 of 17 | 2 of 2 match | 37 of 37 |
 | DMH-A5650BT `PIO_WS02_1.1.00` | match | match / 17 of 17 | 2 of 2 match | 37 of 37 |
 | SPH-DA77DAB `PIO_WS02_1.0.08` | match | match / 17 of 17 | 2 of 2 match | 37 of 37 |
+| SPH-DA77DAB `PIO_WS02_1.1.08` | match | match / 17 of 17 | 2 of 2 match | 37 of 37 |
 | DMH-AP6650BT `PIO_WS05_3.0.07` | match | match / 17 of 17 | 2 of 2 match | 34 of 34 |
 | DMH-AP6650BT `PIO_WS05_3.1.16` | match | match / 17 of 17 | 2 of 2 match | 34 of 34 |
 | SPH-PF97BT `PIO_WS05_3.0.07` | match | match / 17 of 17 | 2 of 2 match | 34 of 34 |
@@ -46,8 +47,7 @@ A one-bit offline change in the A5650BT 1.1.00 `spapp2` payload was
 detected: the external and body hashes failed, the partition matches
 fell to 16/17, and script-literal matches to 84/85 (including 36/37
 for `spapp2`). The two script CRCs remained valid because the scripts
-were untouched. No modified
-package was retained or installed.
+were untouched. No modified package was retained or installed.
 
 This shows that the **modeled checks and layout are shared** by these
 exact WS02 and WS05 stock builds. It does not prove that a modified
@@ -60,8 +60,8 @@ evidence gates below.
 ## Current builds: update-derived ARM boot markers
 
 The [offline-only proof tool](../experimental/gemini_update_boot_probe.py)
-has three **exact ZIP hash-pinned profiles**: A5650BT `1.1.00`, AP6650BT
-`3.1.16`, and PF97BT `3.1.16`. Each profile adds one harmless UID
+has four **exact ZIP hash-pinned profiles**: A5650BT `1.1.00`, DA77DAB
+`1.1.08`, AP6650BT `3.1.16`, and PF97BT `3.1.16`. Each profile adds one harmless UID
 marker to `rootfs2:/etc/init.d/rcS` in a private copy, rebuilds
 SquashFS, updates the `rootfs2` partition MD5 and two script chunk
 literals, recalculates the script CRCs, body MD5 and external salted
@@ -74,8 +74,9 @@ it with stock BusyBox init under a generic ARM/QEMU kernel. The
 modified `rcS` writes and prints a model-specific `*_UPDATE_GUEST_UID=0`
 marker; an untouched stock rootfs runs the same guest without that
 marker. A5650BT was reproduced after moving to the shared tool;
-AP6650BT and PF97BT each produced two matching runs. Curated proofs:
+DA77DAB, AP6650BT and PF97BT each produced two matching runs. Curated proofs:
 [A5650BT](../evidence/a5650-update-boot.json),
+[DA77DAB](../evidence/da77-1108-update-boot.json),
 [AP6650BT](../evidence/ap6650-update-boot.json),
 [PF97BT](../evidence/pf97-update-boot.json).
 
@@ -86,12 +87,15 @@ python3 experimental/gemini_update_boot_probe.py \
   --modified-log modified.log --result result.json
 ```
 
-Use `--profile ap6650-ws05-3.1.16` or `pf97-ws05-3.1.16` only with its
-own official ZIP. A wrong-model ZIP fails the hash gate before a private
-image is built.
+Use `--profile da77-ws02-1.1.08`, `ap6650-ws05-3.1.16` or
+`pf97-ws05-3.1.16` only with its own official ZIP. A wrong-model ZIP
+fails the hash gate before a private image is built. DA77DAB needed
+the tool's second deterministic SquashFS timestamp: its first attempt
+produced a NUL in the whole-image MD5, which the stock Qt string path
+cannot safely pass through.
 
 This proves **UID-0 script execution from update-derived bytes in a
-generic ARM guest** for those three exact packages. It does not prove
+generic ARM guest** for those four exact packages. It does not prove
 that their receivers accept modified packages, secure boot behavior on
 hardware, physical root, or persistence. The guest does not emulate the
 full Sunplus/eCos receiver. No modified firmware or flashable artifact
@@ -106,7 +110,7 @@ cross-flash.
 ## What the exact update scripts write
 
 The [read-only recovery mapper](../experimental/gemini_recovery_map.py)
-checked the exact A5650BT 1.1.00, AP6650BT 3.1.16 and PF97BT 3.1.16
+checked the exact A5650BT 1.1.00, DA77DAB 1.1.08, AP6650BT 3.1.16 and PF97BT 3.1.16
 packages. Each main script names 17 side-2 `nand erase.part` targets and
 has 85 write plus 85 readback commands. There is no literal erase or
 write target named `nvm` or `uboot0a`, and no `setenv ota_uboot12` or
@@ -120,11 +124,11 @@ they do not establish the behavior of the installed first-stage
 `uboot0a`, which is not in the update package. The independent
 [W3050NEX recovery work](https://github.com/TechIdiots-LLC/W3050NEX-firmware/tree/783b8df57c446191b035fa09d70c416f9eb23dd4)
 measured A/B recovery on its own hardware; that result cannot be
-transferred to these three models without readback and a safe physical
+transferred to these four models without readback and a safe physical
 test. [Exact script and `uboot2` hashes](../evidence/gemini-recovery-map.json).
 
 The mapper also disassembles the packaged ARM `uboot2` image. For each
-of these three exact packages, it found 16 literal pointers to the
+of these four exact packages, it found 16 literal pointers to the
 `ota_uboot12` variable name and 17 `ldr r0` references to those
 pointers. The first branch-with-link after each reference targets
 `0xf19308`, a helper that calls `0xf19290` and returns a default when

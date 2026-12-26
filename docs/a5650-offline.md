@@ -51,6 +51,13 @@ This matches the guest's 16-byte success and 17-byte RTSP 466 response.
 The newer plugin is byte-identical to AP6650BT 3.1.16, so this instruction
 gate is shared by those exact builds. [Curated gate evidence](../evidence/gemini-key-gate.json).
 
+Pioneer Europe's [DA77DAB 1.1.08](da77-1108-offline.md) release has
+byte-identical CarPlay server and plugin binaries to A5650BT 1.1.00.
+Its own ARM guest confirmed a normal 16-byte SETUP and rejection of a
+17-byte key, then a separate private update-derived UID-0 boot marker.
+That latest DA77 result is specific to its official ZIP; it is not an
+A5650BT 1.1.08 update claim.
+
 The official 1.1.00 Gemini update also passes every [modeled stock-package
 integrity check](gemini-update-path.md) from independent WS02 prior art.
 A private rebuilt update with a harmless `rcS` marker passed the modeled

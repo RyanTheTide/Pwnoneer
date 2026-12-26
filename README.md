@@ -11,7 +11,7 @@ has passed physical checks.
 | --- | --- | --- |
 | **Released hardware support** | DMH-A5450BT `PIO_WS01_3.0.04` | Root access and password-protected console after cold boot on the owner's receiver. |
 | **ARM proof, experimental** | DMH-A5650BT and SPH-DA77DAB `PIO_WS02_1.0.07/1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
-| **Update-derived ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.1.00`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.1.16` | Each exact official ZIP has a hash-pinned offline profile: a private modified Gemini update passes modeled checks and its recarved rootfs executes a harmless UID-0 boot marker in ARM/QEMU. Physical update acceptance and persistence are unproven. |
+| **Update-derived ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.1.00`; SPH-DA77DAB `PIO_WS02_1.1.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.1.16` | Each exact official ZIP has a hash-pinned offline profile: a private modified Gemini update passes modeled checks and its recarved rootfs executes a harmless UID-0 boot marker in ARM/QEMU. Physical update acceptance and persistence are unproven. |
 | **ARM services live, entry unproven** | AVH-Z9200DAB `1.07` | Official ext4 firmware extracted; stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU, and both `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or root entry yet. |
 | **Firmware identified, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8550BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-DA97DAB, SPH-EVO64DAB, SPH-EVO93DAB, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`23MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
@@ -39,6 +39,8 @@ and service-health validation before becoming supported profiles.
   packages, exact shared payload hashes, and extraction limits.
 - [A5650BT](docs/a5650-offline.md) and [AP6650BT](docs/ap6650-offline.md)
   offline ARM results.
+- [DA77DAB 1.1.08](docs/da77-1108-offline.md): exact latest-firmware
+  CarPlay gate and update-derived ARM boot marker.
 - [Gemini update path](docs/gemini-update-path.md): read-only stock checks
   verified across exact WS02 and WS05 packages, with entry still open.
 - [WS01 sibling evidence](docs/ws01-siblings.md): FCC and firmware-derived

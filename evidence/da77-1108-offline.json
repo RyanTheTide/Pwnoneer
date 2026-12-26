@@ -1,0 +1,36 @@
+{
+  "model": "SPH-DA77DAB",
+  "soc_version": "PIO_WS02_1.1.08",
+  "official_url": "https://pioneer03.s3.amazonaws.com/firmware/SPH-DA77DAB_FW_Ver1108.zip",
+  "official_zip_sha256": "ee9be5e5a893dd176f0dfed58cc8376f0062ba5b19542e998e47e20131007d6d",
+  "gemini_bytes": 157204480,
+  "gemini_sha256": "3a44761785bb3638480e8f47a0726d844968298c252988b1c080c2f3f86cc202",
+  "gemini_md5": "50045f9bef9d8d7197df5ce6d258501e",
+  "external_companion_md5": "5d7eef0f774d4fa6db8a964891742499",
+  "rootfs2_sha256": "bb7118d3fa940fbfc515ad01f63a64ba9621a248b4b1ccdd5050964ee6da3076",
+  "spsdk2_sha256": "f1d68d3a2e74cade56f7aa8b06a7d1a64ad2c041ea483dc79825290e79c51539",
+  "spapp2_sha256": "6ef87d0ea7a7d9941a35ec95bf8d91b76f9b83bfb2f8b0cf498bf5f65e5252f3",
+  "apple_carplay_server_sha256": "ca55ebbb8766d19ee55dc813465ce5ddd664da784478d2eb643b6031c10b2dd8",
+  "libcarplay_plugin_sha256": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+  "server_and_plugin_identical_to_a5650_1_1_00": true,
+  "libinitial_sha256": "887a9e8ef912f27c95e126fcc86f64335ed0e3806baf65c1f8eb285b4896e97d",
+  "libinitial_offset_17e3e_hex": "41f65831",
+  "independent_w3050_reported_md5_prefix_and_companion_match": true,
+  "full_w3050_image_identity_proved": false,
+  "arm_guest_initrd_sha256": "287dbd728b51babf65701c3925bd5d8e5292750755ad4b1c7f989aeefdab96cc",
+  "arm_setup16": {
+    "client_rc": 0,
+    "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nSETUP16_STATUS 200 BODY_LEN 77",
+    "client_stderr": "",
+    "listener_ready": true
+  },
+  "arm_setup17": {
+    "client_rc": 0,
+    "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nSETUP_STATUS 466 ET 16 LENGTH 17 EIV_LENGTH 16 BODY_LEN 0",
+    "client_stderr": "",
+    "post_options": "RTSP/1.0 200 OK",
+    "listener_ready": true
+  },
+  "old_oversized_key_entry_proved": false,
+  "physical_install_proved": false
+}

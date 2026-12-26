@@ -1,0 +1,32 @@
+{
+  "method": "gcd(signature^e - EMSA-PKCS1-v1_5(hash(header[0:256]))) across model-specific first blocks",
+  "expected_shared_rsa_modulus_bits": 2048,
+  "tool": "experimental/recover_md_public_modulus.py",
+  "synthetic_positive_control": "1024-bit RSA with exponent 3 recovers the generated modulus; wrong digest rejected",
+  "groups": [
+    {
+      "name": "20MD 3.09",
+      "source_evidence": "evidence/z20md-header.json",
+      "models": ["DMH-Z6350BT", "DMH-ZF9350BT"],
+      "results": [
+        {"digest": "sha256", "exponent": 65537, "byteorder": "big", "raw_gcd_bits": 2},
+        {"digest": "sha1", "exponent": 65537, "byteorder": "big", "raw_gcd_bits": 2},
+        {"digest": "sha256", "exponent": 3, "byteorder": "big", "raw_gcd_bits": 6},
+        {"digest": "sha1", "exponent": 3, "byteorder": "big", "raw_gcd_bits": 2},
+        {"digest": "sha256", "exponent": 65537, "byteorder": "little", "raw_gcd_bits": 3}
+      ]
+    },
+    {
+      "name": "24MD 3.02 PROGRAM.DAT",
+      "source_evidence": "evidence/z24md-header.json",
+      "models": ["DMH-ZF7650BT/XNES", "SPH-EVO98DAB/XNEU"],
+      "results": [
+        {"digest": "sha256", "exponent": 65537, "byteorder": "big", "raw_gcd_bits": 1},
+        {"digest": "sha1", "exponent": 65537, "byteorder": "big", "raw_gcd_bits": 1},
+        {"digest": "sha256", "exponent": 65537, "byteorder": "little", "raw_gcd_bits": 1}
+      ]
+    }
+  ],
+  "meaning": "These conventional header-signature encodings did not produce a common RSA modulus. Other signed ranges, padding schemes, exponents, per-model keys, or non-RSA structures remain possible.",
+  "vendor_public_key_recovered": false
+}

@@ -204,6 +204,17 @@ public key has been recovered from these Z/EVO builds, so the probe has
 **no positive result on vendor firmware**; other signature encodings remain
 possible. It is an experiment gate, not an unpacker or installer.
 
+We also tested whether the differing `0x100–0x1ff` blocks themselves reveal
+a common public modulus. The [reproducible GMP check](../experimental/recover_md_public_modulus.py)
+computes the gcd of `signature^e − encoded_hash(header)` for model pairs.
+Its synthetic positive control recovers the generated modulus. On the
+measured `20MD` 3.09 and `24MD` 3.02 pairs, SHA-256 and SHA-1 PKCS#1 v1.5
+encodings with the tested exponents and byte orders yielded only 1–6-bit
+common factors, not a 2048-bit modulus. [Exact hypotheses and results](../evidence/md-rsa-hypotheses.json).
+This rules out those **specific** signature conventions on these packages;
+it does not rule out RSA-PSS, a different signed range, another exponent,
+per-model keys, or a different purpose for the block.
+
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer
 support for delivery on physical media; it does not list a downloadable

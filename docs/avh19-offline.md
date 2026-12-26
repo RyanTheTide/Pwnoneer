@@ -107,10 +107,12 @@ for reproducible bytes; that is guest metadata, not the stock boot image.
 Vendor files stay outside the repository.
 
 Two bounded runs completed normally. In both, `DataManager`,
-`SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer` were alive, and a
-Binder name check found `DIOPlayer`. This is stronger ARM evidence than
-the selective guest: the stock init and supporting Android services ran.
-`SMP_DeviceService` was not found and no RTSP port 7000 listener appeared.
+`SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer` were alive, and Binder
+name checks found both `IOSMgr` and `DIOPlayer`. `IOSMgr` is registered
+by `IOSMgr::initInstance` in the stock phone library. This is stronger ARM
+evidence than the selective guest: the stock init and both sides of the
+iAP2/DIO service pair ran. `SMP_DeviceService` was not found and no RTSP
+port 7000 listener appeared.
 One run used a guest-only media-daemon disable switch; the control left
 that service enabled. Neither had `mediaserver` alive at the final
 snapshot, so these runs do **not** establish that disabling it is required.

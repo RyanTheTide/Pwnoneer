@@ -62,6 +62,7 @@ echo AVH19_FULL_MONITOR
 echo AVH19_FULL_SERVICES
 LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check DIOPlayer 2>&1
 LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check SMP_DeviceService 2>&1
+LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check IOSMgr 2>&1
 echo AVH19_FULL_LISTENERS
 /bin/busybox netstat -lnt
 echo AVH19_FULL_END
@@ -221,6 +222,7 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
             "dio_player_alive": "/system/bin/DIOPlayer" in process_section,
             "dio_binder_registered": "Service DIOPlayer: found" in service_section,
             "smp_binder_registered": "Service SMP_DeviceService: found" in service_section,
+            "iosmgr_binder_registered": "Service IOSMgr: found" in service_section,
             "rtsp_listener_observed": ":7000 " in listener_section,
             "tombstone_processes": names,
             "guest_end": "AVH19_FULL_END" in text,

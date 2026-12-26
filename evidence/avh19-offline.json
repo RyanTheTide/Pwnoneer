@@ -72,7 +72,7 @@
     "network_restricted_to_qemu_user_mode": true,
     "guest_changes": "pre-mounted disposable partitions, guest-only property probe, corrected ueventd/watchdogd links, initramfs ownership normalized to 1000:1000; stock init binary unchanged",
     "media_disabled_variant": {
-      "initrd_sha256": "7eb2c828f854bb46d340361c012fc3cf141983817c87b64e24d5756daa044380",
+      "initrd_sha256": "bd799b2b28213a756cb5f3ae797926099a7c8b3854d504b87a587a3f19819ff9",
       "qemu_exit": 0,
       "mediaserver_alive_at_snapshot": false,
       "data_manager_alive": true,
@@ -80,12 +80,13 @@
       "smartphone_player_alive": true,
       "dio_player_alive": true,
       "dio_binder_registered": true,
+      "iosmgr_binder_registered": true,
       "smp_binder_registered": false,
       "rtsp_port_7000_observed": false,
       "dio_tombstone_observed": false
     },
     "media_enabled_variant": {
-      "initrd_sha256": "51b531bf5bccef5c91b3f1537a996199807b9ccc5e13fc70b3b15b987eff0a16",
+      "initrd_sha256": "dc12f5f531f605b4bf16aff2bba17dc29678e0e48a03269ce58f7090ce3f1110",
       "qemu_exit": 0,
       "mediaserver_alive_at_snapshot": false,
       "data_manager_alive": true,
@@ -93,6 +94,7 @@
       "smartphone_player_alive": true,
       "dio_player_alive": true,
       "dio_binder_registered": true,
+      "iosmgr_binder_registered": true,
       "smp_binder_registered": false,
       "rtsp_port_7000_observed": false,
       "dio_tombstone_observed": false

@@ -114,5 +114,6 @@ python3 experimental/avh19/full_init_guest.py \
 `--disable-media` is an optional guest diagnostic. The stock init binary
 is left intact; its guest scripts are adapted for QEMU's block devices
 and trigger Pioneer source properties. Both tested variants kept
-`DIOPlayer` registered, while the iAP2 phone service and RTSP listener
-remained absent. See [the measured limits](../../docs/avh19-offline.md).
+`IOSMgr` and `DIOPlayer` registered, while the separate
+`SMP_DeviceService` and RTSP listener remained absent. See
+[the measured limits](../../docs/avh19-offline.md).

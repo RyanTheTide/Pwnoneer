@@ -1,0 +1,57 @@
+# DMH-A5650BT WS02: offline research status
+
+This is an **experimental reference result**, separate from the released
+DMH-A5450BT installer. The owner's A5650BT screen reports
+`PIO_WS02_1.0.07`. Pioneer Australia's official [1.0.07](https://www.pioneer.com.au/wp-content/uploads/2025/01/DMH-A5650BT-1.0.07.zip)
+and [1.0.08](https://www.pioneer.com.au/wp-content/uploads/2024/02/DMH-A5650BT-1.0.08.zip)
+packages have byte-identical CarPlay server, CarPlay plugin, `gocsdk`, and
+`libGbtsTask.so` files. They use ARM hard-float glibc 2.30; the A5450BT
+uses a different soft-float ABI and different binaries.
+
+## CarPlay gate
+
+The exact public 1.0.07 and 1.0.08 userspaces each passed a benign
+`/auth-setup` and 16-byte SETUP in isolated ARM/QEMU guests. With explicit
+guest-only models for the Sunplus product-check MMIO and MFi replies, the
+1.0.07 plugin produced two input-selected crash addresses for equal-length
+192-byte keys. A separate 384-byte key selected gadgets in its own stock
+non-PIE server and ran `/bin/busybox id` as UID 0 into a guest marker.
+The full 1.0.08 guest independently produced the same UID-0 marker. This
+proves **offline root command execution**, not an interactive or physical
+A5650BT shell. [Curated results](../evidence/a5650-offline.json).
+
+The [official 1.1.00 package](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-a5650bt/)
+has the **same server** but a different CarPlay plugin. Its QEMU guest
+accepted a 16-byte key and rejected 17-, 192-, and 384-byte keys with
+RTSP 466 while the listener stayed live. The 1.0.07/1.0.08 oversized-key
+method is therefore **not** a 1.1.00 method. This observed gate does not
+prove the newer firmware has no other vulnerabilities.
+
+## GOC persistence gate
+
+In official 1.0.08, the embedded stock GOC driver is a
+**1,120,764-byte hard-float ELF**, SHA-256
+`34678da8710493c9d6f9b57e3aac2f72cc768339a1557bae51e67adcabd6bd47`.
+`libGbtsTask.so` and `gocsdk` are byte-identical between 1.0.07 and
+1.0.08. A same-size, hard-float wrapper built from
+[`bundle/wrapper.c`](../bundle/wrapper.c) had SHA-256
+`b66d5b0c42ed854b845e7e95e732e5a3a5ad7f7bf3f9a9e3955fc937a77157e0`.
+It loaded the untouched vendor companion and forwarded `driver_version`
+(`D4.7N`) in a direct guest check.
+
+More importantly, a clean guest disk and the **stock 1.0.08 `gocsdk`
+service** reached that wrapper on two separate QEMU boots. Its NVM marker
+grew **one line, then two**, while wrapper and stock-companion hashes
+remained unchanged. The guest used ext4 as a writable NVM analogue and
+had no real Bluetooth UART; the service logged UART failures. This is an
+offline boot-loader and persistence result. It does **not** verify YAFFS2,
+normal Bluetooth operation, or a cold boot on the owner's physical unit.
+
+## What is in this RC
+
+The RC records these tests and their exact hashes. Its installer ZIP is
+still **A5450BT-only**. The A5650BT needs an independent physical first
+stage, readback of its installed GOC driver, backed-up NAND, and a
+reversible hardware boot test before an installer can honestly claim
+support. The A5450BT wrapper binary, stock-driver hash, and installer
+version gates must not be reused on WS02.

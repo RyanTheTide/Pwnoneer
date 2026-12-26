@@ -6,6 +6,8 @@ installs a password-protected root console that starts on later boots.
 
 The [research story](docs/technical-story.md) covers the firmware work,
 BMP/GIF detours, QEMU tests, physical proof, and persistence.
+The [A5650BT offline research note](docs/a5650-offline.md) records a
+separate WS02 guest result; the installer below does not support that model.
 
 ## Install
 

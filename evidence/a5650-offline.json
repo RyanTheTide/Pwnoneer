@@ -1,0 +1,28 @@
+{
+  "scope": "official Australian A5650BT WS02 firmware in isolated ARM/QEMU guests",
+  "firmware_1_0_07": {
+    "carplay_server_sha256": "ca55ebbb8766d19ee55dc813465ce5ddd664da784478d2eb643b6031c10b2dd8",
+    "carplay_plugin_sha256": "457bf51635ede5394c26f96dad12559f4db8e09fcdd8fd367941aeb6442d35c7",
+    "normal_setup_16_status": 200,
+    "selected_fault_addresses": ["0x4b4b4b4a", "0x4d4d4d4c"],
+    "stock_server_marker": "uid=0(root) gid=0(root)"
+  },
+  "firmware_1_0_08": {
+    "carplay_server_and_plugin_identical_to_1_0_07": true,
+    "normal_setup_16_status": 200,
+    "stock_server_marker": "uid=0(root) gid=0(root)",
+    "goc_stock_driver_bytes": 1120764,
+    "goc_stock_driver_sha256": "34678da8710493c9d6f9b57e3aac2f72cc768339a1557bae51e67adcabd6bd47",
+    "hard_float_wrapper_sha256": "b66d5b0c42ed854b845e7e95e732e5a3a5ad7f7bf3f9a9e3955fc937a77157e0",
+    "stock_gocsdk_guest_boot_marker_lines": [1, 2]
+  },
+  "firmware_1_1_00": {
+    "same_carplay_server_as_1_0_08": true,
+    "plugin_sha256": "a447a50718a1ed3c99e4eccb6569f5f225c7c36819f029e77b7f6259f41379d5",
+    "setup_16_status": 200,
+    "setup_17_status": 466,
+    "setup_192_status": 466,
+    "stock_server_marker_absent": true
+  },
+  "physical_a5650_root_or_persistence_verified": false
+}

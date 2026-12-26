@@ -16,6 +16,7 @@ have concrete outputs rather than just a story.
 | Installed AU root | [Redacted root shell result](../evidence/au-root-shell.json) and [USB readback](../evidence/au-root-readback.txt) | Physical root from CarPlay plus USB stage. This console was temporary and did not alter firmware partitions. |
 | Spare cold-boot root | [USB-free cold-boot readback](../evidence/spare-coldboot-no-usb.txt) | Password-gated port 23 returned after full power cut; `id` returned UID 0; NVM wrapper and stock companion hashes match. |
 | Installed AU end-to-end run | [Curated install and dump result](../evidence/installed-au-end-to-end-2026-12-26.json) | Fresh-stock install and cold-boot login passed. The owner separately reports a USB-free cold boot before the dump; that specific power cycle was not captured in the installer log. |
+| A5650BT WS02 offline work | [Curated version matrix](../evidence/a5650-offline.json) and [research note](a5650-offline.md) | 1.0.07/1.0.08 QEMU UID-0 command and two-boot GOC wrapper; no physical A5650BT root/persistence. 1.1.00 rejects this oversized-key path. |
 
 On both owner units, 25 logical NAND images plus 25 images with out-of-band
 data were independently checked against receiver-generated SHA-256 and

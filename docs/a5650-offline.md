@@ -34,6 +34,13 @@ RTSP 466 while the listener stayed live. The 1.0.07/1.0.08 oversized-key
 method is therefore **not** a 1.1.00 method. This observed gate does not
 prove the newer firmware has no other vulnerabilities.
 
+A separate 1.1.00 guest used encryption type 32 with a 192-byte key. It
+also returned RTSP 466 and left OPTIONS responsive, so that tested type
+does not bypass the key-length gate. Pioneer Australia's product page still
+lists 1.1.00, while a [separate regional download list](https://pioneercarentertainment.com/software-and-firmware/)
+now lists `V1.105`. No bytes from that later regional package have been
+compared; the 1.1.00 ARM result must not be projected onto it.
+
 The exact gate is now located in the extracted ARM plugin. In 1.0.08,
 `AirPlayReceiverServerControl` loads the supplied key length into `r2`
 at `0xe790` and calls the decrypt routine at `0xe794` without a preceding

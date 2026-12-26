@@ -24,6 +24,8 @@
     "setup_16_status": 200,
     "setup_17_status": 466,
     "setup_192_status": 466,
+    "setup_192_et32_status": 466,
+    "setup_192_et32_followup_options_status": 200,
     "setup_ekey16_eiv17_status": 200,
     "setup_ekey16_eiv192_status": 200,
     "setup_ekey16_eiv384_status": 200,

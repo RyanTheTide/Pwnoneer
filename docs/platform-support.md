@@ -22,6 +22,7 @@ package analysis yet.
 | DMH-AP6650BT `PIO_WS05_3.0.07` | **ARM proof** | [Extracted Gemini userspace and UID-0 guest result](ap6650-offline.md). Physical ingress, storage and service checks remain. |
 | [SPH-PF97BT](https://pioneer-car.eu/sph-pf97bt/sph-pf97bt) `PIO_WS05_3.0.07` | **ARM proof by exact firmware identity** | Its [official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip) contains the byte-identical AP6650BT 3.0.07 image. No PF97 hardware run. |
 | DMH-A5650BT `1.1.00`; DMH-AP6650BT `3.1.00–3.1.16` | **Tested, prior entry rejected** | New plugin accepts the normal key but rejects the earlier oversized-key path in ARM/QEMU. A new entry finding is required. |
+| DMH-A5650BT regional `V1.105` | **Catalogued** | [Pioneer AsiaCentre lists this newer download](https://pioneercarentertainment.com/software-and-firmware/); its exact firmware bytes and ARM behavior have not been analyzed. |
 | SPH-PF97BT `PIO_WS05_3.1.16` | **Tested by exact firmware identity; prior entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. A new entry finding is required. |
 | DMH-Z6350BT / DMH-ZF9350BT `3.09` | **Firmware grouped** | [Identical `20MD` payload after the model header](z-series.md). No extracted ARM executable yet. |
 | DMH-Z6350BT `3.00` | **Firmware identified** | [Older European `20MD` image](z-series.md) is also opaque; no raw ARM executable was found. |

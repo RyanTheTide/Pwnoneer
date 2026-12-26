@@ -23,9 +23,12 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
           output: Path, stub_audio_mute: bool = False,
           stub_smartphone_setup: bool = False,
           seed_bt_address: bool = False,
-          trace_mfi_open: bool = False) -> dict:
+          trace_mfi_open: bool = False,
+          model_mfi_i2c: bool = False) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
+    if trace_mfi_open and model_mfi_i2c:
+        raise ValueError("choose either MFi open tracing or synthetic MFi I2C")
     for label, path in (("bionic_libc", bionic_libc), ("bionic_libdl", bionic_libdl)):
         actual = sha256(path)
         if actual != INPUTS[label]:
@@ -39,6 +42,8 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
         sources.append(str(source.with_name("guest_setting_get_stub.c")))
     if trace_mfi_open:
         sources.append(str(source.with_name("guest_mfi_open_trace.c")))
+    if model_mfi_i2c:
+        sources.append(str(source.with_name("guest_mfi_i2c_model.c")))
     command = [str(compiler), "-shared", "-fPIC", "-mfloat-abi=softfp",
                "-fno-stack-protector", "-nostdlib", "-Wl,--hash-style=sysv",
                "-Wl,--allow-shlib-undefined", "-Wl,--no-as-needed",
@@ -69,7 +74,8 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
             "audio_mute_stub": stub_audio_mute,
             "smartphone_setup_stub": stub_smartphone_setup,
             "synthetic_bt_address": seed_bt_address,
-            "trace_mfi_open": trace_mfi_open}
+            "trace_mfi_open": trace_mfi_open,
+            "model_mfi_i2c": model_mfi_i2c}
 
 
 def main() -> None:
@@ -86,11 +92,13 @@ def main() -> None:
                         help="supply a synthetic Bluetooth address inside guest DIOManager")
     parser.add_argument("--trace-mfi-open", action="store_true",
                         help="trace guest attempts to open /dev/i2c-1")
+    parser.add_argument("--model-mfi-i2c", action="store_true",
+                        help="supply synthetic guest-only MFi certificate/signature I2C responses")
     args = parser.parse_args()
     print(json.dumps(build(args.compiler, args.bionic_libc, args.bionic_libdl,
                            args.output, args.stub_audio_mute,
                            args.stub_smartphone_setup, args.seed_bt_address,
-                           args.trace_mfi_open), indent=2))
+                           args.trace_mfi_open, args.model_mfi_i2c), indent=2))
 
 
 if __name__ == "__main__":

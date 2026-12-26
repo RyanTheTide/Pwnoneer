@@ -8,10 +8,12 @@ import subprocess
 from pathlib import Path
 
 
-def build(compiler: Path, sysroot: Path, output: Path) -> dict:
+def build(compiler: Path, sysroot: Path, output: Path,
+          setup_client: bool = False) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
-    source = Path(__file__).with_name("guest_rtsp_auth_client.c")
+    source = Path(__file__).with_name("guest_rtsp_setup_client.c" if setup_client
+                                     else "guest_rtsp_auth_client.c")
     command = [str(compiler), f"--sysroot={sysroot}", "-static", "-O2",
                "-o", str(output), str(source)]
     subprocess.run(command, check=True)
@@ -24,7 +26,9 @@ def build(compiler: Path, sysroot: Path, output: Path) -> dict:
         raise ValueError("guest control client must be statically linked")
     return {"output_sha256": hashlib.sha256(elf).hexdigest(),
             "guest_only": True, "request_body_bytes": 33,
-            "sends_oversized_key": False}
+            "can_send_setup": setup_client,
+            "setup_key_lengths": [16, 17] if setup_client else [],
+            "allows_one_byte_long_key": setup_client}
 
 
 def main() -> None:
@@ -32,8 +36,11 @@ def main() -> None:
     parser.add_argument("--compiler", required=True, type=Path)
     parser.add_argument("--sysroot", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--setup-client", action="store_true",
+                        help="compile the bounded SETUP control client")
     args = parser.parse_args()
-    print(json.dumps(build(args.compiler, args.sysroot, args.output), indent=2))
+    print(json.dumps(build(args.compiler, args.sysroot, args.output,
+                           args.setup_client), indent=2))
 
 
 if __name__ == "__main__":

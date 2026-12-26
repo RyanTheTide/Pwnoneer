@@ -337,3 +337,32 @@ QEMU. The exact MFi code uses this device for signing/certificate access.
 This proves a normal network request reached the hardware dependency;
 the guest did not complete authentication or deliver SETUP to the AES
 boundary.
+
+## Synthetic MFi I2C and bounded SETUP controls
+
+The [separate guest result](../../evidence/avh19-synthetic-mfi-setup-guest.json)
+uses `--model-mfi-i2c` instead of `--trace-mfi-open` when building the DIO
+shim. The fake device answers only the small signing and certificate I2C
+commands inside DIOPlayer; the stock AirPlay parser and AES code remain
+from the read-only platform image.
+
+Generate one normal and one one-byte-long plist, then build the static
+client that sends auth and SETUP on the same TCP connection:
+
+```sh
+python3 experimental/avh19/make_guest_setup_plist.py \
+  --key-length 16 --output setup-16.bplist
+python3 experimental/avh19/make_guest_setup_plist.py \
+  --key-length 17 --output setup-17.bplist
+python3 experimental/avh19/build_guest_rtsp_auth_client.py \
+  --compiler ARM_CROSS_GCC --sysroot ARM_GLIBC_SYSROOT \
+  --setup-client --output guest-rtsp-setup-client
+```
+
+Run the exact AVH19 full-init profile separately for each plist with
+the guest iAP2 and MFi-model DIO shims, `--wait-audio-policy`,
+`--guest-root-media`, `--guest-auth-setup-client guest-rtsp-setup-client`,
+and `--guest-setup-plist setup-16.bplist` or `setup-17.bplist`. Both runs
+returned `200` for auth and SETUP. This is a synthetic MFi model, not a
+real accessory authentication result. The network-time AES call registers
+and stack output still need an exact guest trace.

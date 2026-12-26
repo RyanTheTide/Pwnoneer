@@ -299,5 +299,9 @@ The [first normal auth request](../evidence/avh19-auth-setup-mfi-gate-guest.json
 from a binary-safe client reached the AVH19 stock listener and returned
 `403`. A guest-only open trace showed the exact MFi code trying the
 absent `/dev/i2c-1` device after the request. That establishes the current
-QEMU hardware gate. It does not yet connect network SETUP to the direct
-AES boundary or justify a new installer profile.
+QEMU hardware gate. A [synthetic I2C model](../evidence/avh19-synthetic-mfi-setup-guest.json)
+then answered the stock signing commands. Normal auth and both 16-byte
+and 17-byte encrypted-key SETUP controls returned `200` in separate
+exact-image guest runs. The stock request handler ran; a debugger trace
+is still needed to pin the decrypt call's length and output pointer for
+the network-delivered request. No root or installer profile follows.

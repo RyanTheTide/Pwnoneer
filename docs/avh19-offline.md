@@ -238,9 +238,18 @@ guest-only trace recorded a failed open of `/dev/i2c-1` after the request,
 and that device was absent in QEMU. The exact MFi signing/certificate
 functions use this I2C device. This places the current guest gate at MFi
 hardware authentication; it does not establish a successful auth session
-or reach the encrypted-key SETUP path. The next test must model that
-hardware response inside QEMU, then compare a bounded network SETUP input
-with the direct primitive.
+or reach the encrypted-key SETUP path in that control run.
+
+A separate [guest-only MFi I2C model](../evidence/avh19-synthetic-mfi-setup-guest.json)
+then answered the stock signing commands. Normal `/auth-setup` returned
+`200`; on the **same TCP connection**, stock AirPlay returned `200` to a
+SETUP plist with a 16-byte encrypted key. A second exact run changed only
+that key length to 17 bytes and also returned `200`. This proves the
+bounded overlong request reaches an accepting SETUP route under synthetic
+authentication. It does not prove a real MFi chip would accept the session
+or that the network call reached the AES write. The next gate is an exact
+guest trace of `MFiSAP_Decrypt` length and output pointer during these
+two requests, followed by a physical version/recovery assessment.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

@@ -1,0 +1,59 @@
+{
+  "scope": "Normal auth-setup followed by 16-byte and 17-byte encrypted-key SETUP controls in separate exact AVH19 ARM/QEMU runs",
+  "offline_only": true,
+  "profile": "avh19-z9200-1.07",
+  "stock_platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+  "stock_libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_dio_mfi_model_sha256": "dc4091968ab017a9276bf6bfdf4f7ee3a4a77b249a180a2ca0b7e7d0e84f482c",
+  "guest_setup_client_sha256": "025f8171e4434dbb8a79a47606f1c8174bc085f3d249e648ffb78939818ee259",
+  "guest_only_inputs": "Stock read-only platform, synthetic audio-policy, iAP2-ready, wireless setup and Bluetooth conditions, and a fake /dev/i2c-1 responding to stock MFi commands in DIOPlayer. No host port forwarding.",
+  "synthetic_mfi_commands": ["20", "10", "10", "11", "12"],
+  "request_sequence": [
+    "POST /auth-setup with a normal 33-byte client body",
+    "SETUP rtsp://0.0.0.0 on the same TCP connection with a binary plist containing name, et=16, eiv=16 bytes and ekey of the listed length"
+  ],
+  "runs": [
+    {
+      "encrypted_key_bytes": 16,
+      "setup_plist_bytes": 129,
+      "setup_plist_sha256": "5d1f336a2307e9bef51601d47df3e3fa9570c3fd3060a569e2471f813e92c4af",
+      "guest_initrd_sha256": "0e917f8c9dbce418b84b120815026c5fec994504c4d90a93da4a8cdb31bcb46e",
+      "auth_status_code": 200,
+      "setup_status_code": 200,
+      "stock_dio_owned_port_7000": true,
+      "stock_dio_alive_at_snapshot": true,
+      "dio_tombstone_in_guest": false,
+      "qemu_exit": 0
+    },
+    {
+      "encrypted_key_bytes": 17,
+      "setup_plist_bytes": 130,
+      "setup_plist_sha256": "0599eef95e690f7e7966e0269cb92b660112d632916c2b16fcd4ccce30c560ae",
+      "guest_initrd_sha256": "9c9e690ade7f78c01bd7339e5803a842798a9a893d6d3a844588e076e7f41654",
+      "auth_status_code": 200,
+      "setup_status_code": 200,
+      "stock_dio_owned_port_7000": true,
+      "stock_dio_alive_at_snapshot": true,
+      "dio_tombstone_in_guest": false,
+      "qemu_exit": 0
+    }
+  ],
+  "tooling": {
+    "synthetic_mfi_source": "experimental/avh19/guest_mfi_i2c_model.c",
+    "mfi_builder": "experimental/avh19/build_guest_dio_trace_shim.py --model-mfi-i2c",
+    "plist_generator": "experimental/avh19/make_guest_setup_plist.py",
+    "arm_client": "experimental/avh19/guest_rtsp_setup_client.c",
+    "arm_client_builder": "experimental/avh19/build_guest_rtsp_auth_client.py --setup-client",
+    "guest_runner": "experimental/avh19/full_init_guest.py --guest-auth-setup-client ... --guest-setup-plist ..."
+  },
+  "prior_direct_boundary_evidence": "evidence/avh19-airplay-aes-boundary-guest.json",
+  "not_proved": [
+    "the MFi I2C model represents a real authentication chip",
+    "network-triggered MFiSAP_Decrypt length and output pointer register values",
+    "network-triggered stack corruption, crash or code execution",
+    "physical AVH/AVIC receiver behavior, root or persistence",
+    "CVE-2025-24132 attribution or exploitability on this firmware"
+  ]
+}

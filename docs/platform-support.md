@@ -78,7 +78,10 @@ trigger, CVE attribution, UID-0 result or installer profile. It does not
 transfer to the encrypted Z/EVO families below.
 An [AVH19 auth control](../evidence/avh19-auth-setup-mfi-gate-guest.json)
 reached the MFi I2C open after a normal network request, then received
-`403` because the device was absent in QEMU. It has not reached SETUP.
+`403` because the device was absent in QEMU. With a [synthetic guest-only
+MFi I2C model](../evidence/avh19-synthetic-mfi-setup-guest.json), normal
+auth and both 16-byte and 17-byte SETUP controls returned `200`. The
+decrypt call's network-time registers and physical behavior remain open.
 
 ## iDatalink models for the dashboard-data goal
 

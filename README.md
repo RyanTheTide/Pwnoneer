@@ -56,6 +56,9 @@ and service-health validation before becoming supported profiles.
 - [AVH19 MFi auth gate](evidence/avh19-auth-setup-mfi-gate-guest.json): a
   normal guest-only `/auth-setup` request reaches the missing I2C hardware
   dependency and receives `403`.
+- [AVH19 synthetic MFi SETUP controls](evidence/avh19-synthetic-mfi-setup-guest.json):
+  normal auth and 16/17-byte encrypted-key SETUP requests return `200` in
+  the exact ARM guest; network-time decrypt registers remain untraced.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
   ARM extraction and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVH18 offline bring-up](docs/avh18-offline.md): official Z9150BT 1.08

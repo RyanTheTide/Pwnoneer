@@ -51,10 +51,44 @@ if kill -0 "$DIO_PID" 2>/dev/null; then echo AVH19_DIO_ALIVE; else wait "$DIO_PI
 echo AVH19_DIO_PROC
 /bin/busybox grep '^State:' /proc/$DIO_PID/status 2>/dev/null
 /bin/busybox grep -E '/system/(bin/DIOPlayer|lib/libdioserver.so|lib/libairplay.so)' /proc/$DIO_PID/maps 2>/dev/null
+if [ -n "$SP_PID" ]; then
+    echo AVH19_SP_PROC
+    /bin/busybox grep '^State:' /proc/$SP_PID/status 2>/dev/null
+    /bin/busybox grep -E '/system/(bin/SMARTPHONEPlayer|lib/libiosmgr.so)' /proc/$SP_PID/maps 2>/dev/null
+fi
+echo AVH19_BINDER_SERVICES
+LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check SMP_DeviceService 2>&1
+LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check DIOPlayer 2>&1
+echo AVH19_SP_LOG
+/bin/busybox tail -n 30 /tmp/avh19-sp.log 2>/dev/null
 echo AVH19_LISTENERS
 /bin/busybox netstat -lntp
 echo AVH19_GUEST_END
 /bin/busybox poweroff -f
+'''
+
+PLATFORM_DEPS_START = b'''/bin/busybox mkdir -p /data /extdata /cache
+/bin/busybox mount -t tmpfs tmpfs /data
+/bin/busybox mount -t tmpfs tmpfs /extdata
+/bin/busybox mount -t tmpfs tmpfs /cache
+/bin/busybox mkdir -p /data/system /data/misc /data/data /data/property /extdata/log
+if /bin/busybox grep -q 'tmpfs /data tmpfs' /proc/mounts &&
+   /bin/busybox grep -q 'tmpfs /extdata tmpfs' /proc/mounts &&
+   /bin/busybox grep -q 'tmpfs /cache tmpfs' /proc/mounts; then echo AVH19_TMPFS_READY; fi
+LD_LIBRARY_PATH=/system/lib /system/bin/DataManager >/tmp/avh19-data.log 2>&1 &
+DATA_PID=$!
+/bin/busybox sleep 1
+if kill -0 "$DATA_PID" 2>/dev/null; then echo AVH19_DATA_ALIVE; else wait "$DATA_PID"; echo AVH19_DATA_EXIT_$?; fi
+LD_LIBRARY_PATH=/system/lib /system/bin/SettingServer >/tmp/avh19-setting.log 2>&1 &
+SETTING_PID=$!
+/bin/busybox sleep 1
+if kill -0 "$SETTING_PID" 2>/dev/null; then echo AVH19_SETTING_ALIVE; else wait "$SETTING_PID"; echo AVH19_SETTING_EXIT_$?; fi
+'''
+
+SMARTPHONE_START = b'''LD_LIBRARY_PATH=/system/lib /system/bin/SMARTPHONEPlayer >/tmp/avh19-sp.log 2>&1 &
+SP_PID=$!
+/bin/busybox sleep 2
+if kill -0 "$SP_PID" 2>/dev/null; then echo AVH19_SP_ALIVE; else wait "$SP_PID"; echo AVH19_SP_EXIT_$?; fi
 '''
 
 
@@ -76,7 +110,8 @@ def find_module(tree, name):
     return matches[0]
 
 
-def build(busybox, modules, binder_legacy, output):
+def build(busybox, modules, binder_legacy, output, smartphone=False,
+          platform_deps=False):
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
     bb = busybox.read_bytes()
@@ -89,6 +124,15 @@ def build(busybox, modules, binder_legacy, output):
     if any(struct.unpack_from("<I", bb, phoff + i * phsize)[0] == 3
            for i in range(phcount)):
         raise ValueError("BusyBox must be statically linked (no PT_INTERP)")
+    init = INIT
+    if platform_deps and not smartphone:
+        raise ValueError("--platform-deps requires --smartphone")
+    if smartphone:
+        marker = b'LD_LIBRARY_PATH=/system/lib /system/bin/DIOPlayer '
+        if init.count(marker) != 1:
+            raise ValueError("DIOPlayer start marker changed")
+        init = init.replace(marker, (PLATFORM_DEPS_START if platform_deps else b"") +
+                            SMARTPHONE_START + marker)
     entries = [
         ("dev", b"", stat.S_IFDIR | 0o755),
         ("proc", b"", stat.S_IFDIR | 0o755),
@@ -98,7 +142,7 @@ def build(busybox, modules, binder_legacy, output):
         ("bin", b"", stat.S_IFDIR | 0o755),
         ("mods", b"", stat.S_IFDIR | 0o755),
         ("bin/busybox", bb, stat.S_IFREG | 0o755),
-        ("init", INIT, stat.S_IFREG | 0o755),
+        ("init", init, stat.S_IFREG | 0o755),
     ]
     for name in MODULES:
         entries.append((f"mods/{name}.ko", find_module(modules, name).read_bytes(),
@@ -111,6 +155,8 @@ def build(busybox, modules, binder_legacy, output):
     raw.extend(cpio_row("TRAILER!!!", b"", 0, 100000 + len(entries)))
     output.write_bytes(gzip.compress(raw, 1))
     return {"entries": len(entries), "bytes": output.stat().st_size,
+            "smartphone_started": smartphone,
+            "platform_deps_started": platform_deps,
             "sha256": hashlib.sha256(output.read_bytes()).hexdigest()}
 
 
@@ -121,8 +167,13 @@ def main():
     p.add_argument("--binder-legacy", required=True, type=Path,
                    help="ARM module with Binder IPC protocol 7 for the supplied kernel")
     p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--smartphone", action="store_true",
+                   help="also start stock SMARTPHONEPlayer before DIOPlayer")
+    p.add_argument("--platform-deps", action="store_true",
+                   help="also attempt DataManager and SettingServer")
     args = p.parse_args()
-    print(build(args.busybox, args.modules, args.binder_legacy, args.output))
+    print(build(args.busybox, args.modules, args.binder_legacy, args.output,
+                args.smartphone, args.platform_deps))
 
 
 if __name__ == "__main__":

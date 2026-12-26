@@ -37,6 +37,10 @@ def run(kernel, initrd, platform, log, result):
     data = output.decode("utf-8", "replace")
     process_section = (data.split("AVH19_DIO_PROC", 1)[1].split("AVH19_LISTENERS", 1)[0]
                        if "AVH19_DIO_PROC" in data and "AVH19_LISTENERS" in data else "")
+    smartphone_section = (data.split("AVH19_SP_PROC", 1)[1].split("AVH19_BINDER_SERVICES", 1)[0]
+                          if "AVH19_SP_PROC" in data and "AVH19_BINDER_SERVICES" in data else "")
+    service_section = (data.split("AVH19_BINDER_SERVICES", 1)[1].split("AVH19_LISTENERS", 1)[0]
+                       if "AVH19_BINDER_SERVICES" in data and "AVH19_LISTENERS" in data else "")
     listeners_section = (data.split("AVH19_LISTENERS", 1)[1].split("AVH19_GUEST_END", 1)[0]
                          if "AVH19_LISTENERS" in data and "AVH19_GUEST_END" in data else "")
     report = {
@@ -46,6 +50,14 @@ def run(kernel, initrd, platform, log, result):
         "system_mounted": "AVH19_SYSTEM_MOUNTED" in data,
         "service_manager_alive": "AVH19_SM_ALIVE" in data,
         "connectmanager_alive": "AVH19_CM_ALIVE" in data,
+        "smartphone_started": "AVH19_SP_ALIVE" in data or "AVH19_SP_EXIT_" in data,
+        "smartphone_alive": "AVH19_SP_ALIVE" in data,
+        "setting_server_alive": "AVH19_SETTING_ALIVE" in data,
+        "data_manager_alive": "AVH19_DATA_ALIVE" in data,
+        "platform_tmpfs_ready": "AVH19_TMPFS_READY" in data,
+        "smartphone_maps_iosmgr": "/system/lib/libiosmgr.so" in smartphone_section,
+        "smartphone_service_listed": "Service SMP_DeviceService: found" in service_section,
+        "dio_service_listed": "Service DIOPlayer: found" in service_section,
         "dio_alive": "AVH19_DIO_ALIVE" in data,
         "dio_state_sleeping": "State:\tS (sleeping)" in process_section,
         "dio_maps_airplay": "/system/lib/libairplay.so" in process_section,

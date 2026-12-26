@@ -13,7 +13,13 @@
   "libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
   "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
   "dioplayer_sha256": "1c4882209fc64984f435dccdec1eaf0b781d9b6a9d39de4c62a86d31d16aafd2",
+  "smartphone_player_sha256": "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2",
+  "libiosmgr_sha256": "2d89ad06e35d1dc446a28b1c0051ae478172f198984587da6f13e3c6f7e336a1",
   "static_activation_chain": {
+    "smartphone_to_iosmgr_init": "0x2bfc -> 0x2370",
+    "iap2_wrapper_to_ios_interface": "0x305d2 -> 0x20e04",
+    "wifi_device_status_to_connect": "0x30514 -> 0x2ea98",
+    "wired_device_status_to_connect": "0x3054e -> 0x2d808",
     "wired_iap2_callback_call": "0x2d968 -> 0x2cdac",
     "wifi_iap2_callback_call": "0x2eb62 -> 0x2cdac",
     "start_to_certification": "0x2ce5c -> 0x23f84",
@@ -37,5 +43,26 @@
     "dioplayer_maps_libairplay": true,
     "rtsp_port_7000_observed": false,
     "uid0_entry_proved": false
-  }
+  },
+  "smartphone_guest": {
+    "initrd_sha256": "b26575b389d48704b009313ae8a154aaba5227531ab6764aa95a291e5a43561c",
+    "qemu_exit": 0,
+    "smartphone_player_alive": true,
+    "smartphone_player_maps_libiosmgr": true,
+    "dio_player_alive": true,
+    "dio_service_registered": true,
+    "smp_device_service_registered": false,
+    "rtsp_port_7000_observed": false
+  },
+  "platform_deps_tmpfs_guest": {
+    "initrd_sha256": "4b9676a6164f0c579d31c9452096c0e341cdf700bd59e7badd57e688e01bea34",
+    "qemu_exit": 0,
+    "data_extdata_cache_tmpfs_mounted": true,
+    "data_manager_exit_code": 139,
+    "setting_server_exit_code": 139,
+    "smartphone_player_alive": true,
+    "smp_device_service_registered": false,
+    "rtsp_port_7000_observed": false
+  },
+  "stock_init_jupiter_rc_sha256": "272e0637caeddd8bac38a943442124626a2f20038ce9bec1e628beef31b9a6b6"
 }

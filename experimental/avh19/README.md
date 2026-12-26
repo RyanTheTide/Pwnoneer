@@ -19,11 +19,13 @@ Do not place that ZIP or extracted vendor files in this repository.
 
    ```sh
    debugfs -R 'dump /lib/libdioserver.so libdioserver.so' platform.img
-   python3 experimental/avh19/check_activation.py libdioserver.so
+   debugfs -R 'dump /bin/SMARTPHONEPlayer SMARTPHONEPlayer' platform.img
+   python3 experimental/avh19/check_activation.py libdioserver.so \
+     --smartphone-player SMARTPHONEPlayer
    ```
 
-   This checks the wired and wireless iAP2 callback calls, readiness gate,
-   and `dioInit` path. It does not establish that the path ran in QEMU.
+   This checks the stock iAP2 callback path, readiness gate, and `dioInit`
+   call. It does not establish that the path ran in QEMU.
 
 2. Supply a generic ARM kernel with its matching ARM modules, a static ARM
    BusyBox, and a Binder module built for **IPC protocol 7**. The tested
@@ -73,6 +75,14 @@ Do not place that ZIP or extracted vendor files in this repository.
    `libdioserver.so` and `libairplay.so` in its memory maps. No RTSP port
    7000 listener was observed. See [the evidence](../../evidence/avh19-offline.json)
    and [limits](../../docs/avh19-offline.md).
+
+   Add `--smartphone` to the builder to also start stock
+   `SMARTPHONEPlayer`. That process and `libiosmgr.so` loaded in the
+   tested guest, but its `SMP_DeviceService` did not register and no RTSP
+   listener appeared. `--platform-deps` additionally starts stock
+   `DataManager` and `SettingServer` with temporary `/data`, `/extdata`
+   and `/cache`; both still exited with code 139 in the minimal guest.
+   Those options stay offline and read-only.
 
 The separate [Pioneer AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
 documents the AVH19 package layout and regional siblings. Pwnoneer's

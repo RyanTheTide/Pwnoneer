@@ -51,7 +51,12 @@ execution, persistence or hardware compatibility.
 ## Activation gate in the stock ARM service
 
 The [exact-binary call checker](../experimental/avh19/check_activation.py)
-verifies five Thumb call sites in the extracted `libdioserver.so` above.
+verifies eight Thumb call sites in the extracted `libdioserver.so` above.
+With the matching `SMARTPHONEPlayer` binary supplied, it also verifies its
+call to `IOSMgr::initInstance` at `0x2bfc`. `IAP2Wrapper::init` constructs
+an `IOSDeviceIF` client, and its `onDeviceStatus` callback routes Wi-Fi
+mode/status `2/1` to `onIAP2WifiConnectStatusChanged`, or mode/status
+`0/1` to the wired callback.
 Both `DIOManager::onIAP2ConnectStatusChanged` (wired, call at `0x2d968`)
 and `onIAP2WifiConnectStatusChanged` (wireless, `0x2eb62`) call
 `startMdnsAndDio` at `0x2cdac`. That calls `startDIOCertification` at
@@ -67,6 +72,24 @@ to expect an RTSP listener. The next guest gate is a stock iAP2 connection
 event with its supporting services and readiness state, followed by an
 observed `dioInit`/listener result. The call checker establishes static
 reachability only; it does not simulate an iPhone or prove the branch ran.
+
+The guest's optional `--smartphone` mode now starts stock
+`SMARTPHONEPlayer` before `DIOPlayer`. In a bounded ARM/QEMU run, both
+processes stayed alive and the former mapped stock `libiosmgr.so`.
+`DIOPlayer` registered its Binder service; `SMP_DeviceService` did not,
+and no RTSP listener appeared. An optional `--platform-deps` run also
+started stock `DataManager` and `SettingServer` with temporary `/data`,
+`/extdata` and `/cache` filesystems verified mounted; both exited with code
+139 in this minimal guest. The extracted stock
+`init.jupiter.rc` (SHA-256
+`272e0637caeddd8bac38a943442124626a2f20038ce9bec1e628beef31b9a6b6`)
+starts `sysd`, `SysCtrlManager` and `connectmanager` as common services;
+it launches `DataManager` and `SettingServer` after the initialization
+property reaches `1` or `2`, and starts the phone and DIO players through
+separate source properties. The selective guest does not reproduce that
+full Android init sequence or its device sockets. These exits are guest
+environment limits, not identified product vulnerabilities.
+[Hashes and results](../evidence/avh19-offline.json).
 
 The remaining guest work is to model the iAP2 event and service state before
 an entry test can be interpreted.

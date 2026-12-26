@@ -33,6 +33,9 @@
       "post_getProperty_array_status": 404,
       "post_command_dictionary_status": 454,
       "post_command_array_status": 400,
+      "active_requestUI_params_dictionary_status": 200,
+      "active_requestUI_params_array_status": 200,
+      "active_requestUI_integer_url_status": 200,
       "followup_options_status_for_all": 200
     },
     "stock_server_marker_absent": true

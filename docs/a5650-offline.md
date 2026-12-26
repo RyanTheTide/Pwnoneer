@@ -59,8 +59,14 @@ The plugin's actual `POST /command` route returned 454 for a dictionary
 without an active session and 400 for a top-level array, again with a live
 listener. These controls do not show that the published type-confusion
 route is reachable in this Pioneer build or that `/command` accepts a
-non-dictionary root object. They do not assess commands within an active
-CarPlay session.
+non-dictionary root object. Those initial controls had no active session.
+
+Follow-up guests did establish a normal `/auth-setup` and SETUP session,
+then sent the accepted `requestUI` command. A dictionary `params` control,
+an array `params` variant, and an integer `url` variant all returned 200;
+OPTIONS remained 200. This only shows that those bounded type changes did
+not fault this guest. It does not establish their semantics or rule out
+other type-sensitive command paths.
 
 ## GOC persistence gate
 

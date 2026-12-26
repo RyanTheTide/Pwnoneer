@@ -122,6 +122,13 @@ checks](../evidence/zf7650-9650-103-prg.json) can be rerun with the
 still does not expose an ARM executable, and its relationship to the
 Australian 3.02 program remains unverified.
 
+Pioneer Japan separately lists [DMH-SF900 and DMH-SF600 3.02 `.avh`
+updates](https://jpn.pioneer/ja/car/dl/dmh-sf900_sf600/). The `DMH-SF900`
+name also appears in the Australian ZF7650BT 3.02 `SYSTEM.DAT` header
+and the Indian 1.03 PRG filename. This is a cross-market **lineage lead**;
+the Japanese update bytes have not been acquired or compared, so no
+program identity or ARM result transfers to those models.
+
 The SPH-EVO98DAB and SPH-EVO107DAB 3.02 `.avh` files have the same nested
 layout. Their `PROGRAM.DAT` headers identify `KB082/XNEU` and `KB081/XNEU`
 respectively. **All three 3.02 program payloads from offset 512 onward are

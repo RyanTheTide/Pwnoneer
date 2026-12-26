@@ -382,6 +382,15 @@ The distribution parser reads a download URL, file hash, size, release
 time and note. The request and authentication context remain incomplete;
 bounded unauthenticated reads returned no manifest. No PxLink update or
 decrypted bytes were obtained.
+
+A [bounded DER key scan](../evidence/companion-md-key-scan.json) checked
+CarAVAssist 2.0.2 and PxLink 1.0.15 Android artifacts. Its only RSA
+public key was 4096-bit APK signing material in `META-INF/BNDLTOOL.RSA`,
+not a 2048-bit candidate for an MD header block. A synthetic 2048-bit
+positive control passed. The scan does not exclude raw or obfuscated
+moduli in those apps, other app versions, or a verifier held only on the
+receiver.
+
 The public `firmware.pofmobilethings.com/24midda/version/SummaryInfo.json`
 path returned S3 `AccessDenied` on 2026-12-26 when checked alongside the
 working `20AVH` and `23MID-DA` indexes. That path is not a verified `24MD` index; PxLink's
@@ -469,6 +478,14 @@ Synthetic positive and wrong-key negative controls pass. No matching
 public key has been recovered from these Z/EVO builds, so the probe has
 **no positive result on vendor firmware**; other signature encodings remain
 possible. It is an experiment gate, not an unpacker or installer.
+
+We also tested whether the [A5450BT update's AES-128 key](../evidence/a5450-key-vs-md-prefixes.json)
+transfers directly. Its original uboot2 segment passed a positive AES-CBC
+control, but the same key and two bounded 256-bit derivations produced no
+recognizable gzip, ZIP or filesystem prefix at `0x200` or `0x300` in six
+`20MD`/`24MD` update samples. The key bytes are not published. This
+rejects only those direct reuse/layout combinations; it does not establish
+the correct cipher or key for the MD family.
 
 We also tested whether the differing `0x100–0x1ff` blocks themselves reveal
 a common public modulus. The [reproducible GMP check](../experimental/recover_md_public_modulus.py)

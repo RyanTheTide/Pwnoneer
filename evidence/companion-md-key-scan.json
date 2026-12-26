@@ -1,0 +1,56 @@
+{
+  "scope": "Bounded DER RSA public-key scan in CarAVAssist 2.0.2 and PxLink 1.0.15 Android artifacts",
+  "offline_only": true,
+  "tool": "experimental/scan_der_rsa_keys.py",
+  "tool_sha256": "23b053cc8310b52effbd9db8caf3f0a424c347f1f5deb15fc7fdccc28ee0af73",
+  "inputs": [
+    {
+      "name": "CarAVAssist-2.0.2.apk",
+      "sha256": "cf9d630a0666b74328236b4930322cdf8be5c05440f3033cafd43c389b6e26b4"
+    },
+    {
+      "name": "PxLink-base.apk",
+      "sha256": "c28ced1c8472769abecf5a58ee2c603b823570a5062067f1b091c6b07b4f9558"
+    },
+    {
+      "name": "PxLink-arm64.apk",
+      "sha256": "9a96948681c4854cd786b89426e26892399608e41a7a21d45691d173db2d33f0"
+    },
+    {
+      "name": "PxLink-libapp.so",
+      "sha256": "415b8a454195575551edd6b2d7861944a403e2491d0facdb99a85bae3de9b10b"
+    }
+  ],
+  "max_member_bytes": 100000000,
+  "members_scanned": 2318,
+  "members_skipped": 0,
+  "der_candidate_sequences": 222,
+  "rsa_public_key_sequences": [
+    {
+      "source": "PxLink-arm64.apk",
+      "member": "META-INF/BNDLTOOL.RSA",
+      "offset": 376,
+      "bits": 4096,
+      "exponent": 65537,
+      "der_sha256": "15d0712a81d181d1f61d3e64d4693b50bddfaaf514ebb928667c2ef3c83126fd",
+      "canonical_spki_sha256": "15d0712a81d181d1f61d3e64d4693b50bddfaaf514ebb928667c2ef3c83126fd"
+    },
+    {
+      "source": "PxLink-arm64.apk",
+      "member": "META-INF/BNDLTOOL.RSA",
+      "offset": 400,
+      "bits": 4096,
+      "exponent": 65537,
+      "der_sha256": "3a254b905db17cd1ec31f614cf44012aed43b0b5f8e53d2f3f976b764bf632f3",
+      "canonical_spki_sha256": "15d0712a81d181d1f61d3e64d4693b50bddfaaf514ebb928667c2ef3c83126fd"
+    }
+  ],
+  "unique_rsa_public_key_count": 1,
+  "interpretation": "The only DER RSA public key found in these inputs is a 4096-bit key in PxLink APK META-INF/BNDLTOOL.RSA, present in two encodings of one key. It is APK signing material and its width does not match the 256-byte MD header blocks. No candidate 2048-bit DER verifier key was found in the scanned members.",
+  "not_excluded": [
+    "raw RSA moduli",
+    "obfuscated or generated keys",
+    "a key in a different app version or receiver updater",
+    "a non-RSA MD format"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Owner reference A5450BT AES key tested against bounded MD update prefixes",
+  "offline_only": true,
+  "key_source": "AES-128 key recovered from the Indian A5450BT CUST_PIO.BIN update script; key bytes are not included",
+  "key_sha256": "5249e2390174afc95b4e6661327fca77a076131bba5245c56acc3e65e03d2645",
+  "positive_control": "AES-128-CBC with zero IV decrypted the first 32 bytes of the update's uboot2 segment to the exact first 32 bytes of the extracted uboot2.img",
+  "md_probe": {
+    "candidate_ciphertext_offsets": [512, 768],
+    "cipher": "AES-CBC with zero IV",
+    "candidate_keys": ["original 16-byte A5450BT key", "original key repeated to 32 bytes", "SHA-256 of original key"],
+    "recognized_plaintext_prefixes": ["gzip", "ZIP", "ELF", "SquashFS", "CPIO newc"],
+    "samples": [
+      {"model_version": "DMH-WT7600NEX 1.31 (first 64 KiB only)", "package_or_program_sha256": "e2dcd4a3366cde5196c08dbd05f7f31473e73b70b6961c938d2fec5b2e04c2a3", "recognized_prefix": false},
+      {"model_version": "DMH-WT7600NEX 2.01", "package_or_program_sha256": "ba8b3ffaef6bca72be345aeeca4cd9c4d172b17457ce36715177c73a5c1bc45f", "recognized_prefix": false},
+      {"model_version": "DMH-WT7600NEX 3.05", "package_or_program_sha256": "1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb", "recognized_prefix": false},
+      {"model_version": "DMH-WT7600NEX 3.09", "package_or_program_sha256": "d14a802d8923446df46d2b6968a27246f030c0230c26d12364a66bc7533887e7", "recognized_prefix": false},
+      {"model_version": "DMH-ZF7650BT 3.02", "package_or_program_sha256": "61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50", "recognized_prefix": false},
+      {"model_version": "DMH-ZF7650BT 1.0403", "package_or_program_sha256": "65d67846b2f48cfded5289df6bd7a0f5deeaa9d813ecf4d27cf63464d4a80fa8", "recognized_prefix": false}
+    ]
+  },
+  "conclusion": "The A5450BT decryption material did not directly decode a recognizable MD payload prefix under the tested AES-CBC layouts. This does not identify the true MD cipher, IV, wrapped-key format, or verifier key.",
+  "not_proven": ["AES-CBC is the correct mode for these exact MD files", "a matching MD decryption key", "decrypted vendor firmware"]
+}

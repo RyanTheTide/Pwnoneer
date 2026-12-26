@@ -462,6 +462,16 @@
       "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
     }
   ],
+  "manifest_file_inventory_recheck": {
+    "checked_utc": "2026-12-26T23:03:01Z",
+    "manifest_count": 27,
+    "all_manifest_sha256_values_unchanged": true,
+    "20md_manifest_count": 20,
+    "23md_manifest_count": 7,
+    "file_info_num_per_manifest": 1,
+    "non_avh_files_listed": 0,
+    "interpretation": "Every checked manifest lists only its model AVH program. No separate updater, bootloader or public-key file was advertised in these manifests."
+  },
   "limits": [
     "Only the WT7600NEX 3.09 and WT3800NEX 2.00 OTA programs were fully reconstructed and compared; other models have exact first-8-MiB payload matches plus matching later manifest CRC lists, which are not full-byte proof.",
     "No 20MD/23MD decryption key, ARM executable, QEMU execution or installer profile was obtained.",

@@ -379,6 +379,10 @@ of each variant against the appropriate Australian program: all matched
 after `0x200`, and each family had one common list of later chunk CRCs.
 Those CRC lists do not prove complete byte identity for the other 25
 variants, so their status remains a measured prefix match.
+The 27 live model manifests were [rechecked](../evidence/ota-20md-23md-families.json)
+by hash: each still advertises exactly one `.avh` program and no
+separate bootloader, updater or key file. This leaves receiver-side
+verification as the relevant missing code path.
 
 The newer [PxLink 1.0.15 app sample](../evidence/pxlink-firmware-lead.json)
 lists EVO109DAB/EVO107DAB/EVO98DAB/ZF7650BT among its supported

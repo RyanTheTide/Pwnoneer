@@ -1,0 +1,47 @@
+{
+  "scope": "Official SPH-EVO98DAB and SPH-EVO107DAB European 1.70 update comparison",
+  "offline_only": true,
+  "source_instruction": "https://pioneer-car.eu/pl/pl/asset/software_and_firmware/FIRMWARE_ID_27401/207f476a18dd3614a0cc6393b5131c09e0cae3b9/update_instructions",
+  "packages": [
+    {
+      "model": "SPH-EVO98DAB",
+      "source": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver1.70.zip",
+      "outer_zip_bytes": 224927460,
+      "outer_zip_sha256": "70a40e6ff3e425fadd5409eebf0fd6cbcdc44ce4a302f725e35a3989cca6c40d",
+      "nested_avh_member": "SPH-EVO98DAB_EU/Update/SPH-EVO98DAB_EU.avh",
+      "program_bytes": 224926784,
+      "program_model": "SPH-EVO98DAB/XNEU",
+      "program_family": "KB082/XNEU",
+      "header_sha256_0_100": "388e40358c54aa2eed71ce16f83b5ff1ed90532d3058cf15ff0bcee580363a5f",
+      "block_sha256_100_200": "bd8c0f8b9c6a83843a189db1b065ada56a5304e653953b1bb3187d9af9bcc59e"
+    },
+    {
+      "model": "SPH-EVO107DAB",
+      "source": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver1.70.zip",
+      "outer_zip_bytes": 224927468,
+      "outer_zip_sha256": "7dd2b880195407430d170b0d347fde68ece5f0433b64cbd87cb54e52137c7e1a",
+      "nested_avh_member": "SPH-EVO107DAB_EU/Update/SPH-EVO107DAB_EU.avh",
+      "program_bytes": 224926784,
+      "program_model": "SPH-EVO107DAB/XNEU",
+      "program_family": "KB081/XNEU",
+      "header_sha256_0_100": "ea9c04c45707d5277187b691141fbb49153cc0833cc4e586c3ae99341e2c0a79",
+      "block_sha256_100_200": "52fbe7c253498835d4bea87fba5ad4af08ef99fc58245a907a796bf1fb87c267"
+    }
+  ],
+  "shared_program": {
+    "magic": "24MD",
+    "nested_members": ["PROGRAM.DAT"],
+    "block_sha256_200_300": "1d8dc8e6c13cfbae47216de7ee90bb1fa45e3e19e9d4e4f5b0817b001c0a392e",
+    "sha256_from_0x200": "b1e6ed4602204ef83145194c51e1808c16572e2a0d056f28a49f1f412a835324",
+    "first_mib_entropy_bits_per_byte_after_0x300": 7.999811,
+    "starts_with_plaintext_gzip_at_0x300": false
+  },
+  "archive_crc_checks": "outer and nested ZIP testzip passed for both packages",
+  "comparison_with_3_02": "The 1.70 shared program differs in length and payload hash from the separately measured 3.02 KB081/KB082/KB083 group; the 3.02 nested ZIPs also contain SYSTEM.DAT.",
+  "not_proved": [
+    "AES or RSA interpretation of the blocks",
+    "extracted ARM executable",
+    "CarPlay implementation or entry behavior",
+    "physical receiver compatibility or installer support"
+  ]
+}

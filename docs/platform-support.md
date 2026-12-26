@@ -51,6 +51,7 @@ is known, with no suitable package analysis yet.
 | DMH-Z6350BT `2.01` | **Firmware identified** | [Older Indian `20MD` image](z-series.md) is already opaque; no raw ARM executable was found. |
 | DMH-Z6350BT `1.13` | **Firmware identified** | [2020 Indian `20MD` image](z-series.md) is opaque too; no valid raw ARM executable was found. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB `3.02` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md); system payloads differ. No extracted ARM executable yet. |
+| SPH-EVO98DAB / SPH-EVO107DAB `1.70` | **Firmware grouped** | [Older official `24MD` programs](../evidence/z24md-evo-170.json) match exactly from offset `0x200`; model header blocks differ. This group differs from 3.02 and yields no ARM executable yet. |
 | [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) `2.00` | **Firmware identified** | [Distinct `23MD`/`KB045/XNGS` update](z-series.md); no extracted ARM executable yet. |
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT / SPH-DA97DAB `3.00` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md) across three official Latin American packages and one European package. No extracted ARM executable yet. |
 | [SPH-EVO109DAB](https://pioneer-car.eu/sph-evo109dab/sph-evo109dab) `1.03` | **Firmware identified** | [Distinct `KB122/XNEU` `24MD` update](z-series.md) with a 289 MB program. No extracted ARM executable yet. |
@@ -79,8 +80,8 @@ support status:
 | Model | Firmware group measured here | Pioneer-published Maestro support | CarPlay fields observed on Maestro output |
 | --- | --- | --- | --- |
 | [SPH-EVO109DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo109dab/) | `KB122/XNEU` 1.03 | RR or RR2 | Not yet |
-| [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 3.02 | RR or RR2 | Not yet |
-| [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 3.02 | RR or RR2 | Not yet |
+| [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 1.70 and 3.02 | RR or RR2 | Not yet |
+| [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 1.70 and 3.02 | RR or RR2 | Not yet |
 | [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR | Not yet |
 | [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) | `KB045/XNGS` 2.00 | RR | Not yet |
 

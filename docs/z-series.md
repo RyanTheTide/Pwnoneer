@@ -3,7 +3,7 @@
 This is an offline format comparison, not an installer profile. The released
 WS01 path has not been shown to run on any Z-series receiver.
 The similarly named [AVIC-Z930DAB 1.06](avic20-offline.md) belongs to
-the separate, extractable `AVIC20` generation; its ARM service result
+the separate, extractable `AVIC20` generation; its ARM RTSP response result
 and byte-identical [European Zx30 update package](avic20-offline.md)
 do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 
@@ -23,13 +23,15 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
 | SPH-EVO107DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/SPH-EVO107DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96` |
+| SPH-EVO98DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver1.70.zip) | 1.70 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `70a40e6ff3e425fadd5409eebf0fd6cbcdc44ce4a302f725e35a3989cca6c40d` |
+| SPH-EVO107DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver1.70.zip) | 1.70 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `7dd2b880195407430d170b0d347fde68ece5f0433b64cbd87cb54e52137c7e1a` |
 | DMH-ZF7650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF7650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759` |
 | DMH-ZF8750BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF8750BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `6d015b752aeade0bd9fe4ffe31f9ccb2fccb584e8d9e0c90d1b7a40fb1af0d68` |
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All fifteen outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
+All seventeen outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -118,6 +120,21 @@ reproducible from the three official ZIPs with
 blocks differ for every model, while the `0x200–0x2ff` block and all
 following program bytes match. The shared `0x200–0x2ff` block could be
 an encrypted key block rather than the start of the encrypted filesystem.
+
+Pioneer's [European 1.70 instructions](https://pioneer-car.eu/pl/pl/asset/software_and_firmware/FIRMWARE_ID_27401/207f476a18dd3614a0cc6393b5131c09e0cae3b9/update_instructions)
+name both EVO98DAB and EVO107DAB. Their official 1.70 nested ZIPs contain
+only `PROGRAM.DAT`. Each is 224,926,784 bytes and uses `24MD`, with model
+headers `KB082/XNEU` and `KB081/XNEU`. Their `0x100–0x1ff` blocks differ,
+while the `0x200–0x2ff` blocks and every program byte from offset `0x200`
+onward match exactly:
+
+`SHA-256(PROGRAM.DAT[0x200:]) = b1e6ed4602204ef83145194c51e1808c16572e2a0d056f28a49f1f412a835324`
+
+The [1.70 evidence](../evidence/z24md-evo-170.json) pins both ZIPs and
+inner members. This older update is still opaque: the first MiB after
+`0x300` has 7.999811 bits/byte of entropy, and plaintext gzip does not
+begin at that offset. It does not supply an ARM executable or a key for
+the 3.02 update. The 1.70 and 3.02 program tails differ.
 
 The Latin American ZF7650BT/ZF8750BT/ZF9650BT 3.00 packages have the same
 224,975,456-byte `PROGRAM.DAT` size and identical program bytes after their

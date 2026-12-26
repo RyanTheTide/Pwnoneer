@@ -2,8 +2,8 @@
 """Test bounded exponent-3 RSA header-signature conventions on MD prefixes.
 
 This only measures gcd(signature^3 - encoded_hash(header_slice)) for two
-model-specific 512-byte prefixes. It does not recover a key unless the
-reported factor is modulus-sized and validates both signatures.
+model-specific 512-byte prefixes. A large common factor may include a
+small multiple of an RSA modulus; it is a lead, not a recovered key.
 """
 
 import argparse
@@ -37,7 +37,11 @@ def scan(paths: list[Path]) -> dict:
         rows.append({"header_end_hex": hex(end), "hash": algorithm,
                      "encoding": encoding, "signature_byteorder": order,
                      "common_gcd_bits": bits,
-                     "modulus_sized_candidate": 2040 <= bits <= 2048})
+                     # The GCD may be an integer multiple of the true
+                     # 2048-bit modulus. A small cofactor must not hide a
+                     # valid shared-key signal in synthetic controls.
+                     "modulus_sized_candidate": bits >= 2040,
+                     "candidate_could_include_cofactor": bits > 2048})
     return {"exponent": 3, "case_count": len(rows),
             "largest_common_gcd_bits": max(row["common_gcd_bits"] for row in rows),
             "modulus_sized_candidates": sum(row["modulus_sized_candidate"] for row in rows),

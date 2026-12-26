@@ -1,0 +1,41 @@
+{
+  "scope": "Conventional RSA signature hypotheses on same-region EVO107DAB/EVO98DAB 24MD 2.00 and 3.00 program header pairs",
+  "offline_only": true,
+  "tools": {
+    "range_scan": "experimental/scan_md_header_ranges.py",
+    "range_scan_sha256": "de7b62f004cfc74b4147783bef67ae30a82fbe9d60a38de2cea4c95d8757f995",
+    "exponent_65537_probe": "experimental/recover_md_public_modulus.py",
+    "exponent_65537_probe_sha256": "3d2f502b00e9023eddab2a1c00d4b7daf7d88eeb26b34246af61f73149718927"
+  },
+  "pairs": [
+    {
+      "version": "2.00",
+      "evo107_outer_zip_sha256": "0eaa54b54b53e29171ad807b5ae9e7504567317685254c0fb62ca5c64b0e212c",
+      "evo107_program_prefix_512_sha256": "5bc80823e87624d6a6fa27522df71087a6853dc21461e7bc53a2350a96c9e549",
+      "evo98_outer_zip_sha256": "62f64ac89c0043dda583aa316905d2ceced6b3b0bb021195245aa83dd1add7e5",
+      "evo98_program_prefix_512_sha256": "9a3ae052e757a99057be1b970f4dfadfa3cf9fdeb8dcc81477e5eeb0f81a2ff6",
+      "shared_program_tail_sha256_from_0x200": "482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c",
+      "exponent_3": {"cases": 216, "largest_common_gcd_bits": 7, "modulus_sized_candidates": 0},
+      "exponent_65537_sha256_pkcs1_der_full_header": {"big_endian_common_gcd_bits": 1, "little_endian_common_gcd_bits": 4}
+    },
+    {
+      "version": "3.00",
+      "evo107_outer_zip_sha256": "f1cbf6363512c99cec0e6129acb274103c961bf3ae136c26ef209740ea2267e1",
+      "evo107_program_prefix_512_sha256": "b754d3c6dc3a0c2a2319d91a4223ece132e5720c2aeb386705ade6fe1416fe10",
+      "evo98_outer_zip_sha256": "7550e9bdc8bc2ebeb1d2f558e2aa0895be357f449695a28dcf75efab39e20412",
+      "evo98_program_prefix_512_sha256": "ff087b67563f88f30476994a32f63149592f802059305470b0b94bfeedc9efe0",
+      "shared_program_tail_sha256_from_0x200": "ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97",
+      "exponent_3": {"cases": 216, "largest_common_gcd_bits": 8, "modulus_sized_candidates": 0},
+      "exponent_65537_sha256_pkcs1_der_full_header": {"big_endian_common_gcd_bits": 5, "little_endian_common_gcd_bits": 1}
+    }
+  ],
+  "exponent_3_tested_space": {
+    "header_end_offsets": [78, 80, 96, 128, 206, 256],
+    "hashes": ["md5", "sha1", "sha256"],
+    "encodings": ["pkcs1_der", "pkcs1_raw", "pkcs1_raw_reversed", "raw_tail", "raw_head", "zero_raw"],
+    "signature_byteorders": ["big", "little"]
+  },
+  "synthetic_controls": "Ten randomized runs of experimental/test_scan_md_header_ranges.py passed with a shared-key positive and independent-key negative control after allowing a large GCD to include a small cofactor.",
+  "conclusion": "Neither vendor pair yielded a common factor near an RSA-2048 modulus under the tested conventional encodings. No verifier key or decrypted program was recovered.",
+  "not_excluded": ["RSA-PSS", "another signed byte range", "another signature encoding or exponent", "model-specific keys", "a non-signature purpose for the header block"]
+}

@@ -204,6 +204,15 @@ bringing the measured 3.00 group to six models. Three official European
 This 2.00 payload differs from both the 3.00 and 3.02 groups. All four
 newly measured packages passed outer and nested ZIP CRC checks; no raw
 ELF, SquashFS, CPIO or CarPlay marker was found in their programs.
+The [same-region 2.00/3.00 header checks](../evidence/md-evo-200-300-rsa-hypotheses.json)
+then tested 216 exponent-3 digest/signature conventions for each EVO107DAB/
+EVO98DAB pair. The largest common GCD was eight bits; full-header
+SHA-256/PKCS#1 v1.5 exponent-65537 checks also yielded only one- to
+five-bit factors. A synthetic shared-key control initially revealed that
+the scan could miss a true key when the GCD was a small multiple of the
+modulus; the candidate rule was corrected and ten randomized positive/
+negative control runs passed. These vendor results reject only the tested
+conventions, not the broader `24MD` signature or encryption design.
 
 SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
 bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the

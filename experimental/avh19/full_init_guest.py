@@ -118,11 +118,12 @@ def find_module(tree: Path, name: str) -> Path:
 def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   binder: Path, output: Path, disable_media: bool,
                   profile_name: str = "avh19-z9200-1.07",
-                  guest_ios_status_shim: Path | None = None) -> str:
+                  guest_ios_status_shim: Path | None = None,
+                  guest_dio_trace_shim: Path | None = None) -> str:
     profile = PROFILES[profile_name]
-    if guest_ios_status_shim and profile_name not in ("avh19-z9200-1.07",
-                                                      "avh19-z9250-1.07"):
-        raise ValueError("synthetic iAP2 probe is pinned to exact AVH19 binaries")
+    if ((guest_ios_status_shim or guest_dio_trace_shim) and
+            profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07")):
+        raise ValueError("guest lifecycle probes are pinned to exact AVH19 binaries")
     if sha256(stock_ramdisk) != profile["ramdisk_sha256"]:
         raise ValueError("stock ramdisk hash differs from the selected profile")
     with tempfile.TemporaryDirectory(prefix="avh19-init-") as directory:
@@ -164,7 +165,7 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
         probe = PROBE
         if guest_ios_status_shim:
             guest = root / "guest"
-            guest.mkdir()
+            guest.mkdir(exist_ok=True)
             shutil.copy2(guest_ios_status_shim, guest / "guest-ios-status-shim.so")
             source = rc.read_text()
             marker = "service smp_service /system/bin/SMARTPHONEPlayer\n    class main\n"
@@ -177,6 +178,21 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                 raise ValueError("guest probe layout changed")
             probe = probe.replace(marker, "echo GUEST_IOS_SHIM_MARKER\n"
                                   "/bin/busybox cat /data/iap2-gate.log 2>&1\n" + marker)
+        if guest_dio_trace_shim:
+            guest = root / "guest"
+            guest.mkdir(exist_ok=True)
+            shutil.copy2(guest_dio_trace_shim, guest / "guest-dio-instantiate-trace.so")
+            source = rc.read_text()
+            marker = "service dio_service  /system/bin/DIOPlayer\n    class main\n"
+            if source.count(marker) != 1:
+                raise ValueError("stock DIOPlayer service layout changed")
+            rc.write_text(source.replace(marker, marker +
+                                         "    setenv LD_PRELOAD /guest/guest-dio-instantiate-trace.so\n"))
+            marker = "echo AVH19_FULL_MONITOR\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest probe layout changed")
+            probe = probe.replace(marker, "echo GUEST_DIO_INSTANTIATE_MARKER\n"
+                                  "/bin/busybox cat /data/dio-instantiate.log 2>&1\n" + marker)
         write_executable(root / "avh19_probe.sh", probe)
         if disable_media:
             rc = root / "init.rc"
@@ -226,7 +242,8 @@ def tombstone_processes(data_image: Path) -> list[str]:
 def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         result: Path, disable_media: bool,
         profile_name: str = "avh19-z9200-1.07",
-        synthetic_iap2_status: bool = False) -> dict:
+        synthetic_iap2_status: bool = False,
+        dio_instantiate_trace: bool = False) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -297,6 +314,17 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "status_call_returned": "status-returned\n" in section,
                 "callback_delivery_proved": False,
             }
+        if dio_instantiate_trace:
+            normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+            marker = "GUEST_DIO_INSTANTIATE_MARKER\n"
+            section = (normalized.split(marker, 1)[1].split("AVH19_FULL_MONITOR", 1)[0]
+                       if marker in normalized else "")
+            report["dio_instantiate_trace"] = {
+                "guest_only": True,
+                "stock_call_entered": "instantiate-enter\n" in section,
+                "stock_symbol_resolved": "instantiate-resolved\n" in section,
+                "stock_call_returned": "instantiate-returned\n" in section,
+            }
         result.write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -309,14 +337,17 @@ def main() -> None:
     parser.add_argument("--disable-media", action="store_true")
     parser.add_argument("--guest-ios-status-shim", type=Path,
                         help="guest-only AVH19 iAP2 status diagnostic library")
+    parser.add_argument("--guest-dio-trace-shim", type=Path,
+                        help="guest-only AVH19 DIO instantiate call/return trace")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
     digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
                            args.initrd, args.disable_media, args.profile,
-                           args.guest_ios_status_shim)
+                           args.guest_ios_status_shim, args.guest_dio_trace_shim)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
-                 args.disable_media, args.profile, bool(args.guest_ios_status_shim))
+                 args.disable_media, args.profile, bool(args.guest_ios_status_shim),
+                 bool(args.guest_dio_trace_shim))
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

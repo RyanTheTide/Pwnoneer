@@ -1,0 +1,64 @@
+{
+  "model": "AVH-Z9200DAB",
+  "firmware": "1.07 / WL_v1.070100",
+  "official_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "guest_only": true,
+  "exact_inputs": {
+    "platform_ext4_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+    "bionic_libc_sha256": "38fe26eec934399fd60c6026b9e3b498824d610340d2d4e518fac176f031da27",
+    "bionic_libdl_sha256": "1e44ed53cb5238de749d2f4cddc43bbe2026aa9d531a9c5446f39bbfe8c3aab6",
+    "guest_trace_shim_sha256": "c84240989938bb1b177ae27ce32450c3c7a9342addc1061e4ec30d7a2ff49aa9"
+  },
+  "guest_marker_sequence": [
+    "instantiate-enter",
+    "instantiate-resolved"
+  ],
+  "full_init_guest": {
+    "profile": "avh19-z9200-1.07",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "initrd_sha256": "5712afd1c63d1ea34dcf64dbe0cbf7a503ca1c6c0ce35d874ece3b53c7a1c840",
+    "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "media_disabled_in_guest": true,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "platform_mounted_readonly": true,
+    "stock_init_reached_monitor": true,
+    "data_manager_alive": true,
+    "setting_server_alive": true,
+    "mediaserver_alive": false,
+    "smartphone_player_alive": true,
+    "dio_player_alive": true,
+    "dio_binder_registered": true,
+    "smp_binder_registered": false,
+    "iosmgr_binder_registered": true,
+    "rtsp_listener_observed": false,
+    "tombstone_processes": [
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger"
+    ],
+    "guest_end": true,
+    "dio_instantiate_trace": {
+      "guest_only": true,
+      "stock_call_entered": true,
+      "stock_symbol_resolved": true,
+      "stock_call_returned": false
+    }
+  },
+  "meaning": "The stock DIOService::instantiate was entered and explicitly resolved from libdioserver.so, but its return was not observed before the guest monitor. The DIO Binder name was registered. This does not identify the exact internal wait or prove receiver behavior.",
+  "not_proved": [
+    "DIOManager construction completed",
+    "IOSDeviceIF client registration",
+    "real iAP2 negotiation",
+    "CarPlay session",
+    "root entry",
+    "persistence",
+    "physical receiver behavior"
+  ]
+}

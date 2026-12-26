@@ -172,3 +172,20 @@ the synthetic status call. Its [measured result](../../evidence/avh19-ios-guest-
 found the manager and returned from the status call, but the DIO client
 slot was empty and no RTSP listener appeared. Callback delivery remains
 unproved.
+
+To trace the other side of the lifecycle, extract the exact stock
+`libdl.so` and build the guest-only DIO call/return shim:
+
+```sh
+debugfs -R 'dump /lib/libdl.so libdl.so' platform.img
+python3 experimental/avh19/build_guest_dio_trace_shim.py \
+  --compiler ARM_CROSS_GCC --bionic-libc libc.so \
+  --bionic-libdl libdl.so --output guest-dio-instantiate-trace.so
+```
+
+Run the same full-init command with `--disable-media` and
+`--guest-dio-trace-shim guest-dio-instantiate-trace.so`. The
+[measured trace](../../evidence/avh19-dio-guest-gate.json) entered and
+resolved the stock `DIOService::instantiate`, but observed no return
+before the monitor, despite the DIO Binder name being registered.
+This remains a guest lifecycle diagnostic, not an entry or receiver test.

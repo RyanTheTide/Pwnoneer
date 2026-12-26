@@ -144,10 +144,17 @@ exact `libiosmgr.so` build; it is not a generic Android ABI claim.
 This result narrows the guest's next gate to DIO's resume/`doInit` lifecycle
 and `IOSDeviceIF` client registration before a status event. The probe does
 not simulate iAP2 negotiation, establish CarPlay, or prove a root entry.
-An attempted guest-only call to `DIOService::instantiate` from a second
-diagnostic thread did not return within the observation window and did
-not populate the client slot. That attempt is a lead about the incomplete
-guest lifecycle, not a receiver failure or a proven defect.
+
+A separate [guest-only call/return trace](../experimental/avh19/guest_dio_instantiate_trace.c)
+intercepted `DIOService::instantiate` in `DIOPlayer` and resolved its
+original implementation by an explicit stock-library handle. It logged
+entry and resolution, but no return before the guest monitor. The DIO
+Binder name was registered while this call was still in progress.
+The [hash-pinned result](../evidence/avh19-dio-guest-gate.json) therefore
+separates Binder registration from completed DIO manager setup. It does
+not identify the internal wait or prove that a physical receiver stalls.
+Completing that stock instantiate call in the guest is the next gate to
+`IOSDeviceIF` registration and callback delivery.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

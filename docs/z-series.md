@@ -242,6 +242,25 @@ pairs. All 72 cases produced GCDs of at most 6 bits, far below a 2048-bit
 modulus. The [tool](../experimental/recover_md_public_modulus.py) now exposes
 these encodings, with synthetic positive and wrong-encoding controls.
 
+The older EVO98DAB/EVO107DAB 1.70 pair provides an independent `24MD`
+version check. The [prefix extractor](../experimental/extract_md_program_prefix.py)
+reads only the first 512 bytes of each nested `PROGRAM.DAT` from the two
+official ZIPs; the [bounded matrix runner](../experimental/scan_md_modulus_hypotheses.py)
+then tests all 36 exponent-3 combinations of MD5/SHA-1/SHA-256, six
+digest encodings and both signature byte orders. No modulus-sized GCD
+appeared; the largest was **7 bits**. Standard SHA-256/PKCS#1 v1.5 DER
+with exponent 65537 gave 1 and 2 bits for big and little byte order.
+[Exact input hashes and limits](../evidence/md-evo170-rsa-hypotheses.json).
+This rules out only those tested common-key header-signature forms on
+the 1.70 pair, not other signing schemes or an encrypted payload.
+
+```sh
+python3 experimental/extract_md_program_prefix.py EVO98_1.70.zip evo98-prefix.bin
+python3 experimental/extract_md_program_prefix.py EVO107_1.70.zip evo107-prefix.bin
+python3 experimental/scan_md_modulus_hypotheses.py \
+  evo98-prefix.bin evo107-prefix.bin > evo170-hypotheses.json
+```
+
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer
 support for delivery on physical media; it does not list a downloadable

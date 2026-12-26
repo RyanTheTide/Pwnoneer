@@ -1,0 +1,45 @@
+{
+  "scope": "Read-only public-modulus hypotheses on official SPH-EVO98DAB and SPH-EVO107DAB European 1.70 24MD program headers",
+  "offline_only": true,
+  "input_packages": [
+    {
+      "model": "SPH-EVO98DAB",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver1.70.zip",
+      "zip_sha256": "70a40e6ff3e425fadd5409eebf0fd6cbcdc44ce4a302f725e35a3989cca6c40d",
+      "first_512_bytes_sha256": "b28c39c029d813da7605f9d3f2f7e66da9ba48a772eee55813d1a8b3d4199dfc"
+    },
+    {
+      "model": "SPH-EVO107DAB",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver1.70.zip",
+      "zip_sha256": "7dd2b880195407430d170b0d347fde68ece5f0433b64cbd87cb54e52137c7e1a",
+      "first_512_bytes_sha256": "f48e23ac7c18d3d9462e81423b087673f3c0291d4e1ee3b583e416d2dba7223a"
+    }
+  ],
+  "prefix_extractor": "experimental/extract_md_program_prefix.py",
+  "hypothesis_tool": "experimental/recover_md_public_modulus.py",
+  "hypothesis": "Treat the model-specific 0x100-0x1ff block as a conventional RSA-2048 signature over bytes 0x000-0x0ff, shared between the two models. Recover a common modulus by gcd(signature^e - encoded_digest(header)).",
+  "exponent_3": {
+    "case_count": 36,
+    "hashes": ["MD5", "SHA-1", "SHA-256"],
+    "encodings": ["PKCS#1 v1.5 DER", "PKCS#1 v1.5 raw digest", "PKCS#1 v1.5 reversed raw digest", "raw digest tail", "raw digest head", "zero-padded raw digest"],
+    "signature_byte_orders": ["big", "little"],
+    "largest_common_gcd_bits": 7,
+    "modulus_sized_candidates": 0,
+    "private_full_results_sha256": "985eab191402be3343a532ad4342809ca0f322783235764dd6cd858f2e91795b"
+  },
+  "exponent_65537": {
+    "tested_hash": "SHA-256",
+    "tested_encoding": "PKCS#1 v1.5 DER",
+    "big_endian_gcd_bits": 1,
+    "little_endian_gcd_bits": 2,
+    "modulus_sized_candidates": 0
+  },
+  "finding": "These specific header-signature conventions do not yield a shared 2048-bit public modulus on the older 1.70 model pair. The program tail from 0x200 onward is byte-identical between the models, as recorded in evidence/z24md-evo-170.json.",
+  "not_proved": [
+    "the true purpose of the 0x100-0x1ff block",
+    "absence of RSA-PSS, another signed range, another digest/encoding or per-model keys",
+    "the cipher or key protecting the program payload",
+    "extracted ARM executable or a Z/EVO entry path",
+    "installer support for either model"
+  ]
+}

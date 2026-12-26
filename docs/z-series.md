@@ -8,6 +8,7 @@ WS01 path has not been shown to run on any Z-series receiver.
 | Model | Pioneer AU package | Firmware | Container | Local package SHA-256 |
 | --- | --- | --- | --- | --- |
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
+| DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
@@ -17,7 +18,7 @@ WS01 path has not been shown to run on any Z-series receiver.
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All nine outer ZIPs passed a CRC check. The `20MD` headers identify the
+All ten outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -29,6 +30,12 @@ This makes the Z6350BT and ZF9350BT a strong shared-payload pair at version
 version, that the payload is executable as-is, or that its CarPlay entry is
 vulnerable. The differing first 512 bytes include model and region data; their
 remaining role is not yet established. Do not interchange the model updates.
+
+The earlier Z6350BT 3.00 European update is also `20MD` (`KM837/XNGS`).
+Its 280,744,272-byte `.avh` has a different payload from 3.09. The first
+payload MiB has 7.999812 bits/byte of entropy, and a full payload scan found
+no raw ELF, SquashFS, CPIO or plaintext `CarPlay` markers. Thus this older
+release does not supply a directly extractable ARM filesystem either.
 
 The ZF7650BT `.avh` is a ZIP containing a 225,039,152-byte `PROGRAM.DAT` and
 a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies

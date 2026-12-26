@@ -5,13 +5,16 @@ WS01 path has not been shown to run on any Z-series receiver.
 
 ## Official packages inspected
 
-| Model | Pioneer AU package | Firmware | Container | Local package SHA-256 |
+| Model | Official package source | Firmware | Container | Local package SHA-256 |
 | --- | --- | --- | --- | --- |
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
 | DMH-Z6350BT | [Pioneer India 1.13 download page](https://pioneer-india.in/download-center/297/dmh-z6350bt-firmware-update-ver-113/) | 1.13 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `fd23c549454e293de7037fa2ae0929a0a3142c1223d69e24358b4be99576d333` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
+| SPH-EVO64DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO64DAB_FW_Ver309.ZIP) | 3.09 | `SPH-EVO64DAB.avh`, `20MD` | `464413ce7eef046cb8ceb3e7a3c9e373e35b166e8a4ab8d787b7ce07744cd88b` |
+| SPH-EVO93DAB | [Pioneer Europe 3.09 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver309.ZIP) | 3.09 | `SPH-EVO93DAB.avh`, `20MD` | `a49004e98654c126bf6b9f8d035bc2affa7c2e2976baec56daa9f99651e935b3` |
+| SPH-EVO93DAB | [Pioneer Europe 3.08 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver308.ZIP) | 3.08 | `SPH-EVO93DAB.avh`, `20MD` | `e2df6a580b47d2e5987f6cb73b302603559d772aca5d28fc5c4c8737813d4dfe` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
@@ -22,18 +25,32 @@ WS01 path has not been shown to run on any Z-series receiver.
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All twelve outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
+All fifteen outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
 
 `SHA-256(AVH[512:]) = d02d247b8347010d04d2d08626b7d5104aea4deaeddf92b544d740d73ed3fd17`
 
-This makes the Z6350BT and ZF9350BT a strong shared-payload pair at version
-3.09. It does not establish that either installed receiver has the same
-version, that the payload is executable as-is, or that its CarPlay entry is
-vulnerable. The differing first 512 bytes include model and region data; their
-remaining role is not yet established. Do not interchange the model updates.
+The official European SPH-EVO64DAB 3.09 (`KM975/XNEW`) and SPH-EVO93DAB
+3.09 (`KM830/XNEW5`) `.avh` files are the same 283,795,504-byte size and
+have **that identical offset-512 payload hash**. This extends the 3.09
+program-analysis group to four models. Their model-specific headers must
+remain distinct; do not cross-flash.
+
+The separate SPH-EVO93DAB 3.08 update has a 283,800,672-byte `.avh` and
+payload SHA-256 `9df0df25025e31e921d730ff7b07163763d201e0af42b0a938223a830f5e164e`.
+It does not match the four-model 3.09 payload. A [public analysis of
+North American DMH-WT8600NEX/WT7600NEX/WC6600NEX images](https://github.com/mrmees/openauto-pro-community/blob/master/docs/pioneer-dmh-firmware-analysis.md)
+reports the same payload size and first 32 hexadecimal SHA-256 digits for
+another release; that is a useful cross-check, not full-image verification
+of those North American packages here.
+
+These four models share the 3.09 payload. It does not establish that any
+installed receiver has that version, that the payload is executable as-is,
+or that its CarPlay entry is vulnerable. The first 512 bytes carry
+model-specific data whose full role is not yet established. Do not
+interchange the model updates.
 
 The earlier Z6350BT 3.00 European update is also `20MD` (`KM837/XNGS`).
 Its 280,744,272-byte `.avh` has a different payload from 3.09. The first
@@ -114,7 +131,7 @@ be applied to these files.
 
 ## Port gates
 
-1. Identify the `20MD`/`24MD` updater format and obtain executable filesystem
+1. Identify the `20MD`/`23MD`/`24MD` updater format and obtain executable filesystem
    bytes from a lawful, reproducible source. Keep vendor firmware out of this
    repository.
 2. Pin the exact installed version, CarPlay implementation and transport for
@@ -124,7 +141,8 @@ be applied to these files.
    writable boot path and a reversible physical recovery method.
 4. Only after physical validation, add an exact-build installer profile.
 
-The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT one analysis path.
+The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT/EVO64DAB/EVO93DAB
+one analysis path.
 The 3.00 and 3.02 `24MD` groups each have shared program payloads.
 ZF8550BT `23MD` and EVO109DAB `24MD`/`KB122` are separate families. None
 has yet yielded ARM executables,

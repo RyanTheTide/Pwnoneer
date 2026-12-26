@@ -24,7 +24,8 @@ package analysis yet.
 | DMH-A5650BT `1.1.00`; DMH-AP6650BT `3.1.00–3.1.16` | **Tested, prior entry rejected** | New plugin accepts the normal key but rejects the earlier oversized-key path in ARM/QEMU. A new entry finding is required. |
 | DMH-A5650BT regional `V1.105` | **Catalogued** | [Pioneer AsiaCentre lists this newer download](https://pioneercarentertainment.com/software-and-firmware/); its exact firmware bytes and ARM behavior have not been analyzed. |
 | SPH-PF97BT `PIO_WS05_3.1.16` | **Tested by exact firmware identity; prior entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. A new entry finding is required. |
-| DMH-Z6350BT / DMH-ZF9350BT `3.09` | **Firmware grouped** | [Identical `20MD` payload after the model header](z-series.md). No extracted ARM executable yet. |
+| DMH-Z6350BT / DMH-ZF9350BT / SPH-EVO64DAB / SPH-EVO93DAB `3.09` | **Firmware grouped** | [Identical `20MD` payload after each model header](z-series.md). No extracted ARM executable yet. |
+| SPH-EVO93DAB `3.08` | **Firmware identified** | [Earlier `20MD` payload](z-series.md) differs from the 3.09 group. No extracted ARM executable yet. |
 | DMH-Z6350BT `3.00` | **Firmware identified** | [Older European `20MD` image](z-series.md) is also opaque; no raw ARM executable was found. |
 | DMH-Z6350BT `2.01` | **Firmware identified** | [Older Indian `20MD` image](z-series.md) is already opaque; no raw ARM executable was found. |
 | DMH-Z6350BT `1.13` | **Firmware identified** | [2020 Indian `20MD` image](z-series.md) is opaque too; no valid raw ARM executable was found. |

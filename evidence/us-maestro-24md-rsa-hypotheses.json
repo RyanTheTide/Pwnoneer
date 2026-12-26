@@ -1,0 +1,53 @@
+{
+  "scope": "Read-only conventional RSA header-signature hypotheses on current same-region WT6000NEX and WT5000NEX 3.02 24MD programs",
+  "offline_only": true,
+  "inputs": [
+    {
+      "model": "DMH-WT6000NEX",
+      "zip_sha256": "4fe9a41bf259040d23b137abb0f834c222231d272b4e64bedb6365742e5aafa8",
+      "first_512_program_bytes_sha256": "78e61e05e2fe84904a900de73d2776b6f9cbbc6081286df2381e456015c50657"
+    },
+    {
+      "model": "DMH-WT5000NEX",
+      "zip_sha256": "b0cbf56fe58f80cc1c4af3ded72322d940ef3c9e9432e3e59948ac8e94c5e13e",
+      "first_512_program_bytes_sha256": "31a30769843c8d2a6ec957a9db68d1f7395f99e1155f5d5d4ad3d537284af568"
+    }
+  ],
+  "common_program_bytes_after_0x200_sha256": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+  "prefix_extractor": "experimental/extract_md_program_prefix.py",
+  "prefix_extractor_sha256": "7e9a85597e807970ab5b38c7b7b446eedd0fad8f3ce08623354fc8028790ce48",
+  "exponent_3": {
+    "full_header_36_cases_largest_gcd_bits": 6,
+    "full_header_private_results_sha256": "e05acd9a65c8a7ca28fb8e9d8de6b68ee07ae73fb7add5e4f92343664547e93a",
+    "six_header_ranges_216_cases_largest_gcd_bits": 9,
+    "six_header_ranges_private_results_sha256": "918826d5e37f6dd976a36c6fe8331588730b484a07f1d64262d3f1be4a6a4354",
+    "header_end_offsets_hex": ["0x4e", "0x50", "0x60", "0x80", "0xce", "0x100"],
+    "hashes": ["MD5", "SHA-1", "SHA-256"],
+    "digest_encodings": ["PKCS#1 v1.5 DER", "PKCS#1 v1.5 raw digest", "PKCS#1 v1.5 reversed raw digest", "raw digest tail", "raw digest head", "zero-padded raw digest"],
+    "signature_byte_orders": ["big", "little"],
+    "modulus_sized_candidates": 0,
+    "tool": "experimental/scan_md_header_ranges.py",
+    "tool_sha256": "a1ca432d3b6a2d7f075a4a095a9e83e9437e273e978e8e22282637513bec964e",
+    "synthetic_shared_key_positive_and_independent_key_negative_controls_passed": true
+  },
+  "exponent_65537": {
+    "encoding": "PKCS#1 v1.5 DER over 0x000-0x0ff header",
+    "common_gcd_bits": {
+      "MD5_big": 2,
+      "MD5_little": 1,
+      "SHA1_big": 3,
+      "SHA1_little": 3,
+      "SHA256_big": 1,
+      "SHA256_little": 1
+    },
+    "modulus_sized_candidates": 0,
+    "tool": "experimental/recover_md_public_modulus.py"
+  },
+  "finding": "These tested deterministic encodings and signed ranges do not yield a shared 2048-bit modulus from the two model-specific header blocks. They do not decode the common encrypted program.",
+  "not_proved": [
+    "the true signing scheme or purpose of bytes 0x100-0x1ff",
+    "absence of RSA-PSS, a different signed range, per-model signing keys or another exponent",
+    "the actual public key, AES key or decrypted ARM executable",
+    "a CarPlay entry or installer profile on these models"
+  ]
+}

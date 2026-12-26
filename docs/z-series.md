@@ -212,6 +212,24 @@ python3 experimental/inspect_nested_md_package.py WT5000NEX.zip
 python3 experimental/inspect_nested_md_package.py WT8000NEX.zip
 ```
 
+The same-region WT6000NEX/WT5000NEX pair also gives two different
+model-specific `0x100–0x1ff` blocks over one common encrypted program.
+An [offline RSA hypothesis check](../evidence/us-maestro-24md-rsa-hypotheses.json)
+tested 216 exponent-3 combinations across six possible signed-header
+lengths, three digest families, six deterministic encodings and both
+signature byte orders. Its largest common factor was nine bits, far
+short of an RSA-2048 modulus. Six exponent-65537 PKCS#1 v1.5 DER cases
+likewise produced only one- to three-bit factors. This narrows those
+specific signing conventions; it does not identify the true updater
+key or rule out RSA-PSS, another signed range or model-specific keys.
+
+```sh
+python3 experimental/extract_md_program_prefix.py WT6000NEX.zip wt6000-prefix.bin
+python3 experimental/extract_md_program_prefix.py WT5000NEX.zip wt5000-prefix.bin
+python3 experimental/scan_md_header_ranges.py \
+  wt6000-prefix.bin wt5000-prefix.bin > wt6000-wt5000-rsa-ranges.json
+```
+
 The large payload areas have near-8-bit-per-byte entropy. Bounded scans found
 no raw ELF, SquashFS, or plaintext CarPlay/AirPlay strings. That is consistent
 with a wrapped compressed or encrypted image, but does not identify the

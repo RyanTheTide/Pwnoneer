@@ -1,0 +1,69 @@
+{
+  "scope": "One benign loopback RTSP OPTIONS exchange in each exact AVH18 and AVIC18 ARM/QEMU image",
+  "offline_only": true,
+  "stock_component_sha256": {
+    "libiosmgr.so": "9643a90d30e65d570adf7f321d90378c49412993a16b91b8f2ef6d05bf9891d5",
+    "libdioserver.so": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
+    "libc.so": "38fe26eec934399fd60c6026b9e3b498824d610340d2d4e518fac176f031da27",
+    "libdl.so": "1e44ed53cb5238de749d2f4cddc43bbe2026aa9d531a9c5446f39bbfe8c3aab6",
+    "libmedia.so": "26a82e4c5de4598e42dc92dbf9ed194fd5cbb40e2e97859cf4cde1b77bc27cbf",
+    "libSettingServerClient.so": "8b8ddd4657dae5e3ceb619b146340be131a152abc3bdf1267c46e6fce0cea231"
+  },
+  "measured_iosmgr_layout": {
+    "getDeviceStatus": "mode stride 0x2cc, status field +0x2d0",
+    "setDeviceStatus_wifi_notify": "mode 2 tests bit 0x200000 at object +0x1620+0x1c",
+    "setClientValid": "client-id byte at object +0xd60+id",
+    "addClient": "device-data at object +0x2cc*mode+0x10, client stride 44 with pointer at +8"
+  },
+  "guest_inputs": "The exact AVH18/AVIC18 IOSMgr status shim and shared DIO/audio/setting/Bluetooth shims run only in disposable guest processes. See experimental/avh19/README.md.",
+  "probe": {
+    "destination": "127.0.0.1:7000 inside the guest",
+    "request": "OPTIONS rtsp://127.0.0.1:7000/ RTSP/1.0\r\nCSeq: 1\r\nUser-Agent: Pwnoneer-Guest-Probe\r\n\r\n",
+    "response_status": "RTSP/1.0 200 OK",
+    "response_public": "ANNOUNCE, SETUP, RECORD, PAUSE, FLUSH, TEARDOWN, OPTIONS, POST, GET, PUT",
+    "response_server": "AirTunes/320.17",
+    "qemu_network": "user-mode restrict=on; no host port forwarding"
+  },
+  "runs": [
+    {
+      "profile": "avh18-z9150-1.08",
+      "model": "AVH-Z9150BT 1.08",
+      "official_zip_sha256": "082d3bac28b3f9b590f1409a780027ffede1c90f116011d20d4d1441142632ff",
+      "platform_sha256": "d181865325de186933cacfae90baf5e4303ffdd8bc3c2e36b8e9e49c4fa5334d",
+      "stock_ramdisk_sha256": "646d4a7b84935600ab3d3c57a6701294a6e8877b82d5ab0b72a61c4ae5400ac0",
+      "guest_initrd_sha256": "a90e95242a6fef64fa9a72295ed5b48b6f4f6991492163ab118a6830cab99196",
+      "qemu_exit": 0,
+      "platform_mounted_readonly": true,
+      "rtsp_port7000_owned_by_dio": true,
+      "options_response_observed": "RTSP/1.0 200 OK",
+      "dio_tombstone_in_guest": false,
+      "earlier_service_evidence": "evidence/avh18-z9150-offline.json"
+    },
+    {
+      "profile": "avic18-z910-z710-1.06",
+      "models": ["AVIC-Z910DAB 1.06", "AVIC-Z710DAB 1.06"],
+      "official_zip_sha256": "dd6a603e362d0f0a83017f389cbacd9aead100570ffe50bc4821a63d7075e3fe",
+      "platform_sha256": "81350331f73b5cc17f5c8bff3cd337e52e49949150932c0159eca5b52b2113fb",
+      "stock_ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
+      "guest_initrd_sha256": "89b874b4103655fec847c95bd7d5198e5dca98dd60165dfc4b4b5e323c3bccae",
+      "qemu_exit": 0,
+      "platform_mounted_readonly": true,
+      "rtsp_port7000_owned_by_dio": true,
+      "options_response_observed": "RTSP/1.0 200 OK",
+      "dio_tombstone_in_guest": false,
+      "earlier_service_evidence": "evidence/avic18-z910-z710-offline.json"
+    }
+  ],
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_shims_sha256": {
+    "ios_ready": "cbd68368c761ce0f298027f3073842d44bb2e6a2be2924e99f2eae861bb1f801",
+    "dio_trace_audio_setting_bt": "f6ca12f47b794f3db6d9df65ad30ccb1a671a4072e352c9122fcf22db776b4f6"
+  },
+  "regional_transfer": "The AVH-Z9100DAB/Z9100BT European 1.08 update has all 23 AVH18 members identical by SHA-256 to the tested AVH-Z9150BT package. This transfers only the offline update-image result.",
+  "not_proved": [
+    "real iAP2 phone handshake or authenticated CarPlay session",
+    "RTSP methods beyond OPTIONS",
+    "root entry or persistence on these models",
+    "physical receiver behavior or installed version"
+  ]
+}

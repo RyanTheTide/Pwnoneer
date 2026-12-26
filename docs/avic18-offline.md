@@ -1,4 +1,4 @@
-# AVIC-Z910DAB and Z710DAB 1.06: extracted ARM services
+# AVIC-Z910DAB and Z710DAB 1.06: ARM RTSP response
 
 Pioneer Australia's [update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z710DAB-Firmware-Update-Instruction.pdf)
 name both AVIC-Z910DAB and AVIC-Z710DAB for the same
@@ -36,10 +36,22 @@ final snapshot; the only recorded tombstones were `surfaceflinger` in
 the display-less guest. No `SMP_DeviceService`, iAP2 phone event or RTSP
 port 7000 listener appeared.
 
-This is an offline ARM service startup proof for the exact shared update
-package. It is **not** a CarPlay-session, UID-0, persistence or physical
-hardware proof. The next gate is a valid iAP2 connection event and observed
-listener, then a model-matched entry and recovery path.
+That baseline proves offline ARM service startup for the exact shared
+update. It does not prove a real CarPlay session.
+
+## Synthetic guest RTSP response
+
+The hash-pinned AVH18/AVIC18 `IOSMgr` shim and shared DIO guest shim were
+run with this **exact AVIC18 platform and boot ramdisk**. With guest-only
+audio, iAP2-ready, wireless setup and Bluetooth inputs, stock `DIOPlayer`
+owned port 7000 and answered one loopback OPTIONS request with
+`RTSP/1.0 200 OK`. [Exact inputs, hashes and
+result](../evidence/avh18-avic18-rtsp-options-guest.json).
+
+This is one offline protocol response for the official package named for
+both AVIC models. It does not prove a real iPhone handshake, UID-0 entry,
+persistence or physical receiver behavior. A real iAP2 connection and
+model-matched entry/recovery path remain open.
 
 Reproduce with the matching ARM kernel/module environment in the
 [AVH19 guest recipe](../experimental/avh19/README.md):
@@ -54,5 +66,8 @@ python3 experimental/avh19/full_init_guest.py \
   --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
   --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
   --platform platform.img --initrd avic18-full.cpio.gz \
-  --log avic18-full.log --result avic18-full.json
+  --log avic18-full.log --result avic18-full.json \
+  --wait-audio-policy --guest-root-media \
+  --guest-ios-status-shim guest-avh18-ios-ready.so \
+  --guest-dio-trace-shim guest-dio-listener.so --guest-rtsp-options
 ```

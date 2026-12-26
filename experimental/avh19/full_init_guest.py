@@ -49,6 +49,7 @@ PROFILES["avic20-eu-zx30-1.06"] = dict(PROFILES["avic20-z930-1.06"])
 PROFILES["avh19-z9250-1.07"] = dict(PROFILES["avh19-z9200-1.07"])
 PROFILES["avh18-eu-z9100-1.08"] = dict(PROFILES["avh18-z9150-1.08"])
 GUEST_LIFECYCLE_PROFILES = frozenset((
+    "avh18-z9150-1.08", "avh18-eu-z9100-1.08", "avic18-z910-z710-1.06",
     "avh19-z9200-1.07", "avh19-z9250-1.07",
     "avic19-z920-z720-1.07", "avic20-z930-1.06", "avic20-eu-zx30-1.06",
 ))

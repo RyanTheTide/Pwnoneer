@@ -265,3 +265,27 @@ were `RTSP/1.0 200 OK` from stock `DIOPlayer`. The AVIC runs also recorded
 `DIOPlayer` tombstones, so these results do not show a stable CarPlay
 session. No phone handshake, vulnerability, root or hardware proof follows
 from this one request.
+
+## Older AVH18 and AVIC18 exact profiles
+
+The [AVH18/AVIC18 evidence](../../evidence/avh18-avic18-rtsp-options-guest.json)
+uses their own stock platform images and ramdisks. Their `libiosmgr.so`
+and `libdioserver.so` differ from AVH19. The relevant `IOSMgr` status,
+client and notification offsets were checked in those exact libraries;
+the guest-only iAP2 shim is built with its `avh18-avic18` profile:
+
+```sh
+python3 experimental/avh19/build_guest_ios_status_shim.py \
+  --compiler ARM_CROSS_GCC --bionic-libc AVH18_LIBC_SO \
+  --libiosmgr AVH18_LIBIOSMGR_SO --profile avh18-avic18 \
+  --mark-carplay-ready --output guest-avh18-ios-ready.so
+```
+
+Run `full_init_guest.py` with either `avh18-z9150-1.08` or
+`avic18-z910-z710-1.06`, the matching stock image/ramdisk, the built iAP2
+shim, and the shared guest DIO shim. Pass the same audio options and
+`--guest-rtsp-options` as above. Each exact image produced a stock
+`DIOPlayer`-owned port 7000 listener and `RTSP/1.0 200 OK` to the one
+loopback request. Their regional package siblings inherit only this
+offline image result by exact update-byte identity. No real phone session,
+entry or hardware result was measured.

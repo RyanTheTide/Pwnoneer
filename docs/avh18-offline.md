@@ -1,4 +1,4 @@
-# AVH-Z9150BT 1.08: extracted ARM services
+# AVH-Z9150BT 1.08: ARM RTSP response
 
 Pioneer Australia's [AVH-Z9150BT 1.08 update](https://www.pioneer.com.au/wp-content/uploads/2024/06/18MY_FW-Update_v1_080100_AVH.zip)
 is an `AVH18` PRG package, ZIP SHA-256
@@ -47,12 +47,23 @@ alive. Binder checks found both `IOSMgr` and `DIOPlayer`. `SMP_DeviceService`
 was absent, and no RTSP port 7000 listener appeared. The only recorded
 tombstones were from `surfaceflinger` in this display-less guest.
 
-This proves stock AVH-Z9150BT 1.08 ARM service startup under the isolated
-guest conditions. It does **not** prove an iAP2 phone event, a completed
-CarPlay session, a vulnerability, UID-0 entry, persistence, or physical
-receiver compatibility. The next gate is delivering a valid iAP2 connection
-event to the stock service and observing its listener before testing an
-entry path.
+That baseline proves stock AVH-Z9150BT 1.08 ARM service startup under
+isolated guest conditions. It does not prove an iAP2 phone event or a
+completed CarPlay session.
+
+## Synthetic guest RTSP response
+
+The `IOSMgr` status/notification offsets used by the guest shim were
+checked in the exact AVH18 library, and the iAP2 shim was rebuilt against
+its hash-pinned `libiosmgr.so`. With guest-only audio, iAP2-ready, wireless
+setup and Bluetooth inputs, stock `DIOPlayer` owned port 7000 and answered
+one loopback OPTIONS request with `RTSP/1.0 200 OK`. The platform was
+read-only and QEMU exposed no host port. [Exact inputs, hashes and
+result](../evidence/avh18-avic18-rtsp-options-guest.json).
+
+This is one offline protocol response. No real phone handshake, UID-0
+entry, persistence or physical receiver behavior has been proved. A real
+iAP2 connection and exact entry path remain open.
 
 ## European Z9100 package identity
 
@@ -64,7 +75,7 @@ Its ZIP SHA-256 is
 The outer ZIP differs from the Australian Z9150BT update, but
 [all 23 AVH18 members match by SHA-256](../evidence/avh18-cross-region.json),
 including boot and platform PRGs. The European hash-pinned extractor yields
-the same stock ramdisk. Thus the measured ARM service result applies to
+the same stock ramdisk. Thus the measured offline ARM response applies to
 this exact update package for the two named models. Neither installed
 receiver, its recovery behavior nor a root entry was tested.
 
@@ -81,7 +92,10 @@ python3 experimental/avh19/full_init_guest.py \
   --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
   --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
   --platform platform.img --initrd avh18-full.cpio.gz \
-  --log avh18-full.log --result avh18-full.json
+  --log avh18-full.log --result avh18-full.json \
+  --wait-audio-policy --guest-root-media \
+  --guest-ios-status-shim guest-avh18-ios-ready.so \
+  --guest-dio-trace-shim guest-dio-listener.so --guest-rtsp-options
 ```
 
 For the European ZIP, use `--profile avh18-eu-z9100-1.08` with the ramdisk

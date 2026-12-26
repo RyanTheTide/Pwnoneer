@@ -275,3 +275,12 @@ returned `RTSP/1.0 200 OK` from stock DIOPlayer. The AVIC guests also
 recorded DIO tombstones. These remain offline, synthetic-condition
 protocol results, with no phone handshake, new-model root entry or
 receiver installation.
+
+The older [AVH18 and AVIC18 images](../evidence/avh18-avic18-rtsp-options-guest.json)
+have distinct `libiosmgr.so` and `libdioserver.so` bytes. Their relevant
+status and notification offsets were checked in those exact libraries,
+then each image ran with its own stock ramdisk and platform. Both stock
+`DIOPlayer` processes returned `RTSP/1.0 200 OK` to one loopback OPTIONS
+request under the same explicit guest-only conditions. All five extracted
+AVH/AVIC images now have this bounded protocol result; none has a real
+phone handshake or a model-specific root entry proof.

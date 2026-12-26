@@ -12,8 +12,7 @@ has passed physical checks.
 | **Released hardware support** | DMH-A5450BT `PIO_WS01_3.0.04` | Root access and password-protected console after cold boot on the owner's receiver. |
 | **ARM proof, experimental** | DMH-A5650BT and SPH-DA77DAB `PIO_WS02_1.0.07/1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
 | **Update-derived ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.1.00`; SPH-DA77DAB `PIO_WS02_1.1.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.1.16` | Each exact official ZIP has a hash-pinned offline profile: a private modified Gemini update passes modeled checks and its recarved rootfs executes a harmless UID-0 boot marker in ARM/QEMU. Physical update acceptance and persistence are unproven. |
-| **ARM RTSP OPTIONS response, synthetic guest** | AVH-Z9200DAB/Z9250BT `1.07`; AVIC-Z920DAB/Z720DAB `1.07`; AVIC-Z930DAB and European AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB `1.06` | Three exact platform images ran stock `DIOPlayer` and answered one loopback OPTIONS request with `RTSP/1.0 200 OK` in restricted ARM/QEMU after explicit guest-only audio, iAP2 status, setup and Bluetooth inputs. Regional results transfer only by exact update-byte identity. No phone handshake or root entry. |
-| **ARM services live, entry unproven** | AVH-Z9150BT/Z9100DAB/Z9100BT `1.08`; AVIC-Z910DAB/Z710DAB `1.06` | Two other official ext4 platform images ran stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` in restricted ARM/QEMU, with `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or root entry yet. |
+| **ARM RTSP OPTIONS response, synthetic guest** | AVH-Z9150BT/Z9100DAB/Z9100BT `1.08`; AVIC-Z910DAB/Z710DAB `1.06`; AVH-Z9200DAB/Z9250BT `1.07`; AVIC-Z920DAB/Z720DAB `1.07`; AVIC-Z930DAB and European AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB `1.06` | Five exact platform images ran stock `DIOPlayer` and answered one loopback OPTIONS request with `RTSP/1.0 200 OK` in restricted ARM/QEMU after explicit guest-only audio, iAP2 status, setup and Bluetooth inputs. Regional results transfer only by exact update-byte identity. No phone handshake or root entry. |
 | **Firmware identified, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8550BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-DA97DAB, SPH-EVO64DAB, SPH-EVO93DAB, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`23MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
 The [platform support matrix](docs/platform-support.md) lists exact versions,
@@ -49,12 +48,14 @@ and service-health validation before becoming supported profiles.
 - [AVH19/AVIC19/AVIC20 RTSP evidence](evidence/avh19-avic19-avic20-rtsp-options-guest.json):
   three exact extracted ARM images answered one benign guest-only OPTIONS
   request. No phone session or root proof.
+- [AVH18/AVIC18 RTSP evidence](evidence/avh18-avic18-rtsp-options-guest.json):
+  the two older exact ARM images answered the same bounded request.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
   ARM extraction and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVH18 offline bring-up](docs/avh18-offline.md): official Z9150BT 1.08
-  ARM filesystem extraction and live stock `IOSMgr`/DIO services.
+  ARM image and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVIC18 offline bring-up](docs/avic18-offline.md): shared Z910DAB/Z710DAB
-  1.06 update and live stock `IOSMgr`/DIO services.
+  1.06 update and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVIC19 offline bring-up](docs/avic19-offline.md): shared Z920DAB/Z720DAB
   1.07 update and a stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVIC20 offline bring-up](docs/avic20-offline.md): official Z930DAB

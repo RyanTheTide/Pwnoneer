@@ -10,7 +10,7 @@ has passed physical checks.
 | Status | Models and firmware | What is proven |
 | --- | --- | --- |
 | **Released hardware support** | DMH-A5450BT `PIO_WS01_3.0.04` | Root access and password-protected console after cold boot on the owner's receiver. |
-| **ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.0.07/1.0.08`; SPH-DA77DAB `PIO_WS02_1.0.08`; DMH-AP6650BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. The DA77DAB 1.0.08 firmware image is byte-identical to A5650BT 1.0.08. No physical installer claim. |
+| **ARM proof, experimental** | DMH-A5650BT `PIO_WS02_1.0.07/1.0.08`; SPH-DA77DAB `PIO_WS02_1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
 | **Firmware grouped, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
 The [platform support matrix](docs/platform-support.md) lists exact versions,

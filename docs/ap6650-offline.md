@@ -18,6 +18,15 @@ A5650BT. A separate fresh full-userspace QEMU boot used them to call
 stock `system()` with a harmless `id` marker. This is **offline root
 command execution**, not physical AP6650BT access.
 
+Pioneer Europe's [SPH-PF97BT 3.0.07 update](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip)
+contains a byte-identical `CUST_PIO.BIN` (SHA-256
+`0d9dfedfd8c675e0932a27bf015e76ed1ffc88890020062f5ccf75467d969ddd`).
+Its current [3.1.16 update](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip)
+also matches the AP6650BT 3.1.16 image byte for byte (SHA-256
+`44b00b9e59ce6c61f398dc05b3c02d2a0bb8423b86752dae28cd42c8b3a9def1`).
+Thus the offline result and the newer rejection gate apply to those exact
+PF97 firmware images. Physical PF97 ingress and persistence remain untested.
+
 The stock AP6650BT 3.0.07 `gocsdk` and embedded hard-float GOC driver also
 match the A5650BT line. A same-size marker wrapper loaded the untouched
 stock companion in a guest and wrote one marker line after its first

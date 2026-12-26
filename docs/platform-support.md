@@ -20,7 +20,9 @@ package analysis yet.
 | DMH-A5650BT `PIO_WS02_1.0.07/1.0.08` | **ARM proof** | [Extracted Gemini userspace and UID-0 guest result](a5650-offline.md). Physical ingress, storage and service checks remain. |
 | [SPH-DA77DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-da77dab/) `PIO_WS02_1.0.08` | **ARM proof by exact firmware identity** | Official `CUST_PIO.BIN` SHA-256 `f1054d250c1dbacdb3942d78beeb14077575823453bb3ba6c01a230ef26c90f8` is byte-identical to A5650BT 1.0.08. No DA77 hardware run. |
 | DMH-AP6650BT `PIO_WS05_3.0.07` | **ARM proof** | [Extracted Gemini userspace and UID-0 guest result](ap6650-offline.md). Physical ingress, storage and service checks remain. |
+| [SPH-PF97BT](https://pioneer-car.eu/sph-pf97bt/sph-pf97bt) `PIO_WS05_3.0.07` | **ARM proof by exact firmware identity** | Its [official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip) contains the byte-identical AP6650BT 3.0.07 image. No PF97 hardware run. |
 | DMH-A5650BT `1.1.00`; DMH-AP6650BT `3.1.00–3.1.16` | **Tested, prior entry rejected** | New plugin accepts the normal key but rejects the earlier oversized-key path in ARM/QEMU. A new entry finding is required. |
+| SPH-PF97BT `PIO_WS05_3.1.16` | **Tested by exact firmware identity; prior entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. A new entry finding is required. |
 | DMH-Z6350BT / DMH-ZF9350BT `3.09` | **Firmware grouped** | [Identical `20MD` payload after the model header](z-series.md). No extracted ARM executable yet. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB `3.02` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md); system payloads differ. No extracted ARM executable yet. |
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT `3.00` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md) across three official Latin American packages. No extracted ARM executable yet. |
@@ -30,11 +32,40 @@ package analysis yet.
 The wired CarPlay [DMH-A4450BT](porting.md) is tracked separately because
 its USB transport is a different entry problem.
 
+## iDatalink models for the dashboard-data goal
+
+The four Australian models below are all in the matrix above. Pioneer lists
+**Secondary Display Support** through a separately sold iDatalink Maestro
+module in a compatible vehicle:
+
+| Model | Firmware group measured here | Pioneer-published Maestro support |
+| --- | --- | --- |
+| [SPH-EVO109DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo109dab/) | `KB122/XNEU` 1.03 | RR or RR2 |
+| [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 3.02 | RR or RR2 |
+| [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 3.02 | RR or RR2 |
+| [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR |
+
+This is useful prior art for the owner's Amarok cluster project. An
+[iDatalink VW owner guide](https://images.idatalink.com/corporate/Content/Manuals/RR-VW/KEN-RR%28SR%29-VW01-DS-EN-OG_20140708.pdf)
+shows audio metadata on a Volkswagen MFD and navigation information with
+some radios. Those documents do **not** establish CarPlay Now Playing or
+Route Guidance delivery from these four models, nor Maestro fitment and
+cluster behavior for the owner's 2018 Amarok.
+
+For that goal, the evidence gates are: observe CarPlay metadata in the
+receiver; identify its Maestro output and the fields it sends; verify a
+vehicle-specific Maestro/cluster path; then compare the displayed result.
+Root access and a generic Secondary Display listing prove none of those
+steps by themselves.
+
 For a new model, the order is: official update acquisition and hashes;
 container/payload grouping; executable extraction; normal protocol control;
 isolated ARM entry result; then physical version, storage and recovery checks.
 Shared payloads reduce repeated analysis but do not justify cross-flashing or
 enabling an installer on a different model.
+
+The exact Gemini image matches are recorded in the
+[cross-model evidence](../evidence/cross-model-firmware.json).
 
 To fingerprint another official ZIP without writing its vendor contents into
 this repository, run `python3 experimental/fingerprint_update.py UPDATE.zip`

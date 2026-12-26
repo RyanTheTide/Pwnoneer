@@ -1,0 +1,32 @@
+{
+  "comparison": "SHA-256 of the complete CUST_PIO.BIN member from official update ZIPs; matching hashes mean byte-identical firmware images",
+  "pairs": [
+    {
+      "firmware": "PIO_WS02_1.0.08",
+      "image_sha256": "f1054d250c1dbacdb3942d78beeb14077575823453bb3ba6c01a230ef26c90f8",
+      "packages": [
+        {"model": "DMH-A5650BT", "zip_sha256": "41f81767d38896b0785a7d9c358e2c30cb430bcde8afbd7057fc1340ab35109d"},
+        {"model": "SPH-DA77DAB", "zip_sha256": "13db35e8c2f1fb9686b84f8b5ab03f48d37b130505baf1b7cc2409d694933f18"}
+      ],
+      "arm_result": "docs/a5650-offline.md: full guest UID-0 marker"
+    },
+    {
+      "firmware": "PIO_WS05_3.0.07",
+      "image_sha256": "0d9dfedfd8c675e0932a27bf015e76ed1ffc88890020062f5ccf75467d969ddd",
+      "packages": [
+        {"model": "DMH-AP6650BT", "zip_sha256": "1d92c39e9f848e55b67511113c23749e0038856cc03830edaccbdd7f9f92c806"},
+        {"model": "SPH-PF97BT", "zip_sha256": "a2904860d3ee27b5d0c0659dc988eb6a5a7dcf2ba7787540e2da17a6cb79d2fe"}
+      ],
+      "arm_result": "docs/ap6650-offline.md: full guest UID-0 marker"
+    },
+    {
+      "firmware": "PIO_WS05_3.1.16",
+      "image_sha256": "44b00b9e59ce6c61f398dc05b3c02d2a0bb8423b86752dae28cd42c8b3a9def1",
+      "packages": [
+        {"model": "DMH-AP6650BT", "zip_sha256": "349d8fa2848dd8aa99775b4f102da622a4eee82ed0a750b47d74a66d42a687a5"},
+        {"model": "SPH-PF97BT", "zip_sha256": "69920ed50bdad18c22ff115d5f9bbf5f86419eee029c2e7750f6daa6f8ef4e23"}
+      ],
+      "arm_result": "docs/ap6650-offline.md: prior oversized-key entry rejected with RTSP 466"
+    }
+  ]
+}

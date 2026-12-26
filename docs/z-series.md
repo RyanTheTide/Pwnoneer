@@ -36,6 +36,10 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO107DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `f1cbf6363512c99cec0e6129acb274103c961bf3ae136c26ef209740ea2267e1` |
+| SPH-EVO98DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `7550e9bdc8bc2ebeb1d2f558e2aa0895be357f449695a28dcf75efab39e20412` |
+| SPH-EVO98DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver2.00.zip) | 2.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `62f64ac89c0043dda583aa316905d2ceced6b3b0bb021195245aa83dd1add7e5` |
+| SPH-EVO107DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver2.00.zip) | 2.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `0eaa54b54b53e29171ad807b5ae9e7504567317685254c0fb62ca5c64b0e212c` |
+| SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver2.00.zip) | 2.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `d1b95ea9c34fe6326009f817b40165edd1fbc1c85a57694a4fa7276f958bf5fd` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 | DMH-WT8000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt8000nex) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `326ef32e4695db3c8ab51b345050ec5ab11d110ac2e824a560eaad3031c6b04b` |
 
@@ -188,6 +192,18 @@ extends the shared 3.00 *program-analysis* group to four models. The
 the group to five models. The EVO107DAB package contains no `SYSTEM.DAT`;
 shared program bytes do not establish identical system data or a common
 installer target.
+
+The [EVO98DAB 3.00 package](../evidence/evo-24md-200-300-packages.json)
+also has that exact 224,975,456-byte payload after its model header,
+bringing the measured 3.00 group to six models. Three official European
+2.00 updates (EVO98DAB, EVO107DAB and DA97DAB) each contain a
+224,974,368-byte `24MD` program with identical bytes from `0x200` onward:
+
+`SHA-256(PROGRAM.DAT[0x200:]) = 482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c`
+
+This 2.00 payload differs from both the 3.00 and 3.02 groups. All four
+newly measured packages passed outer and nested ZIP CRC checks; no raw
+ELF, SquashFS, CPIO or CarPlay marker was found in their programs.
 
 SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
 bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the

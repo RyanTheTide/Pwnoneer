@@ -1,0 +1,110 @@
+{
+  "scope": "Four official Pioneer Europe 24MD packages: EVO98 3.00 and EVO98/EVO107/DA97 2.00",
+  "offline_only": true,
+  "analyzer": "experimental/inspect_nested_md_package.py",
+  "analyzer_sha256": "bb21d40d9ee6814cb13a17e8929ebc6aa318b72ab79774924c01b3b8ab1988ce",
+  "packages": [
+    {
+      "model": "SPH-EVO98DAB/XNEU",
+      "version": "3.00",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver3.00.zip",
+      "outer_zip_bytes": 224975924,
+      "outer_zip_sha256": "7550e9bdc8bc2ebeb1d2f558e2aa0895be357f449695a28dcf75efab39e20412",
+      "nested_avh_name": "Update/SPH-EVO98DAB_EU.avh",
+      "nested_avh_sha256": "e6cbd93daf8ad4a9c3af25276e99618c60c62a18f6935bd60e8890127cfa79f4",
+      "outer_and_inner_zip_crc_passed": true,
+      "program_bytes": 224975456,
+      "program_sha256": "99128c60ed4eb644b001aba76b3b805fa30f944e980307b83b71601299e097c5",
+      "program_magic": "24MD",
+      "program_family": "KB082/XNEU",
+      "program_tail_sha256_from_0x200": "ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97",
+      "first_payload_mib_entropy_bits_per_byte": 7.999837,
+      "raw_marker_hits": {
+        "ELF": 0,
+        "hsqs": 0,
+        "070701": 0,
+        "CarPlay": 0
+      }
+    },
+    {
+      "model": "SPH-EVO98DAB/XNEU",
+      "version": "2.00",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver2.00.zip",
+      "outer_zip_bytes": 224974836,
+      "outer_zip_sha256": "62f64ac89c0043dda583aa316905d2ceced6b3b0bb021195245aa83dd1add7e5",
+      "nested_avh_name": "Update/SPH-EVO98DAB_EU.avh",
+      "nested_avh_sha256": "fa7b47dfbc7b4d60bfeb2ff97a25adaee022be7980869a5886f7776ab8359d8e",
+      "outer_and_inner_zip_crc_passed": true,
+      "program_bytes": 224974368,
+      "program_sha256": "2f60879ea271736be00a35e5b3df9a1743531c0a6c0c4761a592fc2eb91fa59e",
+      "program_magic": "24MD",
+      "program_family": "KB082/XNEU",
+      "program_tail_sha256_from_0x200": "482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c",
+      "first_payload_mib_entropy_bits_per_byte": 7.999818,
+      "raw_marker_hits": {
+        "ELF": 0,
+        "hsqs": 0,
+        "070701": 0,
+        "CarPlay": 0
+      }
+    },
+    {
+      "model": "SPH-EVO107DAB/XNEU",
+      "version": "2.00",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO107DAB_EU_Ver2.00.zip",
+      "outer_zip_bytes": 224974838,
+      "outer_zip_sha256": "0eaa54b54b53e29171ad807b5ae9e7504567317685254c0fb62ca5c64b0e212c",
+      "nested_avh_name": "Update/SPH-EVO107DAB_EU.avh",
+      "nested_avh_sha256": "8cbe01c0592505a734a90659de773779ac42622a949e05f2661b005720a1bcdc",
+      "outer_and_inner_zip_crc_passed": true,
+      "program_bytes": 224974368,
+      "program_sha256": "68adfe628119f0a70314156f4acbc1c999c1a6ce1b674f3a34d5e549e11d79c7",
+      "program_magic": "24MD",
+      "program_family": "KB081/XNEU",
+      "program_tail_sha256_from_0x200": "482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c",
+      "first_payload_mib_entropy_bits_per_byte": 7.999818,
+      "raw_marker_hits": {
+        "ELF": 0,
+        "hsqs": 0,
+        "070701": 0,
+        "CarPlay": 0
+      }
+    },
+    {
+      "model": "SPH-DA97DAB/XNEU",
+      "version": "2.00",
+      "official_zip": "https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver2.00.zip",
+      "outer_zip_bytes": 224974834,
+      "outer_zip_sha256": "d1b95ea9c34fe6326009f817b40165edd1fbc1c85a57694a4fa7276f958bf5fd",
+      "nested_avh_name": "Update/SPH-DA97DAB_EU.avh",
+      "nested_avh_sha256": "a302dfbd92ff605e5add5966aa72016efaa19823a947d27fb2a1093d9841baad",
+      "outer_and_inner_zip_crc_passed": true,
+      "program_bytes": 224974368,
+      "program_sha256": "5b2ea4da743d065e6609afaf591373f47fa45cc91ad1e90c426a95f17a7143da",
+      "program_magic": "24MD",
+      "program_family": "KB083/XNEU",
+      "program_tail_sha256_from_0x200": "482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c",
+      "first_payload_mib_entropy_bits_per_byte": 7.999818,
+      "raw_marker_hits": {
+        "ELF": 0,
+        "hsqs": 0,
+        "070701": 0,
+        "CarPlay": 0
+      }
+    }
+  ],
+  "comparison": {
+    "three_2_00_program_tails_byte_identical_from_0x200": true,
+    "two_00_tail_sha256": "482528293b717df7fca42566921abaae373513b130693a60a39f05d7360a1b4c",
+    "evo98_3_00_tail_matches_existing_cross_region_3_00_group": true,
+    "three_00_tail_sha256": "ffb1aba0b5a316874436277faea4ce4584ce6b399c0680f8215d7b71c46d3f97",
+    "two_00_and_three_00_tails_differ": true
+  },
+  "not_proven": [
+    "decrypted executable",
+    "ARM entry",
+    "receiver update behavior",
+    "CarPlay or Maestro metadata output",
+    "physical installer profile"
+  ]
+}

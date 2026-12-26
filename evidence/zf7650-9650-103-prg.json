@@ -1,0 +1,43 @@
+{
+  "scope": "Pioneer India DMH-ZF7650BT/XNES and DMH-ZF9650BT/XNES 1.03 direct PRG update",
+  "offline_only": true,
+  "manufacturer_page": "https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/",
+  "manufacturer_drive_folder": "https://drive.google.com/drive/folders/1ZKlxaClhujfaOlCLITtfzCEooHwG2c-e",
+  "procedure_pdf": "https://drive.google.com/file/d/10EPhKQRseVEzaVokhyk3Az5SIlEv7Nn8/view",
+  "procedure_identifies": {
+    "version": "1.03",
+    "models": ["DMH-ZF7650BT/XNES", "DMH-ZF9650BT/XNES"],
+    "update_file": "DMH-SF900_Firm241000.PRG",
+    "usb_layout": "PRG at USB root; manufacturer procedure specifies NTFS"
+  },
+  "official_file": {
+    "url": "https://drive.google.com/file/d/1KcmluyUZSHInseLlKYg2Jwl60FsWWYXn/view",
+    "bytes": 230350080,
+    "sha256": "08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0",
+    "first_16_bytes_hex": "5642c580bd6a8121aad8571923414077",
+    "size_mod_16": 0,
+    "file_command": "data"
+  },
+  "bounded_format_checks": {
+    "first_mib_entropy_bits_per_byte": 7.999798,
+    "middle_mib_entropy_bits_per_byte": 7.99982,
+    "last_mib_entropy_bits_per_byte": 7.999763,
+    "full_file_raw_elf_markers": 0,
+    "full_file_squashfs_markers": 0,
+    "full_file_cpio_070701_markers": 0,
+    "full_file_20md_markers": 0,
+    "full_file_24md_markers": 0,
+    "full_file_carplay_ascii_markers": 0,
+    "full_file_gzip_1f8b08_candidates": 23,
+    "gzip_candidates_with_decodable_64k_prefix": 0
+  },
+  "read_only_inspector": "experimental/inspect_opaque_prg.py",
+  "inspector_json_sha256": "d9b118f9b056a65310983c3a3f6dd09b6d26ba3cf7f31d89b0155d069477a373",
+  "comparison": "This direct PRG packaging differs from the later Australian 3.02 nested .avh ZIP containing 24MD PROGRAM.DAT and SYSTEM.DAT. No plaintext or binary identity relationship between the releases was established.",
+  "not_proved": [
+    "cipher, compression or key used for the 1.03 PRG",
+    "extracted ARM executable or CarPlay implementation",
+    "identity with Australian 1.03 or 3.02 firmware bytes",
+    "persistence, root or installer compatibility for either model"
+  ]
+}

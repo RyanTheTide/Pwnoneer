@@ -257,6 +257,13 @@ research groups, not installer profiles. The older AVH18/19 and AVIC18/19/20
 PRG updates are extractable. Five exact platform images have reached stock
 Android-init service startup in isolated ARM/QEMU guests.
 
+For the newer Maestro-capable ZF7650BT family, a [Pioneer India 1.03
+update](../evidence/zf7650-9650-103-prg.json) names ZF7650BT and
+ZF9650BT and delivers a single 230 MB `.PRG` instead of the later
+Australian nested `24MD` ZIP. The direct PRG also has high-entropy bytes
+throughout and no raw executable marker. The packaging difference gives
+another exact source to study, but still no ARM runtime for that family.
+
 The [AVH19 guest work](avh19-offline.md) went farther. A plain guest had
 `IOSMgr` and DIO Binder names but no CarPlay listener. We traced the
 missing audio-policy service, an audio-track fault, the DIO client

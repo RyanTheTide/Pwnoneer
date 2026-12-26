@@ -20,6 +20,7 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | SPH-EVO93DAB | [Pioneer Europe 3.09 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver309.ZIP) | 3.09 | `SPH-EVO93DAB.avh`, `20MD` | `a49004e98654c126bf6b9f8d035bc2affa7c2e2976baec56daa9f99651e935b3` |
 | SPH-EVO93DAB | [Pioneer Europe 3.08 download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO93DAB_FW_Ver308.ZIP) | 3.08 | `SPH-EVO93DAB.avh`, `20MD` | `e2df6a580b47d2e5987f6cb73b302603559d772aca5d28fc5c4c8737813d4dfe` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
+| DMH-ZF7650BT / DMH-ZF9650BT XNES | [Pioneer India 1.03 download](https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/) | 1.03 | direct `DMH-SF900_Firm241000.PRG`, no plaintext `24MD` header | `08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0` |
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
 | SPH-EVO107DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/SPH-EVO107DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96` |
@@ -31,7 +32,8 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All seventeen outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
+All seventeen outer ZIPs passed a CRC check. The separate direct 1.03 PRG
+has no ZIP CRC. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -104,6 +106,21 @@ a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies
 `DMH-ZF7650BT/XNES` and `KB083/XNES`. The system header identifies
 `DMH-SF900` in the same family. This is a separate container lineage from the
 Z6350BT/ZF9350BT pair.
+
+Pioneer India's [1.03 page](https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/)
+links a Drive folder whose [manufacturer procedure](https://drive.google.com/file/d/10EPhKQRseVEzaVokhyk3Az5SIlEv7Nn8/view)
+names **DMH-ZF7650BT/XNES and DMH-ZF9650BT/XNES** and places
+`DMH-SF900_Firm241000.PRG` directly at the USB root. The
+[230,350,080-byte official file](https://drive.google.com/file/d/1KcmluyUZSHInseLlKYg2Jwl60FsWWYXn/view)
+has SHA-256 `08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0`.
+It starts with high-entropy data rather than `24MD`; first, middle and
+last MiB samples are all near 8 bits/byte. A full-file scan found no raw
+ELF, SquashFS, CPIO, `20MD`, `24MD` or `CarPlay` markers. Twenty-three
+three-byte gzip signatures yielded no decodable 64 KiB prefix. [Exact
+checks](../evidence/zf7650-9650-103-prg.json) can be rerun with the
+[read-only inspector](../experimental/inspect_opaque_prg.py). This older direct PRG
+still does not expose an ARM executable, and its relationship to the
+Australian 3.02 program remains unverified.
 
 The SPH-EVO98DAB and SPH-EVO107DAB 3.02 `.avh` files have the same nested
 layout. Their `PROGRAM.DAT` headers identify `KB082/XNEU` and `KB081/XNEU`

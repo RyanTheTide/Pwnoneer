@@ -212,6 +212,15 @@ python3 experimental/inspect_nested_md_package.py WT5000NEX.zip
 python3 experimental/inspect_nested_md_package.py WT8000NEX.zip
 ```
 
+[Pioneer describes](https://usa.pioneer/blogs/tech-tips/behind-the-scenes-of-wireless-sound-quality)
+the WT6000NEX and WT5000NEX hardware as a 64-bit quad-core ARM Cortex
+main processor, a 32-bit dual-core coprocessor and a dedicated 48-bit
+audio DSP. Those are the two US models whose encrypted 3.02 program
+payload matches ZF7650BT/EVO98DAB/EVO107DAB. This is a hardware
+lineage lead, not an extracted executable or proof that the Australian
+models use the same board or processor. The exact SoC, storage layout
+and executable architecture remain unverified for those models.
+
 The same-region WT6000NEX/WT5000NEX pair also gives two different
 model-specific `0x100–0x1ff` blocks over one common encrypted program.
 An [offline RSA hypothesis check](../evidence/us-maestro-24md-rsa-hypotheses.json)

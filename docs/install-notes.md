@@ -90,6 +90,26 @@ the installer's USB stage files (`proof.sh`, `PIONEER_ROOT_HASH`,
 exists, preserve it and the NVM companion and check the unit's current
 driver hash or seek recovery through the temporary console or UART.
 
+## Reusable USB mode
+
+`--prepare-reusable --usb MOUNT_PATH` stages `proof.sh`, the USB access
+password verifier, and the persistence bundle once, without sending a
+CarPlay request. On each fresh unit with the exact supported build,
+`--skip-usb --interface WIFI_INTERFACE --parked` prompts for that password,
+uses the pre-staged stick already in the receiver, and runs the same
+fresh-stock hash and NVM gates. It retains the USB first-run files after
+a successful cold boot. If a stock-driver backup remains at the USB root
+from a previous install, the host checks its pinned hash and moves it to
+`PIONEER_PRIOR_BACKUPS/backup-N.so` before the next install writes its own
+root-level backup. The NVM stock companion is unique to each receiver.
+
+The stick's password becomes the persistent root password on every unit
+installed through it. Treat the stick and password as credentials; use
+separate sticks for separate passwords. The reuse mode is new and has
+passed package/stage checks but has not yet been tested on a second
+physical unit. It never relaxes the exact kernel, SoC, CarPlay, GOC, or
+stock-driver hash gates.
+
 ## NAND dump demo
 
 After boot-root is working, place one FAT32 USB stick with at least

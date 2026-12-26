@@ -35,6 +35,28 @@ driver both on the USB and in NVM. It does not include Pioneer firmware or
 flash the bootloader, kernel, SDK, or application partitions. See
 [recovery and test limits](docs/install-notes.md) before using it.
 
+## Reuse one prepared USB on another same-build unit
+
+Prepare the stick **once** while it is on Neo:
+
+```bash
+python3 install.py --prepare-reusable --usb /run/media/USER/USB_LABEL
+```
+
+Choose a password for that stick. Insert it in a fresh DMH-A5450BT with
+the **same verified SoC build**, join that unit's hotspot, then run on Neo:
+
+```bash
+python3 install.py --skip-usb --interface WIFI_INTERFACE --parked
+```
+
+Enter the stick's password. This run does not require the USB to return to
+Neo. It retains the first-run files for the next unit and archives the
+previous stock-driver backup before saving the new unit's backup. The
+same root password is installed on every unit you use with this stick;
+prepare a separate stick when you want separate passwords. This new reuse
+mode is awaiting a physical second-unit test.
+
 **Status:** the fresh-stock installer completed on the owner's installed
 Australian unit: temporary root, stock-driver backup, NVM install, cold
 boot, and password-protected UID-0 login. The spare also passed a cold

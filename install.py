@@ -477,6 +477,8 @@ def main() -> None:
     parser.add_argument("--self-check", action="store_true", help="validate package files only")
     parser.add_argument("--dump", action="store_true", help="after root, dump all NAND partitions to a receiver-attached FAT32 USB")
     parser.add_argument("--verify-dump", action="store_true", help="verify all 50 dump files after moving USB back to Linux")
+    parser.add_argument("--prepare-reusable", action="store_true", help="stage one USB for repeated same-build installations")
+    parser.add_argument("--skip-usb", action="store_true", help="install using an already staged USB in the receiver")
     args = parser.parse_args()
     files = check_package()
     if args.self_check:
@@ -494,23 +496,47 @@ def main() -> None:
             parser.error("--dump requires --interface, --parked and host 192.168.0.1")
         dump_receiver(args.host, args.interface, files)
         return
-    if not args.usb or not args.interface or not args.parked:
+    if args.prepare_reusable and args.skip_usb:
+        parser.error("choose --prepare-reusable or --skip-usb")
+    if args.prepare_reusable:
+        if not args.usb:
+            parser.error("--prepare-reusable requires --usb MOUNT_PATH")
+        root = args.usb.resolve(strict=True)
+        validate_usb(root)
+        password = getpass.getpass("Choose reusable USB/root password: ")
+        if len(password) < 12 or any(ord(char) < 33 or ord(char) > 126 for char in password):
+            parser.error("password must contain at least 12 printable ASCII characters without spaces")
+        if getpass.getpass("Repeat password: ") != password:
+            parser.error("passwords did not match")
+        digest = password_hash(password)
+        stage(root, files, digest)
+        del digest, password
+        print("REUSABLE_USB_READY: safely eject it. For each fresh same-build unit, insert it in the receiver and run --skip-usb on Neo.")
+        return
+    if args.skip_usb:
+        if args.usb or not args.interface or not args.parked:
+            parser.error("--skip-usb needs --interface and --parked, with no --usb")
+    elif not args.usb or not args.interface or not args.parked:
         parser.error("--usb, --interface and --parked are required for installation")
     if args.host != "192.168.0.1":
         parser.error("this verified USB stage binds only to 192.168.0.1")
-    root = args.usb.resolve(strict=True)
-    validate_usb(root)
-    password = getpass.getpass("Choose root console password: ")
-    if len(password) < 12 or any(ord(char) < 33 or ord(char) > 126 for char in password):
-        parser.error("password must contain at least 12 printable ASCII characters without spaces")
-    if getpass.getpass("Repeat password: ") != password:
-        parser.error("passwords did not match")
-    digest = password_hash(password)
-    stage(root, files, digest)
-    del digest
-    print("USB staged. Safely eject it, insert it into the Pioneer, join its Wi-Fi hotspot, then press Enter.")
-    input()
-    result = {"host": args.host, "interface": args.interface, "phase": "staged"}
+    if args.skip_usb:
+        password = getpass.getpass("Reusable USB/root password: ")
+        result = {"host": args.host, "interface": args.interface, "phase": "reusable_usb_in_receiver"}
+    else:
+        root = args.usb.resolve(strict=True)
+        validate_usb(root)
+        password = getpass.getpass("Choose root console password: ")
+        if len(password) < 12 or any(ord(char) < 33 or ord(char) > 126 for char in password):
+            parser.error("password must contain at least 12 printable ASCII characters without spaces")
+        if getpass.getpass("Repeat password: ") != password:
+            parser.error("passwords did not match")
+        digest = password_hash(password)
+        stage(root, files, digest)
+        del digest
+        print("USB staged. Safely eject it, insert it into the Pioneer, join its Wi-Fi hotspot, then press Enter.")
+        input()
+        result = {"host": args.host, "interface": args.interface, "phase": "staged"}
     try:
         result["ssid"] = wait_target(args.host, args.interface, 30)
         one_shot(args.host, args.interface, 5)
@@ -526,6 +552,13 @@ def main() -> None:
             if "phase=ready" not in proof or "uid=0(root)" not in proof:
                 raise ValueError("first-run root proof failed")
             result["phase"] = "temporary_root_verified"
+            if args.skip_usb:
+                current = command(sock, "/bin/busybox sha256sum /media/flash/nvm/goc/libGbtsDriver.so")
+                if STOCK_SHA not in current:
+                    raise ValueError("target is not the verified fresh stock NVM driver")
+                archive = command(sock, f"if [ -f {shlex.quote(usbdir)}/PIONEER_STOCK_DRIVER_BACKUP.so ]; then h=$(/bin/busybox sha256sum {shlex.quote(usbdir)}/PIONEER_STOCK_DRIVER_BACKUP.so); set -- $h; [ \"$1\" = {STOCK_SHA} ] || exit 41; /bin/busybox mkdir -p {shlex.quote(usbdir)}/PIONEER_PRIOR_BACKUPS; n=1; while [ -e {shlex.quote(usbdir)}/PIONEER_PRIOR_BACKUPS/backup-$n.so ]; do n=$((n+1)); done; /bin/busybox mv {shlex.quote(usbdir)}/PIONEER_STOCK_DRIVER_BACKUP.so {shlex.quote(usbdir)}/PIONEER_PRIOR_BACKUPS/backup-$n.so && echo PRIOR_BACKUP_ARCHIVED_$n; fi")
+                if "PIONEER_STOCK_DRIVER_BACKUP.so" in archive and "PRIOR_BACKUP_ARCHIVED_" not in archive:
+                    raise ValueError("could not archive prior stock-driver backup")
             install = command(sock, f"/bin/sh {shlex.quote(usbdir)}/.PIONEER_BOOT_ROOT/install_persistence.sh {shlex.quote(usbdir)} --execute", 300000)
             if "PERSISTENCE_INSTALLED" not in install:
                 raise ValueError("persistent installer failed: " + install[-1200:])
@@ -543,12 +576,17 @@ def main() -> None:
                 raise ValueError("cold-boot root verification failed")
             result["phase"] = "cold_boot_root_verified"
             result["usb_stock_backup"] = usbdir + "/PIONEER_STOCK_DRIVER_BACKUP.so"
-            cleanup = command(sock, f"[ -f {shlex.quote(usbdir)}/PIONEER_ROOT_HASH ] && /bin/busybox rm -f {shlex.quote(usbdir)}/PIONEER_ROOT_HASH {shlex.quote(usbdir)}/PIONEER_INSTALL_REQUEST {shlex.quote(usbdir)}/PIONEER_INSTALL_RESULT.txt {shlex.quote(usbdir)}/proof.sh && [ ! -e {shlex.quote(usbdir)}/PIONEER_ROOT_HASH ] && echo TEMP_STAGE_CLEARED")
-            result["temp_stage_cleared"] = "TEMP_STAGE_CLEARED" in cleanup
+            if args.skip_usb:
+                result["reusable_stage_retained"] = True
+            else:
+                cleanup = command(sock, f"[ -f {shlex.quote(usbdir)}/PIONEER_ROOT_HASH ] && /bin/busybox rm -f {shlex.quote(usbdir)}/PIONEER_ROOT_HASH {shlex.quote(usbdir)}/PIONEER_INSTALL_REQUEST {shlex.quote(usbdir)}/PIONEER_INSTALL_RESULT.txt {shlex.quote(usbdir)}/proof.sh && [ ! -e {shlex.quote(usbdir)}/PIONEER_ROOT_HASH ] && echo TEMP_STAGE_CLEARED")
+                result["temp_stage_cleared"] = "TEMP_STAGE_CLEARED" in cleanup
         finally:
             sock.close()
         print("SUCCESS: cold-boot root verified on 192.168.0.1:23. No cleartext password was written to USB or receiver storage.")
-        if result["temp_stage_cleared"]:
+        if args.skip_usb:
+            print("Reusable USB stage retained for the next same-build unit; the chosen password is shared across these installations.")
+        elif result["temp_stage_cleared"]:
             print("The temporary USB password hash and first-run stage were removed.")
         else:
             print("The USB stage was not cleared; remove PIONEER_ROOT_HASH from the USB after checking its mount.")

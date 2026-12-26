@@ -10,9 +10,10 @@ and includes regional siblings where official update packages are available.
 **Released** means an owner receiver passed install, cold boot and console
 checks. **ARM proof** means a full extracted userspace ran in an isolated ARM
 guest and reached a UID-0 marker; it does not authorize an install on a new
-model. **Firmware grouped** means update bytes match, but no executable entry
-has been proven. **Catalogued** means a model is known, with no suitable
-package analysis yet.
+model. **ARM runtime loaded** means a stock process and CarPlay library ran
+in a guest without an entry proof. **Firmware grouped** means update bytes
+match, but no executable entry has been proven. **Catalogued** means a model
+is known, with no suitable package analysis yet.
 
 | Model and exact firmware | Status | Evidence and next gate |
 | --- | --- | --- |
@@ -24,6 +25,8 @@ package analysis yet.
 | DMH-A5650BT `1.1.00`; DMH-AP6650BT `3.1.00–3.1.16` | **Tested, prior entry rejected** | New plugin accepts the normal key but rejects the earlier oversized-key path in ARM/QEMU. A new entry finding is required. |
 | DMH-A5650BT regional `V1.105` | **Catalogued** | [Pioneer AsiaCentre lists this newer download](https://pioneercarentertainment.com/software-and-firmware/); its exact firmware bytes and ARM behavior have not been analyzed. |
 | SPH-PF97BT `PIO_WS05_3.1.16` | **Tested by exact firmware identity; prior entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. A new entry finding is required. |
+| [AVH-Z9200DAB](https://www.pioneer.com.au/shop/uncategorized/avh-z9200dab/) `1.07` | **ARM runtime loaded** | [Official AVH19 ext4 image](avh19-offline.md) was extracted; stock `DIOPlayer` loaded `libairplay.so` in a restricted ARM/QEMU guest. No RTSP listener or UID-0 entry yet. |
+| AVH-W4500NEX / AVH-Z9250BT regional AVH19 | **Lineage candidates** | [Independent AVH19 tools](https://github.com/LennartF22/pioneer-firmware) list these models, but their exact installed binaries have not been matched to the tested Z9200DAB image. |
 | DMH-Z6350BT / DMH-ZF9350BT / SPH-EVO64DAB / SPH-EVO93DAB `3.09` | **Firmware grouped** | [Identical `20MD` payload after each model header](z-series.md). No extracted ARM executable yet. |
 | SPH-EVO93DAB `3.08` | **Firmware identified** | [Earlier `20MD` payload](z-series.md) differs from the 3.09 group. No extracted ARM executable yet. |
 | DMH-Z6350BT `3.00` | **Firmware identified** | [Older European `20MD` image](z-series.md) is also opaque; no raw ARM executable was found. |

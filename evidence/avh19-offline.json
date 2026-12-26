@@ -1,0 +1,32 @@
+{
+  "model": "AVH-Z9200DAB",
+  "firmware": "1.07 / WL_v1.070100",
+  "official_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "platform_prg_bytes": 374902616,
+  "platform_sparse_magic": "ed26ff3a",
+  "platform_ext4_bytes": 1073737728,
+  "platform_ext4_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "arch": "ARMv7 / armeabi-v7a",
+  "board": "imx6",
+  "android": "4.2.2",
+  "airplay_version_string": "AirPlay/320.17",
+  "libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+  "dioplayer_sha256": "1c4882209fc64984f435dccdec1eaf0b781d9b6a9d39de4c62a86d31d16aafd2",
+  "selective_guest": {
+    "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "ubuntu_armhf_static_busybox_sha256": "911941f13fd42957875c1bf3d249346b1f08e981df84a2a66c51364149cdf0e0",
+    "binder_ipc7_module_sha256": "95a947eb8f60684d2212e5b9a36761740d0fa18b0f19026a074db7d1da2271e9",
+    "binder_ipc7_text_sha256": "f93e6812f0a1a4289773bebd2ea01991757ba96bbb1c1b8009947e1bdedec957",
+    "binder_prior_build_sha256": "f4ffc3dd6d769a86160da9838d6491f6efe327c22ffc9f7ba044a826db5b3115",
+    "initrd_sha256": "5e7a67ac061520c7240dc02f97b0aa53568f9f217a9d61f1a2de774fe22f9824",
+    "qemu_exit": 0,
+    "platform_mounted_readonly": true,
+    "servicemanager_alive": true,
+    "connectmanager_alive": true,
+    "dioplayer_alive": true,
+    "dioplayer_maps_libairplay": true,
+    "rtsp_port_7000_observed": false,
+    "uid0_entry_proved": false
+  }
+}

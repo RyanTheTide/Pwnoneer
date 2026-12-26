@@ -1,0 +1,68 @@
+# AVH19 read-only ARM guest
+
+This recipe checks whether stock AVH19 CarPlay code can load in an isolated
+ARM guest. It does not install anything on a receiver or demonstrate root.
+Use the [official AVH-Z9200DAB 1.07 ZIP](https://www.pioneer.com.au/wp-content/uploads/2024/06/19MY_FW-Update_v1_070100_AVH.zip).
+Do not place that ZIP or extracted vendor files in this repository.
+
+1. Extract its sparse platform image:
+
+   ```sh
+   python3 experimental/avh19/extract_sparse_prg.py UPDATE.zip platform.img
+   ```
+
+   The tested `platform.img` is 1,073,737,728 bytes, SHA-256
+   `c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac`.
+
+2. Supply a generic ARM kernel with its matching ARM modules, a static ARM
+   BusyBox, and a Binder module built for **IPC protocol 7**. The tested
+   kernel was Debian `6.1.0-50-armmp`, SHA-256
+   `1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4`.
+   The tested BusyBox came from [Ubuntu's armhf static package](https://ports.ubuntu.com/ubuntu-ports/pool/main/b/busybox/busybox-static_1.37.0-7ubuntu1_armhf.deb),
+   binary SHA-256
+   `911941f13fd42957875c1bf3d249346b1f08e981df84a2a66c51364149cdf0e0`.
+   Kernel and modules must have the same `vermagic`.
+
+   Debian's stock Binder module uses protocol 8 and did **not** start this
+   Android 4.2.2 service stack. Prepare a protocol-7 module from
+   [Linux 6.1.176 source](https://github.com/gregkh/linux/tree/v6.1.176/drivers/android),
+   then compile it against the matching Debian ARM kernel headers:
+
+   ```sh
+   python3 experimental/avh19/prepare_binder_ipc7.py binder-ipc7
+   make -C MATCHING_ARM_KERNEL_HEADERS M="$PWD/binder-ipc7" ARCH=arm \
+     CROSS_COMPILE=arm-linux-gnueabihf- modules
+   ```
+
+   The preparation script pins upstream file hashes, enables
+   `BINDER_IPC_32BIT`, and renames the allocator's duplicate module
+   parameter to `alloc_debug_mask`. The freshly built test module has
+   SHA-256 `95a947eb8f60684d2212e5b9a36761740d0fa18b0f19026a074db7d1da2271e9`.
+   Its `.text` SHA-256
+   `f93e6812f0a1a4289773bebd2ea01991757ba96bbb1c1b8009947e1bdedec957`
+   matches the prior successful build, although whole-module hashes differ
+   with build paths/debug data. This module is for the **guest only**.
+
+3. Build and run the minimal guest:
+
+   ```sh
+   python3 experimental/avh19/build_selective_guest.py \
+     --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
+     --binder-legacy binder-ipc7/binder_linux.ko --output avh19-guest.cpio.gz
+
+   python3 experimental/avh19/run_selective_guest.py \
+     --kernel ARM_KERNEL --initrd avh19-guest.cpio.gz \
+     --platform platform.img --log avh19-guest.log \
+     --result avh19-result.json
+   ```
+
+   The guest mounts `platform.img` **read-only**. QEMU user networking uses
+   `restrict=on` and exposes no host port. The runner is bounded to 60
+   seconds. The tested result had a live stock `DIOPlayer` process with
+   `libdioserver.so` and `libairplay.so` in its memory maps. No RTSP port
+   7000 listener was observed. See [the evidence](../../evidence/avh19-offline.json)
+   and [limits](../../docs/avh19-offline.md).
+
+The separate [Pioneer AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
+documents the AVH19 package layout and regional siblings. Pwnoneer's
+guest result is pinned only to the official AVH-Z9200DAB 1.07 package.

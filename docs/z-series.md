@@ -157,7 +157,8 @@ of Pioneer receivers. This supports the layout interpretation. Its
 encryption, signing, SoC and OS conclusions have not been verified for these
 Z packages. [Older AVH/AVIC firmware tools](https://github.com/LennartF22/pioneer-firmware)
 target a different package and hardware generation, so they are reference
-material rather than a Z-series unpacker.
+material rather than a Z-series unpacker. The extractable AVH19 branch is
+tracked [separately](avh19-offline.md).
 
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer

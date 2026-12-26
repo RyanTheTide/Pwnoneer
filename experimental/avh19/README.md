@@ -87,3 +87,32 @@ Do not place that ZIP or extracted vendor files in this repository.
 The separate [Pioneer AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
 documents the AVH19 package layout and regional siblings. Pwnoneer's
 guest result is pinned only to the official AVH-Z9200DAB 1.07 package.
+
+## Full Android-init variant
+
+Extract the exact boot ramdisk from the same 1.07 update:
+
+```sh
+python3 experimental/avh19/extract_boot_ramdisk.py UPDATE.zip ramdisk.gz
+```
+
+The [full-init runner](full_init_guest.py) checks its SHA-256, creates a
+guest-only initramfs and disposable data partitions, starts the stock
+Android init binary and probes the stock service names. Supply the same
+kernel, BusyBox, modules, Binder module and read-only platform image used
+above:
+
+```sh
+python3 experimental/avh19/full_init_guest.py \
+  --ramdisk ramdisk.gz --busybox BUSYBOX_ARM_STATIC \
+  --modules MATCHING_ARM_MODULES_KERNEL_DIR \
+  --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
+  --platform platform.img --initrd avh19-full.cpio.gz \
+  --log avh19-full.log --result avh19-full.json
+```
+
+`--disable-media` is an optional guest diagnostic. The stock init binary
+is left intact; its guest scripts are adapted for QEMU's block devices
+and trigger Pioneer source properties. Both tested variants kept
+`DIOPlayer` registered, while the iAP2 phone service and RTSP listener
+remained absent. See [the measured limits](../../docs/avh19-offline.md).

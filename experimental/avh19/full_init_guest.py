@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Run an exact AVH-Z9200DAB 1.07 Android-init guest, without vendor files in Git.
+
+The stock init binary and platform filesystem come from the owner's official
+update. Guest-only scripts pre-mount disposable partitions and trigger the
+stock source properties. --disable-media isolates the absent QEMU audio HAL.
+"""
+
+import argparse
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+RAMDISK_SHA256 = "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356"
+STOCK_INIT_SHA256 = "d908c94231137bf278d63220099c9a4894d496f3f2d7ea2d2d40d574d320ab84"
+MODULES = ("virtio_mmio", "virtio_blk", "crc16", "crc32c_generic",
+           "libcrc32c", "mbcache", "jbd2", "ext4", "e1000")
+
+WRAPPER = """#!/bin/busybox sh
+if [ -e /.avh19-bootstrapped ]; then exec /init.stock "$@"; fi
+/bin/busybox touch /.avh19-bootstrapped
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+exec >/dev/ttyAMA0 2>&1
+echo AVH19_FULL_INIT_WRAPPER
+for module in virtio_mmio virtio_blk crc16 crc32c_generic libcrc32c mbcache jbd2 ext4 e1000; do /bin/busybox insmod /mods/$module.ko; done
+/bin/busybox mdev -s
+/bin/busybox insmod /mods/binder_linux.ko devices=binder
+/bin/busybox mkdir -p /system /data /extdata /cache
+/bin/busybox mount -t ext4 -o ro /dev/vdd /system
+/bin/busybox mount -t ext4 /dev/vdc /data
+/bin/busybox mount -t ext4 /dev/vdb /extdata
+/bin/busybox mount -t ext4 /dev/vda /cache
+/bin/busybox grep -E ' /system | /data | /extdata | /cache ' /proc/mounts
+echo AVH19_FULL_MOUNTS_DONE
+exec /init.stock "$@"
+"""
+
+PROBE = """#!/bin/busybox sh
+/bin/busybox sleep 8
+echo AVH19_FULL_TRIGGER
+LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.initfinished 1
+LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.source.smp 1
+LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.source.dio 1
+/bin/busybox sleep 5
+echo AVH19_FULL_PROPERTIES
+LD_LIBRARY_PATH=/system/lib /system/bin/getprop sys.pioneer.initfinished
+LD_LIBRARY_PATH=/system/lib /system/bin/getprop sys.pioneer.source.smp
+LD_LIBRARY_PATH=/system/lib /system/bin/getprop sys.pioneer.source.dio
+LD_LIBRARY_PATH=/system/lib /system/bin/start dio_service
+/bin/busybox sleep 15
+echo AVH19_FULL_MONITOR
+/bin/busybox ps
+echo AVH19_FULL_SERVICES
+LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check DIOPlayer 2>&1
+LD_LIBRARY_PATH=/system/lib /bin/busybox timeout 3 /system/bin/service check SMP_DeviceService 2>&1
+echo AVH19_FULL_LISTENERS
+/bin/busybox netstat -lnt
+echo AVH19_FULL_END
+/bin/busybox poweroff -f
+"""
+
+
+def sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def write_executable(path: Path, text: str) -> None:
+    path.write_text(text)
+    path.chmod(0o755)
+
+
+def find_module(tree: Path, name: str) -> Path:
+    matches = list(tree.rglob(name + ".ko"))
+    if len(matches) != 1:
+        raise ValueError(f"expected one {name}.ko under {tree}; found {len(matches)}")
+    return matches[0]
+
+
+def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
+                  binder: Path, output: Path, disable_media: bool) -> str:
+    if sha256(stock_ramdisk) != RAMDISK_SHA256:
+        raise ValueError("stock ramdisk hash differs from the tested 1.07 image")
+    with tempfile.TemporaryDirectory(prefix="avh19-init-") as directory:
+        root = Path(directory)
+        archive = gzip.decompress(stock_ramdisk.read_bytes())
+        subprocess.run(["cpio", "-id", "--quiet", "--no-absolute-filenames"],
+                       input=archive, cwd=root, check=True, capture_output=True)
+        original_init = root / "init"
+        if sha256(original_init) != STOCK_INIT_SHA256:
+            raise ValueError("stock Android init hash differs from the tested image")
+        original_init.rename(root / "init.stock")
+        write_executable(root / "init", WRAPPER)
+
+        for name in ("ueventd", "watchdogd"):
+            link = root / "sbin" / name
+            if not link.is_symlink() or link.readlink() != Path("../init"):
+                raise ValueError(f"unexpected stock {name} link")
+            link.unlink()
+            link.symlink_to("../init.stock")
+
+        (root / "bin").mkdir(exist_ok=True)
+        shutil.copy2(busybox, root / "bin" / "busybox")
+        (root / "mods").mkdir(exist_ok=True)
+        for name in MODULES:
+            shutil.copy2(find_module(modules, name), root / "mods" / (name + ".ko"))
+        shutil.copy2(binder, root / "mods" / "binder_linux.ko")
+
+        fstab = root / "fstab.freescale"
+        lines = fstab.read_text().splitlines()
+        entries = [line for line in lines if line.startswith("/dev/block/mmcblk0p")]
+        if len(entries) != 4:
+            raise ValueError("stock fstab layout changed")
+        fstab.write_text("\n".join("# guest pre-mounted " + line if line in entries else line
+                                   for line in lines) + "\n")
+
+        rc = root / "init.jupiter.rc"
+        rc.write_text(rc.read_text() + "\nservice avh19_probe /bin/busybox sh /avh19_probe.sh\n"
+                      "    class main\n    console\n    user root\n    group root\n    oneshot\n")
+        write_executable(root / "avh19_probe.sh", PROBE)
+        if disable_media:
+            rc = root / "init.rc"
+            source = rc.read_text()
+            marker = "service media /system/bin/mediaserver\n    class main\n"
+            if source.count(marker) != 1 or source.count("    onrestart restart media\n") != 2:
+                raise ValueError("stock media service layout changed")
+            source = source.replace(marker, marker + "    disabled\n")
+            source = source.replace("    onrestart restart media\n",
+                                    "    # guest: media disabled for audio HAL isolation\n")
+            rc.write_text(source)
+
+        entries = [Path("."), *sorted((path.relative_to(root) for path in root.rglob("*")),
+                                     key=lambda path: (len(path.parts), str(path)))]
+        for entry in reversed(entries):
+            os.utime(root / entry, (0, 0), follow_symlinks=False)
+        names = b"\0".join(str(entry).encode() for entry in entries) + b"\0"
+        # Normalize host extraction ownership. This is the metadata used by
+        # the measured guest runs; the stock init executable bytes are pinned.
+        packed = subprocess.run(["cpio", "--null", "-o", "-H", "newc",
+                                 "--reproducible", "--owner=1000:1000"],
+                                cwd=root, input=names, capture_output=True, check=True)
+        output.write_bytes(gzip.compress(packed.stdout, 1))
+    return sha256(output)
+
+
+def create_guest_ext4(path: Path) -> None:
+    with path.open("wb") as stream:
+        stream.truncate(64 * 1024 * 1024)
+    subprocess.run(["mkfs.ext4", "-F", "-q", str(path)], check=True)
+
+
+def tombstone_processes(data_image: Path) -> list[str]:
+    listed = subprocess.run(["debugfs", "-R", "ls -l /tombstones", str(data_image)],
+                            capture_output=True, text=True, check=True).stdout
+    names = []
+    for number in re.findall(r"tombstone_(\d+)", listed):
+        content = subprocess.run(
+            ["debugfs", "-R", f"cat /tombstones/tombstone_{number}", str(data_image)],
+            capture_output=True, text=True, check=True).stdout
+        match = re.search(r">>> ([^<]+) <<<", content)
+        if match:
+            names.append(match.group(1).strip())
+    return names
+
+
+def run(kernel: Path, initrd: Path, platform: Path, log: Path,
+        result: Path, disable_media: bool) -> dict:
+    with tempfile.TemporaryDirectory(prefix="avh19-volumes-") as directory:
+        root = Path(directory)
+        volumes = {name: root / (name + ".img") for name in ("data", "extdata", "cache")}
+        for path in volumes.values():
+            create_guest_ext4(path)
+        command = ["qemu-system-arm", "-M", "virt,highmem=off", "-cpu", "cortex-a15",
+                   "-m", "768M", "-kernel", str(kernel), "-initrd", str(initrd),
+                   "-append", "console=ttyAMA0 rdinit=/init androidboot.hardware=freescale"]
+        # QEMU virtio MMIO enumeration reverses the attachment order here.
+        for index, path in enumerate((platform, volumes["data"], volumes["extdata"],
+                                      volumes["cache"])):
+            command += ["-drive", f"file={path},format=raw,if=none,id=d{index}"
+                        + (",readonly=on" if index == 0 else ""),
+                        "-device", f"virtio-blk-device,drive=d{index}"]
+        command += ["-netdev", "user,id=n0,restrict=on", "-device", "e1000,netdev=n0",
+                    "-display", "none", "-monitor", "none", "-serial", "stdio",
+                    "-serial", "null", "-no-reboot"]
+        try:
+            process = subprocess.run(command, capture_output=True, timeout=45)
+            output = process.stdout + process.stderr
+            exit_code, timed_out = process.returncode, False
+        except subprocess.TimeoutExpired as error:
+            output = (error.stdout or b"") + (error.stderr or b"")
+            exit_code, timed_out = None, True
+        log.write_bytes(output)
+        text = output.decode("utf-8", "replace")
+        process_section = (text.split("AVH19_FULL_MONITOR", 1)[1].split("AVH19_FULL_SERVICES", 1)[0]
+                           if "AVH19_FULL_MONITOR" in text and "AVH19_FULL_SERVICES" in text else "")
+        service_section = (text.split("AVH19_FULL_SERVICES", 1)[1].split("AVH19_FULL_LISTENERS", 1)[0]
+                           if "AVH19_FULL_SERVICES" in text and "AVH19_FULL_LISTENERS" in text else "")
+        listener_section = (text.split("AVH19_FULL_LISTENERS", 1)[1].split("AVH19_FULL_END", 1)[0]
+                            if "AVH19_FULL_LISTENERS" in text and "AVH19_FULL_END" in text else "")
+        names = tombstone_processes(volumes["data"])
+        report = {
+            "stock_ramdisk_sha256": RAMDISK_SHA256,
+            "kernel_sha256": sha256(kernel), "initrd_sha256": sha256(initrd),
+            "platform_sha256": sha256(platform), "media_disabled_in_guest": disable_media,
+            "qemu_exit": exit_code, "timed_out": timed_out,
+            "platform_mounted_readonly": "/dev/vdd /system ext4 ro" in text,
+            "stock_init_reached_monitor": "AVH19_FULL_MONITOR" in text,
+            "data_manager_alive": "/system/bin/DataManager" in process_section,
+            "setting_server_alive": "/system/bin/SettingServer" in process_section,
+            "mediaserver_alive": "/system/bin/mediaserver" in process_section,
+            "smartphone_player_alive": "/system/bin/SMARTPHONEPlayer" in process_section,
+            "dio_player_alive": "/system/bin/DIOPlayer" in process_section,
+            "dio_binder_registered": "Service DIOPlayer: found" in service_section,
+            "smp_binder_registered": "Service SMP_DeviceService: found" in service_section,
+            "rtsp_listener_observed": ":7000 " in listener_section,
+            "tombstone_processes": names,
+            "guest_end": "AVH19_FULL_END" in text,
+        }
+        result.write_text(json.dumps(report, indent=2) + "\n")
+        return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("ramdisk", "busybox", "modules", "binder", "kernel", "platform",
+                 "initrd", "log", "result"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--disable-media", action="store_true")
+    args = parser.parse_args()
+    digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
+                           args.initrd, args.disable_media)
+    report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
+                 args.disable_media)
+    if report["initrd_sha256"] != digest:
+        raise AssertionError("initrd changed after build")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

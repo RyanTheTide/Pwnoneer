@@ -11,7 +11,7 @@ has passed physical checks.
 | --- | --- | --- |
 | **Released hardware support** | DMH-A5450BT `PIO_WS01_3.0.04` | Root access and password-protected console after cold boot on the owner's receiver. |
 | **ARM proof, experimental** | DMH-A5650BT and SPH-DA77DAB `PIO_WS02_1.0.07/1.0.08`; DMH-AP6650BT and SPH-PF97BT `PIO_WS05_3.0.07` | Firmware-derived UID-0 command execution in isolated ARM guests. DA77DAB and PF97BT are byte-identical to their tested Gemini siblings at those exact versions. No physical installer claim. |
-| **ARM runtime loaded, entry unproven** | AVH-Z9200DAB `1.07` | Official ext4 firmware extracted; stock `DIOPlayer` and `libairplay.so` loaded in restricted ARM/QEMU. No RTSP listener or root entry yet. |
+| **ARM service live, entry unproven** | AVH-Z9200DAB `1.07` | Official ext4 firmware extracted; stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU, and the DIO Binder service registered. No iAP2 event, RTSP listener or root entry yet. |
 | **Firmware identified, ARM entry unproven** | DMH-Z6350BT, DMH-ZF9350BT, DMH-ZF7650BT, DMH-ZF8550BT, DMH-ZF8750BT, DMH-ZF9650BT, SPH-DA97DAB, SPH-EVO64DAB, SPH-EVO93DAB, SPH-EVO98DAB, SPH-EVO107DAB, SPH-EVO109DAB | Official update packages and shared payload groups are identified. Their `20MD`/`23MD`/`24MD` program bytes have not been extracted as ARM executables. |
 
 The [platform support matrix](docs/platform-support.md) lists exact versions,

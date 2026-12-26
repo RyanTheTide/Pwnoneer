@@ -94,6 +94,35 @@ environment limits, not identified product vulnerabilities.
 The remaining guest work is to model the iAP2 event and service state before
 an entry test can be interpreted.
 
+## Stock Android-init guest
+
+The [full-init guest recipe](../experimental/avh19/full_init_guest.py)
+loads the stock ARM `init` from the exact 1.07 boot ramdisk. Guest-only
+scripts pre-mount the official `/system` image **read-only** plus three
+disposable ext4 partitions, redirect the stock `ueventd` and `watchdogd`
+links to that unchanged init binary, and ask the stock property triggers
+to start the phone and DIO services. Network egress is restricted to
+QEMU user mode. The guest archive normalizes ownership to `1000:1000`
+for reproducible bytes; that is guest metadata, not the stock boot image.
+Vendor files stay outside the repository.
+
+Two bounded runs completed normally. In both, `DataManager`,
+`SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer` were alive, and a
+Binder name check found `DIOPlayer`. This is stronger ARM evidence than
+the selective guest: the stock init and supporting Android services ran.
+`SMP_DeviceService` was not found and no RTSP port 7000 listener appeared.
+One run used a guest-only media-daemon disable switch; the control left
+that service enabled. Neither had `mediaserver` alive at the final
+snapshot, so these runs do **not** establish that disabling it is required.
+[Exact hashes and outcomes](../evidence/avh19-offline.json).
+
+During an earlier manual full-init run, a `DIOPlayer` tombstone showed a
+null fault in `AudioTrack::mute` while constructing `AirPlayAVClient`.
+The reproducible media-enabled control did not repeat that fault. It is
+treated as a guest audio-path failure to investigate, not a receiver
+vulnerability or a proved cause of the missing listener. The next gate
+remains the stock iAP2 connection event and its callback delivery.
+
 The [independent AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
 documents this PRG generation and related regional AVH19 models, including
 AVH-W4500NEX and AVH-Z9250BT. Their installed binary identities have not

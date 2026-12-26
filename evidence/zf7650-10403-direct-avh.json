@@ -1,0 +1,45 @@
+{
+  "scope": "Pioneer India DMH-ZF7650BT/XNES 1.0403 manufacturer-linked direct AVH update",
+  "offline_only": true,
+  "source_page": "https://pioneer-india.in/download-center/360/dmh-zf7650bt-firmware-update/",
+  "source_drive_folder": "https://drive.google.com/drive/folders/1cqX8tbocn_i5ZQ1NejsWVPse6rg1T3kf",
+  "source_drive_file": "https://drive.google.com/file/d/1zNZwe8F4v6KMrMuGNYh0Oqh8WT1Umbdf/view",
+  "analyzer": "experimental/inspect_direct_md_package.py",
+  "analyzer_sha256": "f7001382bb794c7b5310a0486fb92716ea87b9108817db52bf065ace0eec533c",
+  "package_sha256": "65d67846b2f48cfded5289df6bd7a0f5deeaa9d813ecf4d27cf63464d4a80fa8",
+  "package_bytes": 224976524,
+  "package_format": "direct_avh_zip",
+  "zip_crc_passed": true,
+  "members": [
+    {
+      "name": "PROGRAM.DAT",
+      "bytes": 224976368,
+      "sha256": "2cd81b4fa46504407f2bf34aebecde84ec41c34f5b383f95304f159742dc9b31",
+      "magic": "24MD",
+      "model": "DMH-ZF7650BT/XNES",
+      "family": "KB083/XNES",
+      "version_field_hex": "000304010101",
+      "header_512_sha256": "444c72b1447c7c24d5f7f0bf6c0a206e29b6ec02e94abe026f59107d052024f3",
+      "block_0x200_0x300_sha256": "7e6a54a6c0da8dd423e2f6d2ab3b34b8af9580e182bacf6430fa3de33d2e33b5",
+      "bytes_after_0x200_sha256": "55cd16222be6eab80e0c76990e2444ff68ace586765d7a054f16e649c542726b",
+      "first_payload_mib_entropy_bits_per_byte": 7.999818,
+      "raw_marker_hits": {
+        "ELF": 0,
+        "hsqs": 0,
+        "070701": 0,
+        "CarPlay": 0
+      }
+    }
+  ],
+  "comparison": {
+    "distinct_from_measured_24md_2_00_3_00_3_02_program_tails": true,
+    "relation_to_existing_direct_india_1_03_prg": "not compared: different wrapper and no extracted payload"
+  },
+  "not_proven": [
+    "decrypted executable",
+    "ARM entry",
+    "installed version on any receiver",
+    "Maestro or CarPlay metadata output",
+    "physical installer profile"
+  ]
+}

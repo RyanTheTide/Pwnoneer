@@ -25,6 +25,7 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-WT6000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt6000nex) | 3.02 | `.avh` ZIP containing `24MD` program and system | `4fe9a41bf259040d23b137abb0f834c222231d272b4e64bedb6365742e5aafa8` |
 | DMH-WT5000NEX | [Pioneer US support](https://support.usa.pioneer/portal/en/kb/articles/dmh-wt5000nex) | 3.02 | `.avh` ZIP containing `24MD` program and system | `b0cbf56fe58f80cc1c4af3ded72322d940ef3c9e9432e3e59948ac8e94c5e13e` |
 | DMH-ZF7650BT / DMH-ZF9650BT XNES | [Pioneer India 1.03 download](https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/) | 1.03 | direct `DMH-SF900_Firm241000.PRG`, no plaintext `24MD` header | `08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0` |
+| DMH-ZF7650BT XNES | [Pioneer India 1.0403 download](https://pioneer-india.in/download-center/360/dmh-zf7650bt-firmware-update/) | 1.0403 | direct `.avh` ZIP containing one `24MD` `PROGRAM.DAT` | `65d67846b2f48cfded5289df6bd7a0f5deeaa9d813ecf4d27cf63464d4a80fa8` |
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
 | DMH-WT3800NEX | [Pioneer OTA index](https://firmware.pofmobilethings.com/23midda/version/SummaryInfo.json) | 2.00 | Reconstructed `DMH-WT3800NEX.avh`, `23MD` | Program SHA-256 `85794c586c103ef6bae4b50e18fff75ac8c73f8dff3a9a9f20310d43b8f2c976` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
@@ -134,6 +135,17 @@ checks](../evidence/zf7650-9650-103-prg.json) can be rerun with the
 [read-only inspector](../experimental/inspect_opaque_prg.py). This older direct PRG
 still does not expose an ARM executable, and its relationship to the
 Australian 3.02 program remains unverified.
+
+The later [Pioneer India 1.0403 package](../evidence/zf7650-10403-direct-avh.json)
+is linked from the manufacturer's download page through a public Drive
+folder. Its 224,976,524-byte direct `.avh` ZIP contains a single
+224,976,368-byte `24MD` program for `DMH-ZF7650BT/XNES` (`KB083/XNES`).
+ZIP CRC and the MD length field pass. The payload hash differs from the
+measured 2.00, 3.00 and 3.02 groups. A full read-only marker scan found
+no raw ELF, SquashFS, CPIO or CarPlay string. The
+[direct-package inspector](../experimental/inspect_direct_md_package.py)
+reproduces the result without extracting vendor bytes into this repository.
+This establishes another exact encrypted update, not a runnable image.
 
 Pioneer Japan separately lists [DMH-SF900 and DMH-SF600 3.02 `.avh`
 updates](https://jpn.pioneer/ja/car/dl/dmh-sf900_sf600/). The `DMH-SF900`

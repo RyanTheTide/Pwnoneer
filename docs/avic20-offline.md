@@ -1,4 +1,4 @@
-# AVIC-Z930DAB 1.06: extracted ARM services
+# AVIC-Z930DAB 1.06: ARM RTSP listener
 
 This is an **offline ARM runtime result**, not a root or installer profile.
 Pioneer Australia's [official AVIC-Z930DAB 1.06 update](https://www.pioneer.com.au/wp-content/uploads/2024/06/20MY_FW-Update_v1_060100_AVIC.zip)
@@ -24,7 +24,7 @@ component hashes.
 
 In a restricted selective ARM/QEMU guest, stock `SMARTPHONEPlayer` and
 `DIOPlayer` stayed alive and the latter registered its Binder service.
-The [full Android-init guest](../experimental/avh19/full_init_guest.py)
+The baseline [full Android-init guest](../experimental/avh19/full_init_guest.py)
 then used the **AVIC20 stock init binary and ramdisk** with the official
 platform mounted read-only. In both media-on and guest media-disabled
 runs, `DataManager`, `SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer`
@@ -32,6 +32,22 @@ were alive. Binder checks found `IOSMgr` and `DIOPlayer`; no RTSP port
 7000 listener appeared. The guest did not deliver an iAP2 phone event.
 These results do not prove CarPlay negotiation, a vulnerability, UID-0
 entry, persistence or physical AVIC-Z930DAB compatibility.
+
+## Synthetic guest RTSP listener
+
+The [AVH19 guest recipe](../experimental/avh19/README.md#guest-only-rtsp-listener-proof)
+was also run with this **exact AVIC20 platform and boot ramdisk**. Ten
+measured media, DIO, Binder and setting components matched AVH19 by
+SHA-256. `SMARTPHONEPlayer` is distinct, so this result was measured on
+AVIC20 rather than transferred from AVH19. With explicitly synthetic
+guest-only audio, iAP2-ready, wireless setup and Bluetooth inputs, stock
+`DIOPlayer` owned a TCP port **7000** listener. [Exact component hashes
+and QEMU result](../evidence/avic20-rtsp-listener-guest.json).
+
+The 35-member byte match below transfers this *offline update-image*
+result to the four listed European AVIC-Zx30 models at 1.06. It does
+not prove an RTSP exchange, real iPhone handshake, root entry,
+persistence, installed version or physical receiver behavior.
 
 ## European AVIC-Zx30 package identity
 
@@ -43,7 +59,7 @@ That ZIP has SHA-256
 It differs as an outer ZIP from the Australian Z930 package, but the
 [read-only comparison](../evidence/avic20-cross-region.json) found **all
 35 contained files byte-identical by SHA-256**, including boot and
-platform PRGs. Thus the measured ARM service result applies to this
+platform PRGs. Thus the measured ARM service and synthetic listener results apply to this
 exact European update image for those four listed models. It does not
 prove that any particular installed receiver has those bytes or that
 its display, navigation and recovery behavior matches the guest.
@@ -62,7 +78,10 @@ python3 experimental/avh19/full_init_guest.py \
   --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
   --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
   --platform platform.img --initrd avic20-full.cpio.gz \
-  --log avic20-full.log --result avic20-full.json
+  --log avic20-full.log --result avic20-full.json \
+  --wait-audio-policy --guest-root-media \
+  --guest-ios-status-shim guest-ios-ready.so \
+  --guest-dio-trace-shim guest-dio-listener.so
 ```
 
 For the European ZIP, use `--profile avic20-eu-zx30-1.06` with the

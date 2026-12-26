@@ -1,0 +1,101 @@
+{
+  "models": [
+    "AVIC-Z930DAB",
+    "AVIC-Z630BT/Z730DAB/Z830DAB/Z930DAB European 1.06 by exact 35-member identity"
+  ],
+  "firmware": "1.06 / AVIC20",
+  "offline_only": true,
+  "official_zip_sha256": "e21213eb534f54038b282ba41c836c6dd05f1de7086a8e85a054e9900d45da78",
+  "earlier_exact_image_evidence": "evidence/avic20-z930-offline.json",
+  "platform_ext4_sha256": "491f0c1a81002ab047121f8bfe24c2972c731cd603eaacf4ca5c8bc09130b7c7",
+  "stock_ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",
+  "common_component_sha256": {
+    "lib/libc.so": "38fe26eec934399fd60c6026b9e3b498824d610340d2d4e518fac176f031da27",
+    "lib/libdl.so": "1e44ed53cb5238de749d2f4cddc43bbe2026aa9d531a9c5446f39bbfe8c3aab6",
+    "lib/libSettingServerClient.so": "daf9890318b75337d7be120b974392946f46dff3951b6450c637741693e2fbe1",
+    "lib/libdio.so": "69436a11166862b052efa9446599fb5cd2646f15b91d94be903c0d3dc12041eb",
+    "lib/libmedia.so": "26a82e4c5de4598e42dc92dbf9ed194fd5cbb40e2e97859cf4cde1b77bc27cbf",
+    "lib/libdioserver.so": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+    "lib/libiosmgr.so": "2d89ad06e35d1dc446a28b1c0051ae478172f198984587da6f13e3c6f7e336a1",
+    "bin/DIOPlayer": "1c4882209fc64984f435dccdec1eaf0b781d9b6a9d39de4c62a86d31d16aafd2",
+    "bin/mediaserver": "0633ea99c1fa96256b268a648f5af9b86b0afa561041f50747c01cf6070f620e",
+    "bin/SettingServer": "3654a8574b174afdcd074f1cd405783aa5f0cc70d5a659dafdcd38d41a3d86ff"
+  },
+  "smartphone_player_sha256": "aea66b40181ab56abe546ab72333b1b037be7220bc7677ce96c9311a7821270e",
+  "guest_shims_sha256": {
+    "ios_ready": "cbd68368c761ce0f298027f3073842d44bb2e6a2be2924e99f2eae861bb1f801",
+    "dio_trace_audio_setting_bt": "f6ca12f47b794f3db6d9df65ad30ccb1a671a4072e352c9122fcf22db776b4f6"
+  },
+  "guest_changes": "Identical guest-only audio, iAP2-ready, wireless setup and synthetic Bluetooth inputs described in evidence/avh19-rtsp-listener-guest.json.",
+  "guest_result": {
+    "profile": "avic20-z930-1.06",
+    "stock_ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",
+    "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "initrd_sha256": "fc147f22c597f07000c26f6750176074e2f59f5339feb6e3171692938c8c3d3d",
+    "platform_sha256": "491f0c1a81002ab047121f8bfe24c2972c731cd603eaacf4ca5c8bc09130b7c7",
+    "media_disabled_in_guest": false,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "platform_mounted_readonly": true,
+    "stock_init_reached_monitor": true,
+    "data_manager_alive": true,
+    "setting_server_alive": true,
+    "mediaserver_alive": true,
+    "smartphone_player_alive": true,
+    "dio_player_alive": true,
+    "dio_binder_registered": true,
+    "smp_binder_registered": false,
+    "iosmgr_binder_registered": true,
+    "rtsp_listener_observed": true,
+    "tombstone_processes": [
+      "/system/bin/VoicePlaybackService",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/VoicePlaybackService",
+      "/system/bin/VoicePlaybackService",
+      "/system/bin/surfaceflinger",
+      "/system/bin/VoicePlaybackService",
+      "/system/bin/surfaceflinger"
+    ],
+    "guest_end": true,
+    "synthetic_iap2_status": {
+      "guest_only": true,
+      "shim_loaded": true,
+      "manager_found": true,
+      "client_slot_present": true,
+      "client_slot_missing": false,
+      "ready_bit_set_in_guest": true,
+      "status_call_returned": true,
+      "status_transition_observed": true,
+      "callback_delivery_proved": false
+    },
+    "dio_instantiate_trace": {
+      "guest_only": true,
+      "stock_call_entered": true,
+      "stock_symbol_resolved": true,
+      "stock_call_returned": true,
+      "audio_mute_stub_called": true,
+      "smartphone_setup_stub_called": true,
+      "synthetic_bt_address_seeded": true
+    },
+    "rtsp_port7000_owned_by_dio": true,
+    "audio_policy_gate": {
+      "guest_only": true,
+      "ready_before_dio": true,
+      "registered_at_snapshot": true,
+      "guest_root_media_launched": true
+    },
+    "stock_media_autostart_disabled_in_guest": true
+  },
+  "qemu_network": "user-mode restrict=on; no host port forwarding",
+  "proved": "Stock DIOPlayer owned a TCP port 7000 listener in this exact ARM/QEMU platform with synthetic guest inputs.",
+  "not_proved": [
+    "RTSP exchange",
+    "real iAP2 phone handshake",
+    "root entry",
+    "persistence",
+    "physical receiver behavior"
+  ]
+}

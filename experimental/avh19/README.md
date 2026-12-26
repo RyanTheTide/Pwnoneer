@@ -246,3 +246,13 @@ and IPv6 TCP listeners on port 7000, and `/proc` socket inodes identified
 has the same offline result by exact firmware identity. This is a local
 listener proof, not a phone handshake, vulnerability, root or hardware
 proof.
+
+The same guest-only options also produced stock `DIOPlayer` port 7000
+listeners with the exact AVIC19 and AVIC20 platforms and their own boot
+ramdisks. Their ten measured DIO, media and setting components match
+AVH19 byte for byte. AVIC19 `SMARTPHONEPlayer` matches too; AVIC20's
+`SMARTPHONEPlayer` differs and was run independently. Use profiles
+`avic19-z920-z720-1.07` and `avic20-z930-1.06`, respectively, with the
+matching official images. The separate [AVIC19](../../evidence/avic19-rtsp-listener-guest.json)
+and [AVIC20](../../evidence/avic20-rtsp-listener-guest.json) records pin
+each image, guest and result. Neither run proves an RTSP exchange or root.

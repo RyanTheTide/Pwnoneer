@@ -48,6 +48,10 @@ PROFILES = {
 PROFILES["avic20-eu-zx30-1.06"] = dict(PROFILES["avic20-z930-1.06"])
 PROFILES["avh19-z9250-1.07"] = dict(PROFILES["avh19-z9200-1.07"])
 PROFILES["avh18-eu-z9100-1.08"] = dict(PROFILES["avh18-z9150-1.08"])
+GUEST_LIFECYCLE_PROFILES = frozenset((
+    "avh19-z9200-1.07", "avh19-z9250-1.07",
+    "avic19-z920-z720-1.07", "avic20-z930-1.06", "avic20-eu-zx30-1.06",
+))
 MODULES = ("virtio_mmio", "virtio_blk", "crc16", "crc32c_generic",
            "libcrc32c", "mbcache", "jbd2", "ext4", "e1000")
 
@@ -127,12 +131,9 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
         raise ValueError("audio-policy wait requires the guest media service")
     if guest_root_media and (disable_media or not wait_audio_policy):
         raise ValueError("guest root media requires audio-policy wait without --disable-media")
-    if ((guest_ios_status_shim or guest_dio_trace_shim) and
-            profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07")):
-        raise ValueError("guest lifecycle probes are pinned to exact AVH19 binaries")
-    if guest_root_media and profile_name not in ("avh19-z9200-1.07",
-                                                 "avh19-z9250-1.07"):
-        raise ValueError("guest root media is pinned to exact AVH19 binaries")
+    if ((guest_ios_status_shim or guest_dio_trace_shim or guest_root_media) and
+            profile_name not in GUEST_LIFECYCLE_PROFILES):
+        raise ValueError("guest lifecycle probes are pinned to exact matched binaries")
     if sha256(stock_ramdisk) != profile["ramdisk_sha256"]:
         raise ValueError("stock ramdisk hash differs from the selected profile")
     with tempfile.TemporaryDirectory(prefix="avh19-init-") as directory:

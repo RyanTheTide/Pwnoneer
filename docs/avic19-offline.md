@@ -1,4 +1,4 @@
-# AVIC-Z920DAB and Z720DAB 1.07: extracted ARM services
+# AVIC-Z920DAB and Z720DAB 1.07: ARM RTSP listener
 
 Pioneer Australia's [update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z720DAB-Firmware-Update-Instruction.pdf)
 name both AVIC-Z920DAB and AVIC-Z720DAB for the same
@@ -24,7 +24,7 @@ component identity, not full filesystem identity or physical
 compatibility. The [evidence record](../evidence/avic19-z920-z720-offline.json)
 pins the hashes and guest result.
 
-The [exact-profile full-init ARM/QEMU guest](../experimental/avh19/full_init_guest.py)
+The baseline [exact-profile full-init ARM/QEMU guest](../experimental/avh19/full_init_guest.py)
 mounted this platform read-only and used the stock AVIC19 `init` binary
 with guest-only support files. It exited normally with `DataManager`,
 `SettingServer`, `SMARTPHONEPlayer` and `DIOPlayer` alive. Binder checks
@@ -33,10 +33,24 @@ final snapshot; the only recorded tombstones were `surfaceflinger` in
 the display-less guest. No `SMP_DeviceService`, iAP2 phone event or RTSP
 port 7000 listener appeared.
 
-This is an offline ARM service startup proof for the exact shared update
-package. It is **not** a CarPlay-session, UID-0, persistence or physical
-hardware proof. The next gate is a valid iAP2 connection event and observed
-listener, then a model-matched entry and recovery path.
+That baseline proved offline ARM service startup for the exact shared
+update. The synthetic run below adds a listener. A real iAP2 connection,
+model-matched entry and recovery path remain open.
+
+## Synthetic guest RTSP listener
+
+The [AVH19 guest recipe](../experimental/avh19/README.md#guest-only-rtsp-listener-proof)
+was run again with this **exact AVIC19 platform and boot ramdisk**. Ten
+stock media, DIO, Binder and setting components matched the AVH19 image
+byte for byte, including `libdioserver.so` and `libiosmgr.so`; the stock
+`SMARTPHONEPlayer` also matches. With explicitly synthetic guest-only
+audio, iAP2-ready, wireless setup and Bluetooth inputs, stock `DIOPlayer`
+owned a TCP port **7000** listener. [Exact component hashes and QEMU
+result](../evidence/avic19-rtsp-listener-guest.json).
+
+This result applies to the one official AVIC19 1.07 update named for both
+models. It does not prove an RTSP exchange, iPhone handshake, root entry,
+persistence or physical receiver behavior.
 
 Reproduce with the matching ARM kernel/module environment in the
 [AVH19 guest recipe](../experimental/avh19/README.md):
@@ -51,5 +65,8 @@ python3 experimental/avh19/full_init_guest.py \
   --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
   --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
   --platform platform.img --initrd avic19-full.cpio.gz \
-  --log avic19-full.log --result avic19-full.json
+  --log avic19-full.log --result avic19-full.json \
+  --wait-audio-policy --guest-root-media \
+  --guest-ios-status-shim guest-ios-ready.so \
+  --guest-dio-trace-shim guest-dio-listener.so
 ```

@@ -194,6 +194,16 @@ alone cannot prove its contents or the cipher. It narrows the next test to
 recovering a matching updater verifier/public key, then checking the first
 decrypted bytes against the gzip header described by ZDI.
 
+The [read-only cryptographic probe](../experimental/probe_md_crypto.py)
+implements that check for a **separately obtained matching RSA public key**:
+it verifies a SHA-256/PKCS#1 v1.5 signature over `0x000–0x0ff`, applies the
+public RSA operation to `0x200–0x2ff`, and only reports a match if the
+resulting 32-byte AES key decrypts `0x300` to a decodable gzip prefix.
+Synthetic positive and wrong-key negative controls pass. No matching
+public key has been recovered from these Z/EVO builds, so the probe has
+**no positive result on vendor firmware**; other signature encodings remain
+possible. It is an experiment gate, not an unpacker or installer.
+
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer
 support for delivery on physical media; it does not list a downloadable

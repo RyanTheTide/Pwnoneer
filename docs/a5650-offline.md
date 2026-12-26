@@ -51,6 +51,11 @@ This matches the guest's 16-byte success and 17-byte RTSP 466 response.
 The newer plugin is byte-identical to AP6650BT 3.1.16, so this instruction
 gate is shared by those exact builds. [Curated gate evidence](../evidence/gemini-key-gate.json).
 
+The official 1.1.00 Gemini update also passes every [modeled stock-package
+integrity check](gemini-update-path.md) from independent WS02 prior art.
+That is a separate possible entry route for a modified update; no modified
+A5650BT image has been shown to flash or execute on hardware here.
+
 An additional isolated comparison held `ekey` at 16 bytes and varied the
 `eiv` plist field. The 1.1.00 guest returned SETUP 200 for 17-, 192-, and
 384-byte `eiv` values and remained responsive to OPTIONS; the 1.0.08 guest

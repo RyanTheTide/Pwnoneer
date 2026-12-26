@@ -23,6 +23,11 @@ The 3.1.16 plugin is byte-identical to A5650BT 1.1.00. Its
 retrieved SETUP key length equals 16 before decryption; the 3.0.07
 root-command path requires a longer key and does not cross this gate.
 
+The official 3.1.16 Gemini update passes every [modeled stock-package
+integrity check](gemini-update-path.md) used by independent WS02 prior
+art. This identifies a separate candidate update route, not a proved
+modified-image install or root path on AP6650BT.
+
 Pioneer Europe's [SPH-PF97BT 3.0.07 update](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip)
 contains a byte-identical `CUST_PIO.BIN` (SHA-256
 `0d9dfedfd8c675e0932a27bf015e76ed1ffc88890020062f5ccf75467d969ddd`).

@@ -38,10 +38,12 @@ and service-health validation before becoming supported profiles.
   packages, exact shared payload hashes, and extraction limits.
 - [A5650BT](docs/a5650-offline.md) and [AP6650BT](docs/ap6650-offline.md)
   offline ARM results.
+- [Gemini update path](docs/gemini-update-path.md): read-only stock checks
+  verified across exact WS02 and WS05 packages, with entry still open.
 - [WS01 sibling evidence](docs/ws01-siblings.md): FCC and firmware-derived
   leads for W2700NEX, W2770NEX and DA360DAB, with their missing gates.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
-  ARM filesystem extraction and live CarPlay-library guest mapping.
+  ARM filesystem extraction and live stock `IOSMgr`/DIO services.
 - [Firmware fingerprint tool](experimental/fingerprint_update.py): inspect
   official update ZIPs and nested containers without publishing their vendor
   contents. Run `python3 experimental/fingerprint_update.py UPDATE.zip`.

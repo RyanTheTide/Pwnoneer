@@ -225,3 +225,21 @@ support for delivery on physical media; it does not list a downloadable
 Z-series updater or decryption tool. Such source may omit proprietary update
 and CarPlay components. The official `20MD`/`23MD`/`24MD` packages remain the
 reproducible firmware input for this analysis.
+
+## Published update-verification vulnerability
+
+[ZDI-25-352 / CVE-2025-5832](https://www.zerodayinitiative.com/advisories/ZDI-25-352/)
+reports arbitrary code execution through insufficient verification of data
+in a **DMH-WT7600NEX software update**. The CVE record identifies firmware
+`3.05` as affected, and ZDI reports a fix in `3.07`. ZDI's earlier
+[format analysis](https://www.thezdi.com/blog/2025/1/16/looking-at-the-attack-surfaces-of-the-pioneer-dmh-wt7600nex-ivi)
+describes a signed 0x100-byte header, a second RSA block carrying an AES-256
+key, and AES-CBC encrypted update data on that model. The advisory does not
+publish a working file, a full validation trace, or a finding for the
+Australian Z/EVO models measured here.
+
+This directs the next offline test toward an exact `3.05` WT7600NEX update
+and its matching updater binary, followed by a `3.07` comparison. It cannot
+be transferred to `3.09` or to `24MD` models from a shared format marker.
+It also does not extract their ARM executables. Pwnoneer has no WT7600NEX
+entry or installer profile.

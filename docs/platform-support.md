@@ -25,6 +25,8 @@ package analysis yet.
 | SPH-PF97BT `PIO_WS05_3.1.16` | **Tested by exact firmware identity; prior entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. A new entry finding is required. |
 | DMH-Z6350BT / DMH-ZF9350BT `3.09` | **Firmware grouped** | [Identical `20MD` payload after the model header](z-series.md). No extracted ARM executable yet. |
 | DMH-Z6350BT `3.00` | **Firmware identified** | [Older European `20MD` image](z-series.md) is also opaque; no raw ARM executable was found. |
+| DMH-Z6350BT `2.01` | **Firmware identified** | [Older Indian `20MD` image](z-series.md) is already opaque; no raw ARM executable was found. |
+| DMH-Z6350BT `1.13` | **Firmware identified** | [2020 Indian `20MD` image](z-series.md) is opaque too; no valid raw ARM executable was found. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB `3.02` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md); system payloads differ. No extracted ARM executable yet. |
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT `3.00` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md) across three official Latin American packages. No extracted ARM executable yet. |
 | [SPH-EVO109DAB](https://pioneer-car.eu/sph-evo109dab/sph-evo109dab) `1.03` | **Firmware identified** | [Distinct `KB122/XNEU` `24MD` update](z-series.md) with a 289 MB program. No extracted ARM executable yet. |

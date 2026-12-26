@@ -9,6 +9,8 @@ WS01 path has not been shown to run on any Z-series receiver.
 | --- | --- | --- | --- | --- |
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
+| DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
+| DMH-Z6350BT | [Pioneer India 1.13 download page](https://pioneer-india.in/download-center/297/dmh-z6350bt-firmware-update-ver-113/) | 1.13 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `fd23c549454e293de7037fa2ae0929a0a3142c1223d69e24358b4be99576d333` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
@@ -36,6 +38,24 @@ Its 280,744,272-byte `.avh` has a different payload from 3.09. The first
 payload MiB has 7.999812 bits/byte of entropy, and a full payload scan found
 no raw ELF, SquashFS, CPIO or plaintext `CarPlay` markers. Thus this older
 release does not supply a directly extractable ARM filesystem either.
+
+Pioneer India's still-available 2.01 update predates that release and has
+the same `20MD`/`KM837/XNGS` structure. Its header size field matches the
+259,170,224-byte file. The first payload MiB has 7.999785 bits/byte of
+entropy, and a full payload scan found no raw ELF, SquashFS, CPIO, Linux
+version or `CarPlay` markers. Its payload SHA-256 from offset 512 is
+`c96e1c2fe55af14aabc6662eb947edb8987828415ce4e5f97e1bf1c6ae8d1c4a`.
+This places the opaque container at least as far back as the official 2.01
+release; it does not identify the cipher or exclude an extraction route.
+
+The official Indian 1.13 package from 2020 is also `20MD`/`KM837/XNGS`.
+Its 236,572,480-byte header size is correct; the first payload MiB has
+7.999842 bits/byte of entropy. A full payload scan found no SquashFS,
+CPIO, Linux version or `CarPlay` marker. Two four-byte ELF-magic coincidences
+had invalid ELF class, endianness and machine fields, so neither is an ELF
+header. The payload SHA-256 from offset 512 is
+`ebc32b27ca86c96388f36398b16e1376f3839b29ae1ce55513be43c954f76477`.
+The oldest obtainable release checked here is therefore opaque too.
 
 The ZF7650BT `.avh` is a ZIP containing a 225,039,152-byte `PROGRAM.DAT` and
 a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies

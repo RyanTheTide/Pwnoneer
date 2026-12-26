@@ -11,7 +11,8 @@ and includes regional siblings where official update packages are available.
 checks. **ARM proof** means a full extracted userspace ran in an isolated ARM
 guest and reached a UID-0 marker; it does not authorize an install on a new
 model. **ARM runtime loaded** means a stock process and CarPlay library ran
-in a guest without an entry proof. **Firmware grouped** means update bytes
+in a guest without an entry proof. A live Binder name does not by itself
+prove iAP2 client registration or a CarPlay listener. **Firmware grouped** means update bytes
 match, but no executable entry has been proven. **Catalogued** means a model
 is known, with no suitable package analysis yet.
 

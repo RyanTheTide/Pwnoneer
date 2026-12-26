@@ -1,0 +1,124 @@
+{
+  "model": "AVH-Z9200DAB",
+  "firmware": "1.07 / WL_v1.070100",
+  "official_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "guest_only": true,
+  "exact_inputs": {
+    "platform_ext4_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+    "libiosmgr_sha256": "2d89ad06e35d1dc446a28b1c0051ae478172f198984587da6f13e3c6f7e336a1",
+    "bionic_libc_sha256": "38fe26eec934399fd60c6026b9e3b498824d610340d2d4e518fac176f031da27",
+    "guest_status_shim_sha256": "dfe74c1cd37d03fbd038e24f9d480e77492c1d77d8f52ae543147c1919ebb6ba"
+  },
+  "static_activation_chain": {
+    "profile": "avh19-z9200-1.07",
+    "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
+    "verified_calls": {
+      "resume_to_do_init": {
+        "call_site": "0x2cb0a",
+        "target": "0x2c390"
+      },
+      "do_init_to_iap2_wrapper_init": {
+        "call_site": "0x2c65e",
+        "target": "0x30576"
+      },
+      "wired_device_status_to_connect": {
+        "call_site": "0x3054e",
+        "target": "0x2d808"
+      },
+      "wifi_device_status_to_connect": {
+        "call_site": "0x30514",
+        "target": "0x2ea98"
+      },
+      "iap2_wrapper_to_ios_interface": {
+        "call_site": "0x305d2",
+        "target": "0x20e04"
+      },
+      "wired_iap2_connect_to_start": {
+        "call_site": "0x2d968",
+        "target": "0x2cdac"
+      },
+      "wifi_iap2_connect_to_start": {
+        "call_site": "0x2eb62",
+        "target": "0x2cdac"
+      },
+      "start_to_certification": {
+        "call_site": "0x2ce5c",
+        "target": "0x23f84"
+      },
+      "certification_to_airplay_client": {
+        "call_site": "0x23ff2",
+        "target": "0x3b8a0"
+      },
+      "airplay_client_to_dio_init": {
+        "call_site": "0x3baec",
+        "target": "0x21314"
+      }
+    },
+    "certification_readiness_gate": {
+      "site": "0x23faa",
+      "early_return": "0x24016"
+    },
+    "runtime_activation_proved": false,
+    "smartphone_player_sha256": "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2",
+    "smartphone_iosmgr_init_call": "0x2bfc -> 0x2370"
+  },
+  "guest_marker_sequence": [
+    "shim-loaded",
+    "shim-loaded",
+    "shim-loaded",
+    "shim-loaded",
+    "shim-start",
+    "manager-found",
+    "client-missing",
+    "client-valid",
+    "status-returned"
+  ],
+  "full_init_guest": {
+    "profile": "avh19-z9200-1.07",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "initrd_sha256": "3e3e68d91da09da31ced802e3368b9c58e3c2979fec932f4873b1e110ee329f5",
+    "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "media_disabled_in_guest": true,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "platform_mounted_readonly": true,
+    "stock_init_reached_monitor": true,
+    "data_manager_alive": true,
+    "setting_server_alive": true,
+    "mediaserver_alive": false,
+    "smartphone_player_alive": true,
+    "dio_player_alive": true,
+    "dio_binder_registered": true,
+    "smp_binder_registered": false,
+    "iosmgr_binder_registered": true,
+    "rtsp_listener_observed": false,
+    "tombstone_processes": [
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger"
+    ],
+    "guest_end": true,
+    "synthetic_iap2_status": {
+      "guest_only": true,
+      "shim_loaded": true,
+      "manager_found": true,
+      "client_slot_present": false,
+      "client_slot_missing": true,
+      "status_call_returned": true,
+      "callback_delivery_proved": false
+    }
+  },
+  "meaning": "The exact stock IOSMgr instance accepted a synthetic mode-2 status-1 call, but the DIO client slot was empty. No Binder callback delivery or RTSP listener was observed.",
+  "not_proved": [
+    "physical receiver behavior",
+    "real iAP2 negotiation",
+    "DIO callback delivery",
+    "CarPlay session",
+    "root entry",
+    "persistence"
+  ]
+}

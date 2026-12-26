@@ -26,7 +26,9 @@
     "certification_to_airplay_client": "0x23ff2 -> 0x3b8a0",
     "airplay_client_to_dio_init": "0x3baec -> 0x21314",
     "readiness_zero_early_return": "0x23faa -> 0x24016",
-    "runtime_activation_proved": false
+    "runtime_activation_proved": false,
+    "resume_to_do_init": "0x2cb0a -> 0x2c390",
+    "do_init_to_iap2_wrapper_init": "0x2c65e -> 0x30576"
   },
   "selective_guest": {
     "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
@@ -99,5 +101,6 @@
       "rtsp_port_7000_observed": false,
       "dio_tombstone_observed": false
     }
-  }
+  },
+  "synthetic_iap2_status_gate": "evidence/avh19-ios-guest-gate.json"
 }

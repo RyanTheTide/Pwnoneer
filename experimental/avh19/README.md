@@ -146,3 +146,29 @@ and trigger Pioneer source properties. Both tested variants kept
 `IOSMgr` and `DIOPlayer` registered, while the separate
 `SMP_DeviceService` and RTSP listener remained absent. See
 [the measured limits](../../docs/avh19-offline.md).
+
+## Guest-only synthetic iAP2 status gate
+
+This diagnostic is pinned to the byte-identical AVH-Z9200DAB/Z9250BT
+AVH19 1.07 binaries. It does not run on a receiver or implement an entry
+path. Extract the two stock Android libraries from the exact platform
+image, then build an ARM soft-float, SysV-hash shim with a cross compiler:
+
+```sh
+debugfs -R 'dump /lib/libc.so libc.so' platform.img
+debugfs -R 'dump /lib/libiosmgr.so libiosmgr.so' platform.img
+python3 experimental/avh19/build_guest_ios_status_shim.py \
+  --compiler ARM_CROSS_GCC --bionic-libc libc.so \
+  --libiosmgr libiosmgr.so --output guest-ios-status-shim.so
+```
+
+The builder checks both stock library SHA-256 hashes and verifies the
+guest library's ELF dependencies. Run the full-init command above with
+`--disable-media --guest-ios-status-shim guest-ios-status-shim.so` and
+the `avh19-z9200-1.07` or `avh19-z9250-1.07` profile. The runner copies
+the shim only into its disposable guest initramfs and records whether it
+loaded, found stock `IOSMgr`, found the DIO client slot and returned from
+the synthetic status call. Its [measured result](../../evidence/avh19-ios-guest-gate.json)
+found the manager and returned from the status call, but the DIO client
+slot was empty and no RTSP listener appeared. Callback delivery remains
+unproved.

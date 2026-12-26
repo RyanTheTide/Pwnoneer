@@ -26,7 +26,8 @@ distinct internal bytes. The [component and guest hashes](../evidence/avh18-z915
 pin this exact result. It is a separate profile, not an AVH19 alias.
 
 The [exact-binary activation checker](../experimental/avh19/check_activation.py)
-also verified eight AVH18 call sites: its Wi-Fi device-status callback
+also verified ten AVH18 call sites: the resume path reaches
+`DIOManager::doInit` and `IAP2Wrapper::init`; its Wi-Fi device-status callback
 reaches `onIAP2WifiConnectStatusChanged`, then `startMdnsAndDio`,
 `startDIOCertification`, `startAppleDio` and the imported `dioInit`.
 It verified the same readiness-byte early return at `0x23faa` as AVH19.

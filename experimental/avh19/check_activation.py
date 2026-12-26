@@ -18,6 +18,8 @@ PROFILES = {
     "avh18-z9150-1.08": {
         "libdioserver_sha256": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
         "calls": {
+            "resume_to_do_init": (0x2CB02, 0x2C388),
+            "do_init_to_iap2_wrapper_init": (0x2C656, 0x3056E),
             "wired_device_status_to_connect": (0x30546, 0x2D800),
             "wifi_device_status_to_connect": (0x3050C, 0x2EA90),
             "iap2_wrapper_to_ios_interface": (0x305CA, 0x20E04),
@@ -31,6 +33,8 @@ PROFILES = {
     "avh19-z9200-1.07": {
         "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
         "calls": {
+            "resume_to_do_init": (0x2CB0A, 0x2C390),
+            "do_init_to_iap2_wrapper_init": (0x2C65E, 0x30576),
             "wired_device_status_to_connect": (0x3054E, 0x2D808),
             "wifi_device_status_to_connect": (0x30514, 0x2EA98),
             "iap2_wrapper_to_ios_interface": (0x305D2, 0x20E04),

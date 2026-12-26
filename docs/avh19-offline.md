@@ -51,12 +51,15 @@ execution, persistence or hardware compatibility.
 ## Activation gate in the stock ARM service
 
 The [exact-binary call checker](../experimental/avh19/check_activation.py)
-verifies eight Thumb call sites in the extracted `libdioserver.so` above.
+verifies ten Thumb call sites in the extracted `libdioserver.so` above.
 With the matching `SMARTPHONEPlayer` binary supplied, it also verifies its
 call to `IOSMgr::initInstance` at `0x2bfc`. `IAP2Wrapper::init` constructs
 an `IOSDeviceIF` client, and its `onDeviceStatus` callback routes Wi-Fi
 mode/status `2/1` to `onIAP2WifiConnectStatusChanged`, or mode/status
 `0/1` to the wired callback.
+The `IAP2Wrapper::init` call is itself reached from `DIOManager::doInit`,
+which the stock `onResume` method calls. A registered DIO Binder name does
+not prove that this resume path has completed.
 Both `DIOManager::onIAP2ConnectStatusChanged` (wired, call at `0x2d968`)
 and `onIAP2WifiConnectStatusChanged` (wireless, `0x2eb62`) call
 `startMdnsAndDio` at `0x2cdac`. That calls `startDIOCertification` at
@@ -124,6 +127,27 @@ The reproducible media-enabled control did not repeat that fault. It is
 treated as a guest audio-path failure to investigate, not a receiver
 vulnerability or a proved cause of the missing listener. The next gate
 remains the stock iAP2 connection event and its callback delivery.
+
+## Synthetic iAP2 status guest diagnostic
+
+The [guest-only probe](../experimental/avh19/guest_ios_status_shim.c) is
+linked against the hash-pinned stock Android `libc.so` and `libiosmgr.so`.
+In an isolated ARM/QEMU run, it loaded into `SMARTPHONEPlayer` and called
+the exact stock `IOSMgr::setDeviceStatus` with synthetic Wi-Fi mode/status
+`2/1`. The manager existed and the status call returned. At the instant
+of that call, the client slot used for DIO was empty. Both stock Binder
+service names remained registered, but no DIO callback or RTSP listener
+was observed. The [run and exact hashes](../evidence/avh19-ios-guest-gate.json)
+show these separate outcomes. The client-slot inspection is pinned to this
+exact `libiosmgr.so` build; it is not a generic Android ABI claim.
+
+This result narrows the guest's next gate to DIO's resume/`doInit` lifecycle
+and `IOSDeviceIF` client registration before a status event. The probe does
+not simulate iAP2 negotiation, establish CarPlay, or prove a root entry.
+An attempted guest-only call to `DIOService::instantiate` from a second
+diagnostic thread did not return within the observation window and did
+not populate the client slot. That attempt is a lead about the incomplete
+guest lifecycle, not a receiver failure or a proven defect.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

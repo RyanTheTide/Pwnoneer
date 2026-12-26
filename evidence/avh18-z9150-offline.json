@@ -69,6 +69,14 @@
     "profile": "avh18-z9150-1.08",
     "libdioserver_sha256": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
     "verified_calls": {
+      "resume_to_do_init": {
+        "call_site": "0x2cb02",
+        "target": "0x2c388"
+      },
+      "do_init_to_iap2_wrapper_init": {
+        "call_site": "0x2c656",
+        "target": "0x3056e"
+      },
       "wired_device_status_to_connect": {
         "call_site": "0x30546",
         "target": "0x2d800"

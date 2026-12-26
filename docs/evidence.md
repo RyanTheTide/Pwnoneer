@@ -23,6 +23,13 @@ images are private because `nvm` and `userdata` can contain keys, contacts,
 pairing data, and settings. The release contains no NAND image, original
 Pioneer driver, update package, MFi certificate, password, or device token.
 
+For the packaged dump demo, the verifier was run against the already
+acquired private spare backup and rechecked all 50 files and
+553,648,128 bytes. The included receiver script was transferred over the
+spare's authenticated console to volatile `/tmp`, hash-checked, passed
+`/bin/sh -n`, and removed without running `nanddump`. The new packaged
+`--dump` launch path has not yet been exercised on a receiver-attached USB.
+
 The release wrapper is the self-authored `wrapper.so` inside
 [`persistence.tar.gz`](../persistence.tar.gz), SHA-256
 `39944f0460c9bbbdd11c364f7d9b0d4cc5086fdfc1f338f1b654744d5cfb10a0`.

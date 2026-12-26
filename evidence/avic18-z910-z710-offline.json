@@ -1,0 +1,63 @@
+{
+  "models": [
+    "AVIC-Z910DAB",
+    "AVIC-Z710DAB"
+  ],
+  "firmware": "1.06 / WL_v1.060000",
+  "official_source": "https://www.pioneer.com.au/wp-content/uploads/2024/06/18MY_FW-Update_v1_06_AVIC.zip",
+  "model_package_reference": "https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z710DAB-Firmware-Update-Instruction.pdf",
+  "official_zip_sha256": "dd6a603e362d0f0a83017f389cbacd9aead100570ffe50bc4821a63d7075e3fe",
+  "zip_crc_check": "passed",
+  "platform_prg_member": "AVIC18/PLATFORM/PJ180PLT.PRG",
+  "platform_prg_bytes": 449548092,
+  "platform_ext4_bytes": 1073737728,
+  "platform_ext4_sha256": "81350331f73b5cc17f5c8bff3cd337e52e49949150932c0159eca5b52b2113fb",
+  "boot_prg_member": "AVIC18/BOOT/PJ180BOT.PRG",
+  "boot_prg_sha256": "5996fff69592491c85f474591a1a2a3e5ecac336abf1511e6ca116d77478e21f",
+  "stock_ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
+  "stock_init_sha256": "3da07b8129c2ed10b6d75fbe4d4d55d425de163a50bda3f0f5bda3d5a1688385",
+  "platform": "Android 4.2.2 / ARMv7 / i.MX6",
+  "components_sha256": {
+    "bin/DIOPlayer": "1c4882209fc64984f435dccdec1eaf0b781d9b6a9d39de4c62a86d31d16aafd2",
+    "bin/SMARTPHONEPlayer": "06da4f49bb266a0fe586bc1d4b0fa011c7af3b23c5c3395f6503590b5c9642a2",
+    "lib/libairplay.so": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+    "lib/libdioserver.so": "da55cfab8e14111a6e8c2f8f0563be9fc5579436b192b062185d9fdf9fd36aec",
+    "lib/libiosmgr.so": "9643a90d30e65d570adf7f321d90378c49412993a16b91b8f2ef6d05bf9891d5"
+  },
+  "carplay_components_byte_identical_to": "AVH-Z9150BT AVH18 1.08 (five measured binaries)",
+  "full_init_guest": {
+    "profile": "avic18-z910-z710-1.06",
+    "stock_ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
+    "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "initrd_sha256": "4134362714d2d261e45f0ccb9f0eb3df517fc5464c9b144c26e5f08025ba3e79",
+    "platform_sha256": "81350331f73b5cc17f5c8bff3cd337e52e49949150932c0159eca5b52b2113fb",
+    "media_disabled_in_guest": false,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "platform_mounted_readonly": true,
+    "stock_init_reached_monitor": true,
+    "data_manager_alive": true,
+    "setting_server_alive": true,
+    "mediaserver_alive": false,
+    "smartphone_player_alive": true,
+    "dio_player_alive": true,
+    "dio_binder_registered": true,
+    "smp_binder_registered": false,
+    "iosmgr_binder_registered": true,
+    "rtsp_listener_observed": false,
+    "tombstone_processes": [
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger",
+      "/system/bin/surfaceflinger"
+    ],
+    "guest_end": true
+  },
+  "runtime_iap2_event_observed": false,
+  "rtsp_listener_observed": false,
+  "uid0_entry_proved": false,
+  "physical_receiver_tested": false,
+  "limit": "Stock init and service registrations ran in isolated ARM/QEMU; no phone event, CarPlay session, root entry, persistence, or physical receiver compatibility proved."
+}

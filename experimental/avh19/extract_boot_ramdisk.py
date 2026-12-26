@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract a hash-pinned AVH18, AVH19 or AVIC20 stock Android boot ramdisk."""
+"""Extract a hash-pinned AVH18/19 or AVIC18/20 stock Android boot ramdisk."""
 
 import argparse
 import hashlib
@@ -9,6 +9,11 @@ from pathlib import Path
 
 
 PROFILES = {
+    "avic18-z910-z710-1.06": {
+        "zip_sha256": "dd6a603e362d0f0a83017f389cbacd9aead100570ffe50bc4821a63d7075e3fe",
+        "ramdisk_sha256": "8aace323817adfa26ee99dd83bc9ab723eb64bc07ac34305f1f71d030d8828bf",
+        "member": "AVIC18/BOOT/PJ180BOT.PRG",
+    },
     "avh18-z9150-1.08": {
         "zip_sha256": "082d3bac28b3f9b590f1409a780027ffede1c90f116011d20d4d1441142632ff",
         "ramdisk_sha256": "646d4a7b84935600ab3d3c57a6701294a6e8877b82d5ab0b72a61c4ae5400ac0",

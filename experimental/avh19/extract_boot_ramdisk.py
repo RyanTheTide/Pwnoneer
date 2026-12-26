@@ -9,6 +9,11 @@ from pathlib import Path
 
 
 PROFILES = {
+    "avh18-eu-z9100-1.08": {
+        "zip_sha256": "6aa65f27a3e98d692bc5a4eee55836115ed42a371ccce861ee14727cd33bdb2e",
+        "ramdisk_sha256": "646d4a7b84935600ab3d3c57a6701294a6e8877b82d5ab0b72a61c4ae5400ac0",
+        "member": "AVH18/BOOT/PJ180BOT.PRG",
+    },
     "avic19-z920-z720-1.07": {
         "zip_sha256": "2b3546b48dba97d6ddc86924593580ba9d14de49da2bc2a6bc5de3b60afe60aa",
         "ramdisk_sha256": "d70364fc2049a9ee80234419e3e0215f984fef59b71950b198cbd9275ed0f620",

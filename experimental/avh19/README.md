@@ -125,6 +125,9 @@ For the distinct [AVH-Z9150BT 1.08 AVH18 image](../../docs/avh18-offline.md),
 use `--profile avh18-z9150-1.08` on both commands and
 `--member AVH18/PLATFORM/PJ180PLT.PRG` on the sparse extractor. That
 exact profile has its own successful full-init ARM service run.
+The European AVH-Z9100DAB/Z9100BT 1.08 ZIP uses
+`--profile avh18-eu-z9100-1.08`; all 23 AVH18 members match the tested
+Australian package by SHA-256.
 For the [shared AVIC-Z910DAB/Z710DAB 1.06 AVIC18 image](../../docs/avic18-offline.md),
 use `--profile avic18-z910-z710-1.06` on both commands and
 `--member AVIC18/PLATFORM/PJ180PLT.PRG` on the sparse extractor. This

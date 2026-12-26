@@ -45,6 +45,20 @@ receiver compatibility. The next gate is delivering a valid iAP2 connection
 event to the stock service and observing its listener before testing an
 entry path.
 
+## European Z9100 package identity
+
+Pioneer Europe's [1.08 instructions](https://pioneer-car.eu/uk/asset/software_and_firmware/FIRMWARE_ID_26975/5ca1d683a20ac018f262493a18b1173ce7f10440/update_instructions)
+name both AVH-Z9100DAB and AVH-Z9100BT for the
+[same European AVH18 update](https://pioneer03.s3.amazonaws.com/firmware/AVH-Z9100BT_DAB_FW_Ver_108.zip).
+Its ZIP SHA-256 is
+`6aa65f27a3e98d692bc5a4eee55836115ed42a371ccce861ee14727cd33bdb2e`.
+The outer ZIP differs from the Australian Z9150BT update, but
+[all 23 AVH18 members match by SHA-256](../evidence/avh18-cross-region.json),
+including boot and platform PRGs. The European hash-pinned extractor yields
+the same stock ramdisk. Thus the measured ARM service result applies to
+this exact update package for the two named models. Neither installed
+receiver, its recovery behavior nor a root entry was tested.
+
 Reproduce with the exact official ZIP and the ARM kernel/module setup in
 the [AVH19 recipe](../experimental/avh19/README.md):
 
@@ -60,3 +74,7 @@ python3 experimental/avh19/full_init_guest.py \
   --platform platform.img --initrd avh18-full.cpio.gz \
   --log avh18-full.log --result avh18-full.json
 ```
+
+For the European ZIP, use `--profile avh18-eu-z9100-1.08` with the ramdisk
+extractor and guest runner. The platform member name is the same, and its
+bytes match the tested Australian platform image.

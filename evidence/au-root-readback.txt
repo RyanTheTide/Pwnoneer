@@ -1,0 +1,26 @@
+Password: Authenticated root console; close with exit
+/ # PROOF_BEGIN
+phase=started
+uid=0
+kernel=4.9.217
+aslr=0
+01ca94692898856cb6e081a34e3cc0c773fb401f3c0d0bf8572efcc9af7f0a9d  /application/siba/plugins/libsettings.so
+53392235e803fba25c8fcfbdf98df84f44a0361d9a0809c75f953b428eb246b2  /usr/local/qt/lib/libQt5Gui.so.5.3.2
+f2dcec47382459f89cae3e0ec9200a7dfa0ad37d9816dcfa9dc4f87b513867b6  /lib/libc-2.18.so
+listener=192.168.0.1:2323
+listener_pid=26258
+cue_attempted=0
+phase=ready
+draw_attempted=1
+vt_store_info( /tmp/vt/26465 )
+vt_store_info( 3 )
+draw_exit=0
+PROOF_END
+/ # HASH_BEGIN
+fd5d0ff325ae44184c9228cabe600f8dcbc0218fd9eb09098359341e01b52e09  /usr/local/bin/apple_carplay_server
+9927b75e7b48d6a424d59246e25f26b977814320ca06b90ed0d1c419aece605a  /usr/local/lib/libcarplay_plugin.so
+HASH_END
+/ # ASLR_BEGIN
+0
+ASLR_END
+/ #

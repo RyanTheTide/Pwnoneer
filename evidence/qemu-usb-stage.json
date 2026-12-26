@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "f750d730afae2d6828f1f36978d9e2d76074a45ec7335a51a934557c1eae354c",
+  "server_sha256": "fd5d0ff325ae44184c9228cabe600f8dcbc0218fd9eb09098359341e01b52e09",
+  "fresh_fat32_before_sha256": "f70cf327ee47afa5dc3c3e630e57857ee698c44d9a316c82781c06d514d54a02",
+  "command_len_including_nul": 52,
+  "fat_mount": true,
+  "options200": true,
+  "client_rc": 0,
+  "auth200": true,
+  "encrypted_setup_sent": true,
+  "wrong_password_rejected": true,
+  "password_prompt": true,
+  "right_password_accepted": true,
+  "authenticated_uid0": true,
+  "serial_uid0_marker": true,
+  "serial_phase_ready": true,
+  "fresh_fat32_after_sha256": "90e92f4ad7089fde34b11fb2ba08578eee1af86171bfa0526cd7bb924aef2553",
+  "host_disk_uid0_marker": true,
+  "host_disk_phase_ready": true,
+  "host_disk_listener": true
+}

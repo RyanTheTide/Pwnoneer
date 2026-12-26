@@ -1,0 +1,9 @@
+{
+  "host": "192.168.0.1",
+  "port": 2323,
+  "authenticated": true,
+  "command": "/bin/busybox id",
+  "id_output": "uid=0(root) gid=0(root)",
+  "password_exposed": false,
+  "shell_exit_sent": true
+}

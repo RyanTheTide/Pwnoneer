@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+PIONEER_ROOT_HASH
+PIONEER_INSTALL_RESULT.txt
+PIONEER_STOCK_DRIVER_BACKUP.so
+*.key
+*.pem
+*.img
+*.bin
+*.dump
+*.log
+*.qcow2
+*.raw
+DMH_A5450BT_DUMP/

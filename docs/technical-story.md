@@ -1,0 +1,237 @@
+# A USB stick, an orange square, and a root shell
+
+*Research and hardware testing by Ryan, with extensive AI-assisted reverse engineering and test automation. December 2026.*
+
+This started with a fairly ordinary annoyance. My 2018 Amarok's cluster
+could say **Audio Active**, and the Pioneer could show the track on its own
+screen, but the track and navigation details were not making it back to the
+factory display. The steering wheel buttons worked. The return path did not.
+
+To find out whether that metadata was accessible, we needed to understand
+the DMH-A5450BT itself. That turned into firmware extraction, a lot of ARM
+QEMU, an orange BMP square, a GIF hiding in an MP3, a real CarPlay root
+shell, and finally a spare unit that starts a password-protected root
+console after a cold boot with **no USB attached**.
+
+This article is the route we took, including the roads that went nowhere.
+The [release ZIP](../dist/Pioneer-DMH-A5450BT-3.0.04-boot-root-installer.zip)
+is separate from the research notes, and the [evidence index](evidence.md)
+records the key hashes and proof boundaries.
+
+## First, what is this thing?
+
+The Australian unit reported SoC `PIO_WS01_3.0.04` and MCU
+`PIO_WM01_3.0.00`. The spare reported the same versions. It is a 32-bit
+ARMv7 Sunplus **GEMINI** platform running Linux `4.9.217`, Qt `5.3.2`,
+glibc `2.18`, DirectFB, and an eCos side for parts of the media and device
+stack. This is embedded Linux, not Android. The live spare later identified
+a Cortex-A7 CPU, Realtek RTL8821CS SDIO Wi-Fi, Goodix touch input, an
+800×480 framebuffer, and a `galcore` graphics device. We have not read a
+silicon marking for the exact SoC package or GPU core.
+
+The flash layout mattered more than the marketing label. There are 25 SPI
+NAND partitions. Root, SDK, and application images mount read-only as
+SquashFS; `nvm` and `userdata` mount read-write as YAFFS2. So the first
+question was not “how do we flash a new OS?” It was “where can we get one
+trusted process to run code, and what does it already load from writable
+storage?”
+
+## Firmware archaeology across three regions
+
+The Australian update was not available as a useful public download, so we
+started with Pioneer's [Indian DMH-A5450BT firmware](https://pioneer-india.in/download-center/335/dmh-a5450bt-firmware-update/),
+whose SoC version was `3.0.04`. Pioneer also published a later
+[Brazilian DMH-A5450BT update](https://pioneer.com.br/downloads/) for the
+XFBR market. Both are for the same model family; neither was installed onto
+the Australian unit.
+
+The Indian `CUST_PIO.BIN` was not a plain filesystem image. We decoded the
+update script, followed its partition offsets and AES-decrypt commands,
+recovered the update's decryption parameters, and extracted the kernel,
+rootfs, SDK, and application images **offline**. The extracted filesystem
+trees were then compared by path and SHA-256. No modified update was put
+into a receiver, and the repo does not ship Pioneer firmware or the
+decryption key.
+
+The Indian and Brazilian extracted trees were remarkably close: **59/60**
+same-path regular rootfs files, **470/472** SDK files, and **88/91**
+application files matched byte-for-byte. In particular, the CarPlay server
+and plugin matched. We still did not call the whole builds identical;
+their kernels and some configuration and radio files differ. After gaining
+access to the installed Australian unit, we hashed its live
+`apple_carplay_server` and `libcarplay_plugin.so`: both matched those exact
+Indian/Brazilian reference binaries. That was the point where the offline
+proxy became target-specific evidence.
+
+We also used [Dual DMCPA10W community research](https://github.com/honeybugserial/Dual-DMCPA10W---Things-of-Interest/blob/main/README.MD)
+to identify the shared Techwin/Sunplus SDK lineage. In the common paths we
+compared, **435/472 SDK files** and **55/60 rootfs files** matched Pioneer.
+The branded application did not: only **5/47 application files** matched.
+Dual's factory-test tricks were useful leads, not commands we could simply
+paste into a Pioneer. The same applied to [other Sunplus USB autorun work](https://github.com/jvfigueiro/sphe8368-headunit-modding)
+and [Pioneer WS02 firmware modding](https://github.com/TechIdiots-LLC/W3050NEX-firmware):
+excellent maps of the territory, but different products and different
+boot paths.
+
+## The orange square, the GIF, and the CVE rabbit hole
+
+Qt `5.3.2` predates the fixes in Qt's [2015 image-format security advisory](https://lists.qt-project.org/pipermail/announce/2015-April/000067.html):
+**CVE-2015-1858** for BMP, **CVE-2015-1859** for ICO, and
+**CVE-2015-1860** for GIF. We did not discover or assign these CVEs.
+We identified old code in this firmware, checked the relevant decode paths,
+and asked which of them the Pioneer actually used.
+
+| Format | What we observed | Where that stopped |
+| --- | --- | --- |
+| BMP/RLE8 | An isolated Indian Qt guest reached an interactive root shell from a malformed BMP. A fuller `appman` guest decoded and corrupted memory in a different heap layout, so that shell payload did **not** transfer. On the Australian unit, a malformed wallpaper-list file froze the spinner until an ignition cycle. A valid RLE8 file showed the expected orange square in both Picture and Wallpaper. | The hardware freeze is a real failure, not proof of hardware code execution. We never claimed the isolated BMP shell ran in the full UI or on the car. |
+| GIF | The picture browser did not list GIF, but a playable MP3 with embedded GIF album art **did** show its cover on the installed unit. The extracted eCos-to-Qt route carried the artwork offset into `QImageReader`. A matched malformed GIF caused allocator corruption in a fuller Indian `appman` guest. | Benign hardware decode and guest corruption are separate facts. No malformed GIF shell or hardware crash was proved. |
+| ICO | A malformed artwork case changed adjacent heap bytes in a reference guest. On hardware, the MP3 played but the ICO cover was not displayed. | No proven ordinary hardware ICO decode path and no useful code execution. |
+
+That table hides a lot of very unglamorous work. We used matched benign and
+malformed files, identical filename lengths where heap layout mattered,
+GDB watchpoints, allocator traces, and fresh guest runs. One promising BMP
+result turned out to depend on an artificially small heap. Another was
+confounded by different filename lengths. We kept those corrections in the
+record because the difference between “the parser is broken” and “this
+app's normal workflow gives me code execution” is the entire challenge.
+
+The media work was still worth doing. It proved real input routes and gave
+us a repeatable testing discipline. It just was not the route that got us
+onto the receiver.
+
+## A QEMU test bench instead of a pile of guesses
+
+We could not boot the stock Sunplus kernel as though QEMU's generic `virt`
+machine were the original board. We instead ran the **unmodified extracted
+ARM applications and libraries** under an ARM Linux guest, with narrow
+models for the hardware they needed. The CarPlay server initially stopped
+at a product check mapping `/dev/mem` near `0x9c000000`; a guest-only model
+of that mapping let stock startup proceed. MFi certificate/signature
+callbacks were modeled for the offline session. Those models were never
+presented as physical-device behavior.
+
+The speedup came from making each gate reproducible. A listener-ready QEMU
+snapshot was saved only after stock startup succeeded, TCP port 7000 was
+listening, and a benign `OPTIONS` control returned 200. We loaded fresh
+copies of that snapshot for each candidate, ran a normal 16-byte encrypted
+SETUP as control, then changed one input at a time. No waiting through a
+whole boot and no stale crash state between cases. For the image decoders,
+the small method harnesses gave fast feedback; fuller `appman` guests told
+us when that feedback did not survive the real allocation context.
+
+Then the CarPlay path started giving us the sort of answers we had wanted
+from BMP. The plugin identified itself as an older CarPlay Communication
+Plug-in R15E10 lineage. Apple's [CVE-2025-24132 advisory](https://support.apple.com/en-euro/122403)
+describes a local-network crash fixed in R18.1; a [public crash PoC](https://github.com/TheGamingGallifreyan/LiberationPlay-CVE-2025-24132-AirBourne-POC)
+pointed at an oversized encrypted `ekey` in RTSP `SETUP`. Our exact-binary
+analysis found that the decoded key length reached the AES copy into a
+fixed stack area without the expected 16-byte bound. The public advisory
+does not claim our eventual root chain; that is what our local tests add
+for this specific old build.
+
+The QEMU ladder went from a bounded control to a concrete result:
+
+1. A normal 16-byte key completed `/auth-setup` and `SETUP` with RTSP 200.
+2. Two 192-byte keys with different plaintext patterns faulted at matching
+   chosen addresses; GDB captured the selected program counter.
+3. A stock-only continuation executed input-supplied ARM instructions in
+   the modeled guest, then a separate run executed `/bin/sh -c id` as root.
+4. A 384-byte run established an interactive guest shell and answered
+   `id` from the former CarPlay process.
+5. A more robust continuation used fixed addresses in the non-PIE
+   `apple_carplay_server`, avoiding reliance on a plugin load address.
+   It called stock `system@plt` with a short command that looks for
+   `proof.sh` on `/media/sd*`.
+
+Finally, a virtual FAT32 stick completed the full **CarPlay → USB script →
+password prompt → UID 0** chain in QEMU. The control rejected a wrong
+password and accepted the test password. This was a rehearsal with real
+reference binaries and explicit guest hardware models, not a claim that
+QEMU had emulated the whole head unit.
+
+```mermaid
+flowchart LR
+  A[CarPlay RTSP SETUP] --> B[Stock root CarPlay process]
+  B --> C[USB proof.sh]
+  C --> D[Temporary authenticated root console]
+  D --> E[Verified stock-driver backup]
+  E --> F[NVM loader wrapper]
+  F --> G[Password-gated console on cold boot]
+```
+
+## The part that actually happened in the car
+
+With the Amarok parked, we first did the boring checks on the Australian
+receiver: correct hotspot, a direct route to `192.168.0.1`, `AirTunes/365.10.3`
+on port 7000, successful ordinary MFi authentication, and a normal 16-byte
+SETUP. Port 2323 was closed beforehand. We then sent **one** guarded
+oversized request.
+
+The request itself timed out. That alone would have proved nothing. The
+new password prompt on port 2323, the USB result file saying `uid=0`, and
+an authenticated `/bin/busybox id` returning `uid=0(root) gid=0(root)`
+were the proof. The USB did not autorun; the CarPlay process ran the staged
+script. We tried a `ROOT OK` DirectFB marker too. Its process exited 0,
+but Ryan did not see it, so the display was **not** counted as proof.
+
+With root, we read the running system and made verified NAND backups before
+changing persistence. Each of the installed and spare units yielded
+25 logical partition images plus 25 with NAND out-of-band data:
+**50 files, 553,648,128 bytes per unit**. The original firmware partitions
+were not reflashed. Private NAND images are deliberately absent from this
+repo because writable partitions can contain owner data and credentials.
+The release now includes that read-only acquisition as a post-root demo:
+`install.py --dump` asks for the Telnet password, starts the same logical
+and with-OOB `nanddump` passes on a receiver-attached FAT32 stick, and
+`install.py --verify-dump` checks every resulting size and SHA-256 after
+the stick returns to Linux. It does not erase or write any MTD partition.
+
+## The boot path hiding in writable NVM
+
+The stock `gocsdk` service calls `drvier_init` during boot and loads
+`/media/flash/nvm/goc/libGbtsDriver.so`. That path is on writable YAFFS2,
+even though the main application and SDK are read-only. We made a same-size
+ARM wrapper that loads the untouched vendor driver from
+`libGbtsDriver.stock.so`, forwards its tested exports, and starts our
+launcher. The original bytes are also backed up on USB.
+
+We did not start by trusting a permanent modification. On the sacrificial
+spare, a **one-boot** wrapper wrote a marker, removed its own path, and the
+next cold boot restored the stock driver with its original hash. Then the
+persistent wrapper wrote one line on each of two separate power-cut boots
+while the home screen and Bluetooth/GOC services still came up. A later
+wrapper started a password-gated console on the receiver hotspot at port
+23. After a software reboot it returned; after a **full power cut with the
+USB removed**, it returned again and `id` still said root. The boot log had
+five entries, the stock companion hash was unchanged, and no USB volume
+was mounted.
+
+This is a Telnet-client-compatible `tcpsvd` service, not the stock
+`telnetd`. It listens on the receiver's hotspot IP, uses a salted SHA-512
+password verifier in NVM, and sends the password in cleartext over that
+private Wi-Fi link. The release installer prompts for a new password,
+backs up the stock driver before replacement, asks for a cold boot, and
+checks the result. Its **fresh-stock all-in-one flow is still awaiting an
+end-to-end run**; the individual chain and boot wrapper were proved on the
+owner's two units.
+
+## What this unlocks, and what it does not
+
+We can now inspect iAP2 and CarPlay metadata from the receiver instead of
+guessing at it from pictures. That was the original Amarok-cluster goal.
+Root does not magically make the Pioneer send route or track text to the
+VW cluster; the metadata observer and vehicle-side output remain separate
+work. Nor did we prove every old decoder bug exploitable on hardware.
+
+The useful result here is narrower and stronger: **on this verified
+DMH-A5450BT build, we got root from CarPlay, found a writable boot-loaded
+library, preserved the stock driver, and proved a password-gated root
+console survived a cold boot without USB.**
+
+The community work saved us time, especially the shared Techwin firmware
+lineage, earlier Sunplus research, and the public CarPlay crash lead. The
+AI agents did a lot of the offline trace, guest construction, and test
+iteration; Ryan set the scope, supplied the units, ran the physical tests,
+and called out results that did not match the easy story. That combination
+is why the dead ends are here too. They tell the next person which parts
+were actually measured.

@@ -1,0 +1,12 @@
+/tmp/sp/media/flash/nvm/goc # COLD_BOOT_NO_USB_BEGIN
+/tmp/sp/media/flash/nvm/goc # uid=0(root) gid=0(root)
+/tmp/sp/media/flash/nvm/goc # 39944f0460c9bbbdd11c364f7d9b0d4cc5086fdfc1f338f1b654744d5cfb10a0  /media/flash/nvm/goc/libGbtsDriver.so
+c316fa6f27a55df0d821d334e054de8dd2b59b7f4825d10c1e9d1e57f628f074  /media/flash/nvm/goc/libGbtsDriver.stock.so
+/tmp/sp/media/flash/nvm/goc # 5 /media/flash/nvm/goc/OWNER_PERSISTENT_BOOT_LOG.txt
+/tmp/sp/media/flash/nvm/goc #   689 root      0:05 /usr/local/bin/bluetooth_server
+  760 root      0:00 /usr/local/bin/gocsdk
+  762 root      0:00 /bin/busybox tcpsvd 192.168.0.1 23 /bin/sh /media/flash/nvm/goc/root_console/telnet_compat.sh
+  766 root      0:06 /usr/local/bin/gocsdk
+/tmp/sp/media/flash/nvm/goc # /dev/mtdblock12 on /tmp/sp/media/flash/nvm type yaffs2 (rw,noatime)
+/tmp/sp/media/flash/nvm/goc # COLD_BOOT_NO_USB_DONE
+/tmp/sp/media/flash/nvm/goc #

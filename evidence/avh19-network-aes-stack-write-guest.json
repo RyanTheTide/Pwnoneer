@@ -1,0 +1,70 @@
+{
+  "scope": "Network-delivered 16/17-byte SETUP comparison at the exact stock AirPlay decrypt call in isolated AVH19 ARM/QEMU",
+  "offline_only": true,
+  "profile": "avh19-z9200-1.07",
+  "stock_platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+  "stock_libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_dio_mfi_model_sha256": "dc4091968ab017a9276bf6bfdf4f7ee3a4a77b249a180a2ca0b7e7d0e84f482c",
+  "guest_setup_client_sha256": "025f8171e4434dbb8a79a47606f1c8174bc085f3d249e648ffb78939818ee259",
+  "guest_debugger_sha256": "49a43e02ee3c120763c1b52d7bc251b21041d50ceaace924c68dc42755b2c7a8",
+  "guest_conditions": "Stock read-only platform and AirPlay parser with guest-only audio, iAP2-ready, wireless setup, Bluetooth and synthetic MFi I2C inputs. QEMU user networking restrict=on; no host port forwarding. GDB attaches only inside the disposable guest process.",
+  "static_output_region": "SETUP passes its encrypted-key length to MFiSAP_Decrypt at libairplay offset 0x77f8c with output at stack +0x50; the handler's later clearing loop spans +0x50 to +0x60, a 16-byte local region.",
+  "debug_breakpoints": {
+    "before_decrypt_call": "libairplay base + 0x77f8c",
+    "after_decrypt_call": "libairplay base + 0x77f90",
+    "observed_byte": "output pointer + 16, which equals stack + 0x60"
+  },
+  "runs": [
+    {
+      "encrypted_key_bytes": 16,
+      "setup_plist_sha256": "5d1f336a2307e9bef51601d47df3e3fa9570c3fd3060a569e2471f813e92c4af",
+      "guest_initrd_sha256": "7c286718a95b9fefbe3a6eedd15b586266ba03a2b49a0e0a6aaf7d7f65f591ba",
+      "gdb_script_sha256": "8fa10b48a94639d82c4b584a3ef8dbb207114a4047ab2aafa4ebce52fedef909",
+      "gdb_log_sha256": "201177a7714a9bf4412b4d465b07c6c5d3d559ed9c0ee8cb4fa1762642a4d4a8",
+      "auth_status_code": 200,
+      "setup_status_code": 200,
+      "decrypt_length_register": 16,
+      "decrypt_output_minus_stack_pointer": 80,
+      "byte_after_16_before": 0,
+      "byte_after_16_after": 0,
+      "byte_after_16_changed": false,
+      "stock_dio_alive_at_snapshot": true,
+      "dio_tombstone_in_guest": false,
+      "qemu_exit": 0
+    },
+    {
+      "encrypted_key_bytes": 17,
+      "setup_plist_sha256": "0599eef95e690f7e7966e0269cb92b660112d632916c2b16fcd4ccce30c560ae",
+      "guest_initrd_sha256": "78d7339820b0351741f68533c77ac9857975d6b22a4a0a848678b78d5db8b63d",
+      "gdb_script_sha256": "af21e7f626b51774e54aa56b18debd393e16fe1bb419a51e1ffe5fa267f18e9e",
+      "gdb_log_sha256": "068a919904b8b3ba61bbbd99df445a37d9bd5f32dad77f8b36c05bf35b627517",
+      "auth_status_code": 200,
+      "setup_status_code": 200,
+      "decrypt_length_register": 17,
+      "decrypt_output_minus_stack_pointer": 80,
+      "byte_after_16_before": 0,
+      "byte_after_16_after": 214,
+      "byte_after_16_changed": true,
+      "stock_dio_alive_at_snapshot": true,
+      "dio_tombstone_in_guest": false,
+      "qemu_exit": 0
+    }
+  ],
+  "measured_conclusion": "The one-byte-long network SETUP request causes stock MFiSAP_Decrypt to write one byte beyond its 16-byte stack output region in this exact ARM guest under synthetic MFi authentication.",
+  "tooling": {
+    "gdb_script_generator": "experimental/avh19/make_setup_gdb_script.py",
+    "gdb_orchestrator": "experimental/avh19/run_setup_gdb_trace.py",
+    "guest_runner": "experimental/avh19/full_init_guest.py",
+    "plist_generator": "experimental/avh19/make_guest_setup_plist.py",
+    "mfi_model": "experimental/avh19/guest_mfi_i2c_model.c"
+  },
+  "not_proved": [
+    "real MFi chip or iPhone authentication for this receiver",
+    "physical network exposure and installed binary identity",
+    "return-address control, code execution, root or persistence",
+    "CVE-2025-24132 patch attribution in this exact Pioneer release",
+    "the same full network path on AVH18, AVIC18, AVIC19, AVIC20 or opaque Z/EVO families"
+  ]
+}

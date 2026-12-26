@@ -364,5 +364,35 @@ the guest iAP2 and MFi-model DIO shims, `--wait-audio-policy`,
 `--guest-root-media`, `--guest-auth-setup-client guest-rtsp-setup-client`,
 and `--guest-setup-plist setup-16.bplist` or `setup-17.bplist`. Both runs
 returned `200` for auth and SETUP. This is a synthetic MFi model, not a
-real accessory authentication result. The network-time AES call registers
-and stack output still need an exact guest trace.
+real accessory authentication result.
+
+## Exact guest network-to-stack trace
+
+The [GDB evidence](../../evidence/avh19-network-aes-stack-write-guest.json)
+uses the same controls, plus guest-only `gdbserver` on QEMU's second
+serial port. Generate a breakpoint script for the exact stock
+`libairplay.so`, with a unique local Unix socket path per run:
+
+```sh
+python3 experimental/avh19/make_setup_gdb_script.py \
+  --libairplay LIBAIRPLAY_SO --socket LOCAL_GDB_SOCKET \
+  --output setup-trace.gdb
+```
+
+Run the AVH19 full-init command with its usual measured lifecycle inputs,
+the synthetic MFi shim, `--guest-auth-setup-client`, one
+`--guest-setup-plist`, and `--guest-gdbserver ARM_GDBSERVER`,
+`--guest-gdb-lib-dir MATCHING_ARM_GLIBC_LIBS`,
+`--guest-gdb-socket LOCAL_GDB_SOCKET`. The
+[`run_setup_gdb_trace.py`](run_setup_gdb_trace.py) wrapper takes that
+full command after `--`; it waits for the guest's GDB-ready message and
+runs the generated script. The script stops immediately before and after
+the stock call at `libairplay.so` offsets `0x77f8c` and `0x77f90`, reads
+the byte at output+16, and detaches. It does not write firmware files.
+
+In the 16-byte control the byte at `sp+0x60` stayed `0x00`; with the
+17-byte key it changed from `0x00` to `0xd6`. The output pointer was
+`sp+0x50` both times. This is a network-driven one-byte stack write in
+the isolated guest under synthetic MFi I2C responses. It does not prove
+real-chip authentication, return-address control, code execution, root
+or behavior on a physical receiver.

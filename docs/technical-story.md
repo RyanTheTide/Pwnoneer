@@ -302,6 +302,9 @@ absent `/dev/i2c-1` device after the request. That establishes the current
 QEMU hardware gate. A [synthetic I2C model](../evidence/avh19-synthetic-mfi-setup-guest.json)
 then answered the stock signing commands. Normal auth and both 16-byte
 and 17-byte encrypted-key SETUP controls returned `200` in separate
-exact-image guest runs. The stock request handler ran; a debugger trace
-is still needed to pin the decrypt call's length and output pointer for
-the network-delivered request. No root or installer profile follows.
+exact-image guest runs. An [exact before/after GDB trace](../evidence/avh19-network-aes-stack-write-guest.json)
+then measured the stock decrypt output pointer at `sp+0x50`. The byte at
+`sp+0x60` stayed unchanged for the 16-byte control and changed across
+the 17-byte network call. That closes the isolated network-to-stack-write
+gate for this AVH19 image under synthetic MFi responses. Real MFi
+authentication, code execution, root and physical support remain open.

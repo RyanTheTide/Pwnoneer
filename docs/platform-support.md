@@ -13,7 +13,10 @@ guest and reached a UID-0 marker; it does not authorize an install on a new
 model. **ARM RTSP OPTIONS response** means the extracted stock DIO process
 owned port 7000 and answered one harmless loopback request in an isolated
 guest after explicitly listed synthetic inputs; it is not a phone handshake
-or code-execution proof. **ARM runtime loaded**
+or code-execution proof. **ARM network stack write** means a network
+request changed a byte beyond a stock 16-byte stack output in an isolated
+guest with synthetic MFi responses; it is not code execution or physical
+validation. **ARM runtime loaded**
 means a stock process and CarPlay library ran
 in a guest without an entry proof. A live Binder name does not by itself
 prove iAP2 client registration or a CarPlay listener. **Firmware grouped** means update bytes
@@ -37,8 +40,8 @@ is known, with no suitable package analysis yet.
 | [AVH-Z9100DAB](https://pioneer-car.eu/uk/avh-z9100dab/avh-z9100dab) / [AVH-Z9100BT](https://pioneer-car.eu/uk/avh-z9100bt/avh-z9100bt) European `1.08` | **ARM RTSP OPTIONS response by exact package identity** | Pioneer's [instructions](https://pioneer-car.eu/uk/asset/software_and_firmware/FIRMWARE_ID_26975/5ca1d683a20ac018f262493a18b1173ce7f10440/update_instructions) name both; [all 23 AVH18 files](../evidence/avh18-cross-region.json) match the tested Z9150BT update. Its [offline response](../evidence/avh18-avic18-rtsp-options-guest.json) transfers to these bytes. Installed firmware, root entry and physical recovery remain unverified. |
 | [AVIC-Z910DAB](https://www.pioneer.com.au/shop/uncategorized/avic-z910dab/) / [AVIC-Z710DAB](https://www.pioneer.com.au/shop/uncategorized/avic-z710dab/) `1.06` | **ARM RTSP OPTIONS response with synthetic guest inputs** | Pioneer's [instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z710DAB-Firmware-Update-Instruction.pdf) specify the same AVIC18 update for both. Its [exact ARM guest](avic18-offline.md) ran stock `DIOPlayer`, which answered loopback OPTIONS with `200 OK`. [Evidence](../evidence/avh18-avic18-rtsp-options-guest.json). No phone handshake, UID-0 entry or hardware result. |
 | [AVIC-Z920DAB](https://www.pioneer.com.au/shop/uncategorized/avic-z920dab/) / [AVIC-Z720DAB](https://www.pioneer.com.au/shop/uncategorized/avic-z720dab/) `1.07` | **ARM RTSP OPTIONS response with synthetic guest inputs** | Pioneer's [instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z720DAB-Firmware-Update-Instruction.pdf) specify the same AVIC19 update for both. Its [exact ARM guest](avic19-offline.md) ran stock `DIOPlayer`, which answered a loopback OPTIONS with `200 OK`. [Evidence](../evidence/avh19-avic19-avic20-rtsp-options-guest.json). No phone handshake, UID-0 entry or hardware result. |
-| [AVH-Z9200DAB](https://www.pioneer.com.au/shop/uncategorized/avh-z9200dab/) `1.07` | **ARM RTSP OPTIONS response with synthetic guest inputs** | [Official AVH19 ext4 image](avh19-offline.md) and stock `DIOPlayer` opened TCP port 7000 in three bounded ARM/QEMU runs; a further guest run returned `RTSP/1.0 200 OK` to loopback OPTIONS. [Exact evidence](../evidence/avh19-avic19-avic20-rtsp-options-guest.json). No phone handshake, UID-0 entry or hardware result. |
-| [AVH-Z9250BT](https://pioneercarentertainment.com/products/avh-z9250bt/) `1.07` | **ARM RTSP OPTIONS response by exact package identity** | Its [official 1.07 package](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip) contains the same 23 AVH19 files by SHA-256 as the tested Z9200DAB update after normalizing the outer ZIP path. [Comparison](../evidence/avh19-cross-region.json). The offline response result transfers to these bytes; no Z9250 hardware run, phone handshake or UID-0 entry. |
+| [AVH-Z9200DAB](https://www.pioneer.com.au/shop/uncategorized/avh-z9200dab/) `1.07` | **ARM network stack write with synthetic MFi** | The [exact AVH19 image](avh19-offline.md) returned auth/SETUP `200`; a [GDB before/after trace](../evidence/avh19-network-aes-stack-write-guest.json) found the 17-byte request changed one byte beyond the stock 16-byte stack output. The 16-byte control did not. No real-chip, UID-0 or hardware result. |
+| [AVH-Z9250BT](https://pioneercarentertainment.com/products/avh-z9250bt/) `1.07` | **ARM network stack write by exact package identity** | Its [official 1.07 package](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip) has [all 23 AVH19 files identical](../evidence/avh19-cross-region.json) to the tested Z9200DAB update. The [offline image result](../evidence/avh19-network-aes-stack-write-guest.json) transfers to these bytes; no Z9250 hardware, real-chip or UID-0 result. |
 | [AVIC-Z930DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/gps-navigation-receivers/avic-z930dab/) `1.06` | **ARM RTSP OPTIONS response with synthetic guest inputs** | Its [exact AVIC20 ARM guest](avic20-offline.md) ran stock `DIOPlayer`, which answered a loopback OPTIONS with `200 OK`. [Evidence](../evidence/avh19-avic19-avic20-rtsp-options-guest.json). No phone handshake, UID-0 entry or hardware result. |
 | AVH-W4500NEX regional AVH19 | **Lineage candidate** | [Independent AVH19 tools](https://github.com/LennartF22/pioneer-firmware) list this model, but its exact firmware bytes have not been matched to the tested Z9200DAB image. |
 | [AVIC-Z630BT](https://pioneer-car.eu/uk/avic-z630bt/avic-z630bt) European `1.06` | **ARM RTSP OPTIONS response by exact package identity** | [All 35 European update members](../evidence/avic20-cross-region.json) match the tested Australian AVIC20 package; its [synthetic guest response](../evidence/avh19-avic19-avic20-rtsp-options-guest.json) transfers to these bytes. Installed firmware, entry and recovery remain unverified. |
@@ -73,15 +76,18 @@ The five extractable AVH/AVIC platform images contain an identical stock
 `libairplay.so`. A [direct isolated ARM probe](../evidence/avh19-airplay-aes-boundary-guest.json)
 found that its AES decrypt output crosses a 16-byte guard when given 17
 or 32 bytes. Its SETUP call path forwards the encrypted-key length to
-that function. This is an **entry lead**, not an authenticated network
-trigger, CVE attribution, UID-0 result or installer profile. It does not
-transfer to the encrypted Z/EVO families below.
+that function. That direct call was an entry lead; it did not establish
+network delivery. The library identity does not transfer this path to
+the encrypted Z/EVO families below.
 An [AVH19 auth control](../evidence/avh19-auth-setup-mfi-gate-guest.json)
 reached the MFi I2C open after a normal network request, then received
 `403` because the device was absent in QEMU. With a [synthetic guest-only
 MFi I2C model](../evidence/avh19-synthetic-mfi-setup-guest.json), normal
 auth and both 16-byte and 17-byte SETUP controls returned `200`. The
-decrypt call's network-time registers and physical behavior remain open.
+subsequent [GDB trace](../evidence/avh19-network-aes-stack-write-guest.json)
+measured a network-driven byte change just beyond the 16-byte output in
+the exact AVH19 guest. Real MFi authentication, physical behavior and code
+execution remain open; this is not a UID-0 result or installer profile.
 
 ## iDatalink models for the dashboard-data goal
 

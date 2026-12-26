@@ -131,7 +131,9 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   guest_rtsp_options: bool = False,
                   guest_aes_boundary_probe: Path | None = None,
                   guest_auth_setup_client: Path | None = None,
-                  guest_setup_plist: Path | None = None) -> str:
+                  guest_setup_plist: Path | None = None,
+                  guest_gdbserver: Path | None = None,
+                  guest_gdb_lib_dir: Path | None = None) -> str:
     profile = PROFILES[profile_name]
     if wait_audio_policy and disable_media:
         raise ValueError("audio-policy wait requires the guest media service")
@@ -145,6 +147,10 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
         raise ValueError("guest auth-setup control requires the measured listener inputs")
     if guest_setup_plist and not guest_auth_setup_client:
         raise ValueError("guest SETUP plist requires the guest auth/setup client")
+    if bool(guest_gdbserver) != bool(guest_gdb_lib_dir):
+        raise ValueError("guest gdbserver and its ARM glibc directory are required together")
+    if guest_gdbserver and (not guest_setup_plist or profile_name != "avh19-z9200-1.07"):
+        raise ValueError("guest debugger is pinned to the exact AVH19 SETUP control")
     if guest_aes_boundary_probe:
         if profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07"):
             raise ValueError("AES boundary probe is pinned to the exact tested AVH19 image")
@@ -313,7 +319,20 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
             if probe.count(marker) != 1:
                 raise ValueError("guest auth-setup probe layout changed")
             client_argument = " /guest/guest-setup.bplist" if guest_setup_plist else ""
-            request = ("/bin/busybox rm -f /data/mfi-open-trace.log\n"
+            debug_attach = ""
+            if guest_gdbserver:
+                shutil.copy2(guest_gdbserver, root / "bin" / "gdbserver")
+                (root / "lib").mkdir(exist_ok=True)
+                for name in ("ld-linux.so.3", "libc.so.6", "libdl.so.2",
+                             "libgcc_s.so.1"):
+                    shutil.copy2(guest_gdb_lib_dir / name, root / "lib" / name)
+                debug_attach = ("echo GUEST_GDB_ATTACH\n"
+                                "pid=$(/bin/busybox pidof DIOPlayer)\n"
+                                "echo GUEST_GDB_PID \"$pid\"\n"
+                                "/bin/gdbserver --attach /dev/ttyAMA1 \"$pid\" >/dev/console 2>&1 &\n"
+                                "/bin/busybox sleep 20\n")
+            request = (debug_attach +
+                       "/bin/busybox rm -f /data/mfi-open-trace.log\n"
                        "/bin/busybox rm -f /data/mfi-model.log\n"
                        "echo GUEST_RTSP_AUTH_SETUP_BEGIN\n"
                        "/bin/busybox timeout 5 /guest/guest-rtsp-auth-client" +
@@ -386,7 +405,8 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         guest_rtsp_options: bool = False,
         guest_aes_boundary_probe: bool = False,
         guest_auth_setup_client: bool = False,
-        guest_setup_plist: Path | None = None) -> dict:
+        guest_setup_plist: Path | None = None,
+        guest_gdb_socket: Path | None = None) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -406,15 +426,30 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                         "-device", f"virtio-blk-device,drive=d{index}"]
         command += ["-netdev", "user,id=n0,restrict=on", "-device", "e1000,netdev=n0",
                     "-display", "none", "-monitor", "none", "-serial", "stdio",
-                    "-serial", "null", "-no-reboot"]
-        try:
-            process = subprocess.run(command, capture_output=True, timeout=45)
-            output = process.stdout + process.stderr
-            exit_code, timed_out = process.returncode, False
-        except subprocess.TimeoutExpired as error:
-            output = (error.stdout or b"") + (error.stderr or b"")
-            exit_code, timed_out = None, True
-        log.write_bytes(output)
+                    "-serial", (f"unix:{guest_gdb_socket},server=on,wait=off"
+                                if guest_gdb_socket else "null"), "-no-reboot"]
+        if guest_gdb_socket:
+            if guest_gdb_socket.exists():
+                raise FileExistsError(f"refusing to replace guest GDB socket {guest_gdb_socket}")
+            with log.open("wb") as stream:
+                process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
+                try:
+                    exit_code = process.wait(timeout=120)
+                    timed_out = False
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                    exit_code, timed_out = None, True
+            output = log.read_bytes()
+        else:
+            try:
+                process = subprocess.run(command, capture_output=True, timeout=45)
+                output = process.stdout + process.stderr
+                exit_code, timed_out = process.returncode, False
+            except subprocess.TimeoutExpired as error:
+                output = (error.stdout or b"") + (error.stderr or b"")
+                exit_code, timed_out = None, True
+            log.write_bytes(output)
         text = output.decode("utf-8", "replace")
         process_section = (text.split("AVH19_FULL_MONITOR", 1)[1].split("AVH19_FULL_SERVICES", 1)[0]
                            if "AVH19_FULL_MONITOR" in text and "AVH19_FULL_SERVICES" in text else "")
@@ -442,6 +477,7 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
             "rtsp_listener_observed": ":7000 " in listener_section,
             "tombstone_processes": names,
             "guest_end": "AVH19_FULL_END" in text,
+            "guest_debug_trace_enabled": bool(guest_gdb_socket),
         }
         if synthetic_iap2_status:
             normalized = text.replace("\r\n", "\n").replace("\r", "\n")
@@ -604,21 +640,30 @@ def main() -> None:
                         help="send one normal 33-byte auth-setup request inside the isolated guest")
     parser.add_argument("--guest-setup-plist", type=Path,
                         help="bounded 16/17-byte ekey SETUP plist for the same guest connection")
+    parser.add_argument("--guest-gdbserver", type=Path,
+                        help="guest-only ARM gdbserver for exact SETUP call tracing")
+    parser.add_argument("--guest-gdb-lib-dir", type=Path,
+                        help="matching ARM glibc runtime for guest gdbserver")
+    parser.add_argument("--guest-gdb-socket", type=Path,
+                        help="host Unix socket for the guest's second serial port")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
+    if bool(args.guest_gdbserver) != bool(args.guest_gdb_socket):
+        raise ValueError("guest gdbserver and host serial socket are required together")
     digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
                            args.initrd, args.disable_media, args.profile,
                            args.guest_ios_status_shim, args.guest_dio_trace_shim,
                            args.wait_audio_policy, args.guest_root_media,
                            args.guest_rtsp_options, args.guest_aes_boundary_probe,
-                           args.guest_auth_setup_client, args.guest_setup_plist)
+                           args.guest_auth_setup_client, args.guest_setup_plist,
+                           args.guest_gdbserver, args.guest_gdb_lib_dir)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
                  args.disable_media, args.profile, bool(args.guest_ios_status_shim),
                  bool(args.guest_dio_trace_shim), args.wait_audio_policy,
                  args.guest_root_media, args.guest_rtsp_options,
                  bool(args.guest_aes_boundary_probe), bool(args.guest_auth_setup_client),
-                 args.guest_setup_plist)
+                 args.guest_setup_plist, args.guest_gdb_socket)
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

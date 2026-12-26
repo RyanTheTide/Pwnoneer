@@ -14,6 +14,11 @@ PROFILES = {
         "ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
         "member": "AVH19/BOOT/PJ190BOT.PRG",
     },
+    "avh19-z9250-1.07": {
+        "zip_sha256": "a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7",
+        "ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+        "member": "Firmware update for AVH-Z9250BT Ver1.07/Firmware/AVH19/BOOT/PJ190BOT.PRG",
+    },
     "avic20-z930-1.06": {
         "zip_sha256": "e21213eb534f54038b282ba41c836c6dd05f1de7086a8e85a054e9900d45da78",
         "ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",

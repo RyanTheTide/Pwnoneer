@@ -125,11 +125,22 @@ treated as a guest audio-path failure to investigate, not a receiver
 vulnerability or a proved cause of the missing listener. The next gate
 remains the stock iAP2 connection event and its callback delivery.
 
+Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
+has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,
+and stores its `AVH19/` folder under a model-specific prefix. After normalizing
+that prefix, **all 23 AVH19 members match the Z9200DAB update by SHA-256**.
+The [complete comparison](../evidence/avh19-cross-region.json) and
+[read-only comparator](../experimental/compare_update_members.py) make that
+claim reproducible. The hash-pinned Z9250 boot extractor yields the same
+188,868-byte ramdisk, SHA-256
+`2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356`.
+The exact AVH19 guest result therefore applies to this update package too;
+Z9250 hardware, installed version, recovery and an entry path remain
+unverified.
+
 The [independent AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
-documents this PRG generation and related regional AVH19 models, including
-AVH-W4500NEX and AVH-Z9250BT. Their installed binary identities have not
-been measured here, so only the exact AVH-Z9200DAB 1.07 package has this
-extraction and runtime evidence.
+also lists AVH-W4500NEX in this generation. Its exact firmware bytes have
+not been matched to the tested image, so it remains a lineage candidate.
 
 The separate [AVIC-Z930DAB 1.06 update](avic20-offline.md) has
 byte-identical DIO/AirPlay/IOS manager libraries and its own successful

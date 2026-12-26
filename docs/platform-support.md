@@ -29,8 +29,9 @@ is known, with no suitable package analysis yet.
 | DMH-A5650BT regional `V1.105` | **Catalogued** | [Pioneer AsiaCentre lists this newer download](https://pioneercarentertainment.com/software-and-firmware/); its exact firmware bytes and ARM behavior have not been analyzed. |
 | SPH-PF97BT `PIO_WS05_3.1.16` | **Offline update-derived UID-0 proof; prior wireless entry rejected** | Its [current official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3116.zip) contains the byte-identical AP6650BT 3.1.16 image. Its own [hash-pinned update profile](gemini-update-path.md) passes modeled checks and runs a UID-0 marker in generic ARM/QEMU. No physical PF97 update proof. |
 | [AVH-Z9200DAB](https://www.pioneer.com.au/shop/uncategorized/avh-z9200dab/) `1.07` | **ARM services live** | [Official AVH19 ext4 image](avh19-offline.md) was extracted; stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU, and both `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or UID-0 entry yet. |
+| [AVH-Z9250BT](https://pioneercarentertainment.com/products/avh-z9250bt/) `1.07` | **ARM services live by exact package identity** | Its [official 1.07 package](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip) contains the same 23 AVH19 files by SHA-256 as the tested Z9200DAB update after normalizing the outer ZIP path. [Comparison](../evidence/avh19-cross-region.json). No Z9250 hardware run, iAP2 event, RTSP listener or UID-0 entry. |
 | [AVIC-Z930DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/gps-navigation-receivers/avic-z930dab/) `1.06` | **ARM services live** | [Official AVIC20 ext4 image](avic20-offline.md) was extracted. Stock Android init, `SMARTPHONEPlayer` and `DIOPlayer` ran in restricted ARM/QEMU; both `IOSMgr` and DIO Binder services registered. No iAP2 event, RTSP listener or UID-0 entry yet. |
-| AVH-W4500NEX / AVH-Z9250BT regional AVH19 | **Lineage candidates** | [Independent AVH19 tools](https://github.com/LennartF22/pioneer-firmware) list these models, but their exact installed binaries have not been matched to the tested Z9200DAB image. |
+| AVH-W4500NEX regional AVH19 | **Lineage candidate** | [Independent AVH19 tools](https://github.com/LennartF22/pioneer-firmware) list this model, but its exact firmware bytes have not been matched to the tested Z9200DAB image. |
 | [AVIC-Z630BT](https://pioneer-car.eu/uk/avic-z630bt/avic-z630bt) European `1.06` | **ARM services live by exact package identity** | [Pioneer's European guide](https://pioneer-car.eu/uk/asset/software_and_firmware/FIRMWARE_ID_26970/93b2e36964f8ba654ce7385443ee118bedc3e618/update_instructions) names it for the [35-member AVIC20 update](avic20-offline.md) identical to the tested Australian package. Installed firmware and recovery remain unverified. |
 | [AVIC-Z730DAB](https://pioneer-car.eu/uk/avic-z730dab/avic-z730dab) European `1.06` | **ARM services live by exact package identity** | Same [official European update and member match](avic20-offline.md); installed firmware, iAP2 event and recovery remain unverified. |
 | [AVIC-Z830DAB](https://pioneer-car.eu/uk/avic-z830dab/avic-z830dab) European `1.06` | **ARM services live by exact package identity** | Same [official European update and member match](avic20-offline.md); installed firmware, iAP2 event and recovery remain unverified. |
@@ -59,17 +60,19 @@ separate from exact firmware proof.
 
 ## iDatalink models for the dashboard-data goal
 
-The five Australian models below are all in the matrix above. Pioneer lists
-**Secondary Display Support** through a separately sold iDatalink Maestro
-module in a compatible vehicle:
+The four models in the owner's Pioneer Australia screenshot, plus ZF8550BT,
+are all in the matrix above. Pioneer lists **Secondary Display Support**
+through a separately sold iDatalink Maestro module in a compatible vehicle.
+This is a vehicle-integration feature, independent of Pwnoneer's root/ARM
+support status:
 
-| Model | Firmware group measured here | Pioneer-published Maestro support |
-| --- | --- | --- |
-| [SPH-EVO109DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo109dab/) | `KB122/XNEU` 1.03 | RR or RR2 |
-| [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 3.02 | RR or RR2 |
-| [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 3.02 | RR or RR2 |
-| [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR |
-| [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) | `KB045/XNGS` 2.00 | RR |
+| Model | Firmware group measured here | Pioneer-published Maestro support | CarPlay fields observed on Maestro output |
+| --- | --- | --- | --- |
+| [SPH-EVO109DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo109dab/) | `KB122/XNEU` 1.03 | RR or RR2 | Not yet |
+| [SPH-EVO107DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo107dab/) | `KB081/XNEU` 3.02 | RR or RR2 | Not yet |
+| [SPH-EVO98DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-evo98dab/) | `KB082/XNEU` 3.02 | RR or RR2 | Not yet |
+| [DMH-ZF7650BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-zf7650bt/) | `KB083/XNES` 3.02 | RR | Not yet |
+| [DMH-ZF8550BT](https://www.pioneer.com.au/shop/uncategorized/dmh-zf8550bt/) | `KB045/XNGS` 2.00 | RR | Not yet |
 
 This is useful prior art for the owner's Amarok cluster project. An
 [iDatalink VW owner guide](https://images.idatalink.com/corporate/Content/Manuals/RR-VW/KEN-RR%28SR%29-VW01-DS-EN-OG_20140708.pdf)
@@ -77,6 +80,10 @@ shows audio metadata on a Volkswagen MFD and navigation information with
 some radios. Those documents do **not** establish CarPlay Now Playing or
 Route Guidance delivery from these five models, nor Maestro fitment and
 cluster behavior for the owner's 2018 Amarok.
+The [EVO98/EVO107 operation manual](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB-Operation-Manual.pdf)
+also describes vehicle data arriving **at the receiver** through the Maestro
+adapter. That documented direction must not be mistaken for proof of
+receiver-to-cluster CarPlay metadata or guidance output.
 
 For that goal, the evidence gates are: observe CarPlay metadata in the
 receiver; identify its Maestro output and the fields it sends; verify a

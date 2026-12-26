@@ -31,6 +31,7 @@ PROFILES = {
     },
 }
 PROFILES["avic20-eu-zx30-1.06"] = dict(PROFILES["avic20-z930-1.06"])
+PROFILES["avh19-z9250-1.07"] = dict(PROFILES["avh19-z9200-1.07"])
 MODULES = ("virtio_mmio", "virtio_blk", "crc16", "crc32c_generic",
            "libcrc32c", "mbcache", "jbd2", "ext4", "e1000")
 

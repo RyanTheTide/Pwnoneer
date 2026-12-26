@@ -1,0 +1,177 @@
+{
+  "left_zip_sha256": "da824e57d86763df4ccb15be1c9c60641a0baed3abbc3ef3ed79f3d62f2dfbee",
+  "right_zip_sha256": "a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7",
+  "member_count": 23,
+  "identical_member_count": 23,
+  "all_members_identical": true,
+  "members": [
+    {
+      "name": "BOOT/PJ190BOT.PRG",
+      "bytes": 4758016,
+      "left_sha256": "7a312dfa23ce5fa2e62690947f2002aed12698c4b5d36b79b58d1a985ae98b37",
+      "right_sha256": "7a312dfa23ce5fa2e62690947f2002aed12698c4b5d36b79b58d1a985ae98b37",
+      "identical": true
+    },
+    {
+      "name": "DTV/PJ190DTV.PRG",
+      "bytes": 1582355,
+      "left_sha256": "e2aaccc232dcb3883a9b6f19a325945c07ac92f59d47a1555992d7aacc564e43",
+      "right_sha256": "e2aaccc232dcb3883a9b6f19a325945c07ac92f59d47a1555992d7aacc564e43",
+      "identical": true
+    },
+    {
+      "name": "GPS/PJ190GPS.PRG",
+      "bytes": 392344,
+      "left_sha256": "c775a075299c3bd3a4c25dc135301c332e3d54d42f5779220f06581fc44e3133",
+      "right_sha256": "c775a075299c3bd3a4c25dc135301c332e3d54d42f5779220f06581fc44e3133",
+      "identical": true
+    },
+    {
+      "name": "HIBENDIR.VER",
+      "bytes": 188,
+      "left_sha256": "61be0c2f3b6d898071def206fe17097831bc46f883c1fb44497b7057a0756111",
+      "right_sha256": "61be0c2f3b6d898071def206fe17097831bc46f883c1fb44497b7057a0756111",
+      "identical": true
+    },
+    {
+      "name": "HIBENDIR/HIBENDIR.PRG",
+      "bytes": 75360,
+      "left_sha256": "3b122018d7ae8a8713d219b0303977a0f741fb4c011a1d258ebf905e26bf2a08",
+      "right_sha256": "3b122018d7ae8a8713d219b0303977a0f741fb4c011a1d258ebf905e26bf2a08",
+      "identical": true
+    },
+    {
+      "name": "PJ190BOT.VER",
+      "bytes": 188,
+      "left_sha256": "2eba03299e3c6e59e7299e5e0d4706e9fa86b56548dd79378a063777a1d07ca4",
+      "right_sha256": "2eba03299e3c6e59e7299e5e0d4706e9fa86b56548dd79378a063777a1d07ca4",
+      "identical": true
+    },
+    {
+      "name": "PJ190BTL.VER",
+      "bytes": 188,
+      "left_sha256": "a5cd35b94e45b9a6aca4ccfadd05be782bb8770b0c86f76ed03ad9ec9517f066",
+      "right_sha256": "a5cd35b94e45b9a6aca4ccfadd05be782bb8770b0c86f76ed03ad9ec9517f066",
+      "identical": true
+    },
+    {
+      "name": "PJ190DAT_1.VER",
+      "bytes": 188,
+      "left_sha256": "88815e81f64c3a702b221a0cb85f2aa1ebffb1199384a632ac7ce0d2b89be91b",
+      "right_sha256": "88815e81f64c3a702b221a0cb85f2aa1ebffb1199384a632ac7ce0d2b89be91b",
+      "identical": true
+    },
+    {
+      "name": "PJ190DTV.VER",
+      "bytes": 188,
+      "left_sha256": "2b33167439528d4e93ca778ab287c87bd90141634cad14cfc44b028c62cecbfb",
+      "right_sha256": "2b33167439528d4e93ca778ab287c87bd90141634cad14cfc44b028c62cecbfb",
+      "identical": true
+    },
+    {
+      "name": "PJ190ERY.VER",
+      "bytes": 188,
+      "left_sha256": "d91074e0cd68278903feb8ff8e8dd72fa5e8db7b6c3b31302f11b735db93b25e",
+      "right_sha256": "d91074e0cd68278903feb8ff8e8dd72fa5e8db7b6c3b31302f11b735db93b25e",
+      "identical": true
+    },
+    {
+      "name": "PJ190GPS.VER",
+      "bytes": 188,
+      "left_sha256": "c8cf01c69ed817c8592a764594f13ecc60d8e050703cbcc3972b2d3a2f5f20e2",
+      "right_sha256": "c8cf01c69ed817c8592a764594f13ecc60d8e050703cbcc3972b2d3a2f5f20e2",
+      "identical": true
+    },
+    {
+      "name": "PJ190PLT.VER",
+      "bytes": 188,
+      "left_sha256": "f98380e8929abb14e007eb8a88a5289415fad5d40bb3e539d4de4b9815927836",
+      "right_sha256": "f98380e8929abb14e007eb8a88a5289415fad5d40bb3e539d4de4b9815927836",
+      "identical": true
+    },
+    {
+      "name": "PJ190REC.VER",
+      "bytes": 188,
+      "left_sha256": "2a07b4765f9f23f8c4296878e6d06ff4768789700660a1117749c0cb01c825f3",
+      "right_sha256": "2a07b4765f9f23f8c4296878e6d06ff4768789700660a1117749c0cb01c825f3",
+      "identical": true
+    },
+    {
+      "name": "PJ190UPI.VER",
+      "bytes": 188,
+      "left_sha256": "51514a5f05cff4781fe1ec374bbd8e6db104fb2db87bb985987c4a1ffb2d9f4e",
+      "right_sha256": "51514a5f05cff4781fe1ec374bbd8e6db104fb2db87bb985987c4a1ffb2d9f4e",
+      "identical": true
+    },
+    {
+      "name": "PJ190WWR.VER",
+      "bytes": 188,
+      "left_sha256": "0b70f75e9e2b6b7c8b7ec2dd8fafa5068dd23bced18b337b94f5c9f6518cfa8c",
+      "right_sha256": "0b70f75e9e2b6b7c8b7ec2dd8fafa5068dd23bced18b337b94f5c9f6518cfa8c",
+      "identical": true
+    },
+    {
+      "name": "PLATFORM/PJ190PLT.PRG",
+      "bytes": 374902616,
+      "left_sha256": "d9b62a7fa83077bc03501eb7025715fdd45852da409091b2f1eee99e6fdf28ad",
+      "right_sha256": "d9b62a7fa83077bc03501eb7025715fdd45852da409091b2f1eee99e6fdf28ad",
+      "identical": true
+    },
+    {
+      "name": "RECOVERY/PJ190REC.PRG",
+      "bytes": 10922496,
+      "left_sha256": "ec8927783598b9d96c5e25e319e9d0e505b98a26308ee90153a1b82045e75df7",
+      "right_sha256": "ec8927783598b9d96c5e25e319e9d0e505b98a26308ee90153a1b82045e75df7",
+      "identical": true
+    },
+    {
+      "name": "RECOVERYEASY/PJ190ERY.PRG",
+      "bytes": 4129280,
+      "left_sha256": "1cf40bcf2d6a370b4e72f7cdbdb84379e522772d8d442973926973ff8a63c469",
+      "right_sha256": "1cf40bcf2d6a370b4e72f7cdbdb84379e522772d8d442973926973ff8a63c469",
+      "identical": true
+    },
+    {
+      "name": "SNAPSHOT/SNAPSHOT_1.PRG",
+      "bytes": 268304896,
+      "left_sha256": "82191f009e45f6b422425fc6ba28c77ca34948292cbd911b77a2b8e88e196a6f",
+      "right_sha256": "82191f009e45f6b422425fc6ba28c77ca34948292cbd911b77a2b8e88e196a6f",
+      "identical": true
+    },
+    {
+      "name": "SNAPSHOT_1.VER",
+      "bytes": 188,
+      "left_sha256": "103a0cbfebc5b10c718c6e164d69314dfd49b5fd0b57182ec1477387df859a40",
+      "right_sha256": "103a0cbfebc5b10c718c6e164d69314dfd49b5fd0b57182ec1477387df859a40",
+      "identical": true
+    },
+    {
+      "name": "USERAPI/PJ190UPI.PRG",
+      "bytes": 4608,
+      "left_sha256": "010f88d550f6c7f7a770ba302730d640b9f324a129b79c87e0b521116e8c6d5b",
+      "right_sha256": "010f88d550f6c7f7a770ba302730d640b9f324a129b79c87e0b521116e8c6d5b",
+      "identical": true
+    },
+    {
+      "name": "USERDATA/PJ190DAT_1.PRG",
+      "bytes": 4752460,
+      "left_sha256": "960aa0d59307e41f0a5cbdbd53dd3fe3467a8df862389396cf40abb32801ccda",
+      "right_sha256": "960aa0d59307e41f0a5cbdbd53dd3fe3467a8df862389396cf40abb32801ccda",
+      "identical": true
+    },
+    {
+      "name": "WWR/PJ190WWR.PRG",
+      "bytes": 1114704,
+      "left_sha256": "d9f2b240b2ebee60e3ab4689c10f81bb08dd22ededa62e30da83af91c13fbfe0",
+      "right_sha256": "d9f2b240b2ebee60e3ab4689c10f81bb08dd22ededa62e30da83af91c13fbfe0",
+      "identical": true
+    }
+  ],
+  "normalized_anchor": "AVH19/",
+  "left_model": "AVH-Z9200DAB",
+  "right_model": "AVH-Z9250BT",
+  "firmware_version": "1.07",
+  "left_source": "https://www.pioneer.com.au/wp-content/uploads/2024/06/19MY_FW-Update_v1_070100_AVH.zip",
+  "right_source": "https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip",
+  "scope": "Official update ZIP members after AVH19/ prefix; no installed-hardware identity, entry or root proof"
+}

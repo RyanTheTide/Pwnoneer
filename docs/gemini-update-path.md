@@ -102,3 +102,32 @@ update-side write and recovery analysis, plus physical installation
 and rollback proof. Other model packages still need modified-image
 ARM and hardware gates. Shared checksums alone are not permission to
 cross-flash.
+
+## What the exact update scripts write
+
+The [read-only recovery mapper](../experimental/gemini_recovery_map.py)
+checked the exact A5650BT 1.1.00, AP6650BT 3.1.16 and PF97BT 3.1.16
+packages. Each main script names 17 side-2 `nand erase.part` targets and
+has 85 write plus 85 readback commands. There is no literal erase or
+write target named `nvm` or `uboot0a`, and no `setenv ota_uboot12` or
+`saveenv` command in those scripts. The `nvm_48M` text occurs in a
+`part_sizes` layout check, not a write command.
+
+Each **packaged `uboot2`** contains the strings `ota_uboot12`,
+`isp_retry_cnt`, `ISPBOOOT.BIN` and `bootdelaykey`. Those strings give
+concrete code locations to inspect for A/B selection and recovery, but
+they do not establish the behavior of the installed first-stage
+`uboot0a`, which is not in the update package. The independent
+[W3050NEX recovery work](https://github.com/TechIdiots-LLC/W3050NEX-firmware/tree/783b8df57c446191b035fa09d70c416f9eb23dd4)
+measured A/B recovery on its own hardware; that result cannot be
+transferred to these three models without readback and a safe physical
+test. [Exact script and `uboot2` hashes](../evidence/gemini-recovery-map.json).
+
+The mapper also disassembles the packaged ARM `uboot2` image. For each
+of these three exact packages, it found 16 literal pointers to the
+`ota_uboot12` variable name and 17 `ldr r0` references to those
+pointers. The first branch-with-link after each reference targets
+`0xf19308`, a helper that calls `0xf19290` and returns a default when
+the name is absent. That is consistent with **reading** the selector;
+it is not proof there is no other write path, nor proof that the
+installed first-stage uses this packaged `uboot2` code.

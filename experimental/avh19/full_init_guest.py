@@ -127,7 +127,8 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   guest_dio_trace_shim: Path | None = None,
                   wait_audio_policy: bool = False,
                   guest_root_media: bool = False,
-                  guest_rtsp_options: bool = False) -> str:
+                  guest_rtsp_options: bool = False,
+                  guest_aes_boundary_probe: Path | None = None) -> str:
     profile = PROFILES[profile_name]
     if wait_audio_policy and disable_media:
         raise ValueError("audio-policy wait requires the guest media service")
@@ -136,6 +137,12 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
     if guest_rtsp_options and not (guest_ios_status_shim and guest_dio_trace_shim and
                                    guest_root_media):
         raise ValueError("guest RTSP probe requires the measured guest listener inputs")
+    if guest_aes_boundary_probe:
+        if profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07"):
+            raise ValueError("AES boundary probe is pinned to the exact tested AVH19 image")
+        if (guest_ios_status_shim or guest_dio_trace_shim or wait_audio_policy or
+                guest_root_media or guest_rtsp_options):
+            raise ValueError("AES boundary probe must run without lifecycle shims")
     if ((guest_ios_status_shim or guest_dio_trace_shim or guest_root_media) and
             profile_name not in GUEST_LIFECYCLE_PROFILES):
         raise ValueError("guest lifecycle probes are pinned to exact matched binaries")
@@ -227,6 +234,22 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                        "  done\n"
                        "done\n")
             probe = probe.replace(marker, sockets + marker)
+        if guest_aes_boundary_probe:
+            guest = root / "guest"
+            guest.mkdir(exist_ok=True)
+            shutil.copy2(guest_aes_boundary_probe, guest / "guest-aes-boundary-probe.so")
+            source = rc.read_text()
+            marker = "service dio_service  /system/bin/DIOPlayer\n    class main\n"
+            if source.count(marker) != 1:
+                raise ValueError("stock DIOPlayer service layout changed")
+            rc.write_text(source.replace(marker, marker +
+                                         "    setenv LD_PRELOAD /guest/guest-aes-boundary-probe.so\n"))
+            marker = "echo AVH19_FULL_MONITOR\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest AES probe layout changed")
+            probe = probe.replace(marker, "echo GUEST_AES_BOUNDARY_MARKER\n"
+                                  "/bin/busybox cat /data/aes-boundary.log 2>&1\n"
+                                  + marker)
         if wait_audio_policy:
             marker = "LD_LIBRARY_PATH=/system/lib /system/bin/setprop sys.pioneer.source.dio 1\n"
             if probe.count(marker) != 1:
@@ -314,7 +337,8 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         dio_instantiate_trace: bool = False,
         wait_audio_policy: bool = False,
         guest_root_media: bool = False,
-        guest_rtsp_options: bool = False) -> dict:
+        guest_rtsp_options: bool = False,
+        guest_aes_boundary_probe: bool = False) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -445,6 +469,20 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "response_observed": bool(status),
                 "cseq_1_echoed": bool(re.search(r"(?im)^CSeq:\s*1\s*$", section)),
             }
+        if guest_aes_boundary_probe:
+            normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+            marker = "GUEST_AES_BOUNDARY_MARKER\n"
+            section = (normalized.split(marker, 1)[1].split("AVH19_FULL_MONITOR", 1)[0]
+                       if marker in normalized else "")
+            report["guest_aes_boundary"] = {
+                "guest_only": True,
+                "probe_loaded": "aes-probe-loaded\n" in section,
+                "control_16_guard_intact": "aes-control-guard-intact\n" in section,
+                "length_17_first_guard_byte_changed":
+                    "aes-17-first-guard-changed\n" in section,
+                "long_32_guard_changed": "aes-long-guard-changed\n" in section,
+                "network_reachability_proved": False,
+            }
         result.write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -465,6 +503,8 @@ def main() -> None:
                         help="start stock mediaserver as guest root after disabling its auto-start")
     parser.add_argument("--guest-rtsp-options", action="store_true",
                         help="send one harmless RTSP OPTIONS to loopback inside the isolated guest")
+    parser.add_argument("--guest-aes-boundary-probe", type=Path,
+                        help="direct stock AirPlay AES boundary check in the isolated guest only")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
@@ -472,11 +512,12 @@ def main() -> None:
                            args.initrd, args.disable_media, args.profile,
                            args.guest_ios_status_shim, args.guest_dio_trace_shim,
                            args.wait_audio_policy, args.guest_root_media,
-                           args.guest_rtsp_options)
+                           args.guest_rtsp_options, args.guest_aes_boundary_probe)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
                  args.disable_media, args.profile, bool(args.guest_ios_status_shim),
                  bool(args.guest_dio_trace_shim), args.wait_audio_policy,
-                 args.guest_root_media, args.guest_rtsp_options)
+                 args.guest_root_media, args.guest_rtsp_options,
+                 bool(args.guest_aes_boundary_probe))
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

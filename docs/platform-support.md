@@ -69,6 +69,14 @@ its USB transport is a different entry problem.
 The [WS01 sibling note](ws01-siblings.md) keeps hardware-lineage evidence
 separate from exact firmware proof.
 
+The five extractable AVH/AVIC platform images contain an identical stock
+`libairplay.so`. A [direct isolated ARM probe](../evidence/avh19-airplay-aes-boundary-guest.json)
+found that its AES decrypt output crosses a 16-byte guard when given 17
+or 32 bytes. Its SETUP call path forwards the encrypted-key length to
+that function. This is an **entry lead**, not an authenticated network
+trigger, CVE attribution, UID-0 result or installer profile. It does not
+transfer to the encrypted Z/EVO families below.
+
 ## iDatalink models for the dashboard-data goal
 
 The four models in the owner's Pioneer Australia screenshot, plus ZF8550BT,

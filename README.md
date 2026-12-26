@@ -50,6 +50,9 @@ and service-health validation before becoming supported profiles.
   request. No phone session or root proof.
 - [AVH18/AVIC18 RTSP evidence](evidence/avh18-avic18-rtsp-options-guest.json):
   the two older exact ARM images answered the same bounded request.
+- [AirPlay AES boundary lead](evidence/avh19-airplay-aes-boundary-guest.json):
+  one exact stock library crosses a 16-byte output guard in a direct ARM
+  guest call; network reachability and code execution remain unproved.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
   ARM extraction and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVH18 offline bring-up](docs/avh18-offline.md): official Z9150BT 1.08

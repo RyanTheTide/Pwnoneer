@@ -289,3 +289,26 @@ shim, and the shared guest DIO shim. Pass the same audio options and
 loopback request. Their regional package siblings inherit only this
 offline image result by exact update-byte identity. No real phone session,
 entry or hardware result was measured.
+
+## Direct AirPlay AES boundary probe
+
+The [static checker](check_airplay_aes_boundary.py) pins the stock
+`libairplay.so` SHA-256 and verifies the encrypted-key length and stack
+output call sites. Build the separate guest-only probe from that exact
+library:
+
+```sh
+python3 experimental/avh19/check_airplay_aes_boundary.py LIBAIRPLAY_SO
+python3 experimental/avh19/build_guest_aes_boundary_probe.py \
+  --compiler ARM_CROSS_GCC --libc LIBC_SO \
+  --libairplay LIBAIRPLAY_SO --output guest-aes-boundary-probe.so
+```
+
+Run the normal full-init command with the exact `avh19-z9200-1.07` profile,
+adding `--guest-aes-boundary-probe guest-aes-boundary-probe.so`. Do not pass
+the guest lifecycle shims with this direct probe. It calls stock
+`AES_CTR_Init` and `MFiSAP_Decrypt` with a synthetic MFi state and checks
+an output buffer followed by a guard. The [measured result](../../evidence/avh19-airplay-aes-boundary-guest.json)
+shows the guard intact at length 16, its first byte changed at length 17,
+and changed again at length 32. This is a direct library call in QEMU;
+there is no RTSP request, MFi chip or code-execution proof in this run.

@@ -1,0 +1,50 @@
+{
+  "scope": "Exact stock AirPlay library output-length boundary, direct isolated ARM guest call",
+  "offline_only": true,
+  "stock_libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "same_library_in_extracted_images": [
+    "AVH18 AVH-Z9150BT 1.08",
+    "AVIC18 AVIC-Z910DAB/Z710DAB 1.06",
+    "AVH19 AVH-Z9200DAB 1.07",
+    "AVIC19 AVIC-Z920DAB/Z720DAB 1.07",
+    "AVIC20 AVIC-Z930DAB 1.06"
+  ],
+  "static_check": {
+    "tool": "experimental/avh19/check_airplay_aes_boundary.py",
+    "set_up_path": "CFDictionaryGetData length at stack +0x3c is loaded into r2 at 0x77f88; the output pointer is stack +0x50 at 0x77f8a; MFiSAP_Decrypt is called at 0x77f8c. The later clearing loop spans stack +0x50 through +0x60, confirming the local 16-byte region.",
+    "et_16_check": "0x77f7c checks the encryption type value, not the data length.",
+    "decrypt_wrapper": "MFiSAP_Decrypt forwards to AES_CTR_Update at 0x3e50c for accepted MFi states.",
+    "stack_canary": "The handler has a __stack_chk_fail call at 0x78114; exploitability is not established."
+  },
+  "direct_guest_probe": {
+    "profile": "avh19-z9200-1.07",
+    "official_platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+    "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+    "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "guest_initrd_sha256": "f48dbfcbe99edeba0859fce2667cd32c0be8aeb82887a57f0334d5578d86f8c5",
+    "guest_probe_library_sha256": "2b21dc00bee953c4962a6c2adf0cc75c46001014a3c42ee701c4f5b68ea048ab",
+    "guest_probe_source": "experimental/avh19/guest_aes_boundary_probe.c",
+    "guest_probe_builder": "experimental/avh19/build_guest_aes_boundary_probe.py",
+    "setup": "Guest-only synthetic MFi state 4 and zero AES key/IV; 16-byte output followed by a 16-byte guard. Calls stock AES_CTR_Init and stock MFiSAP_Decrypt directly in DIOPlayer, without RTSP or a physical MFi chip.",
+    "control_16_guard_intact": true,
+    "length_17_first_guard_byte_changed": true,
+    "length_32_guard_changed": true,
+    "platform_mounted_readonly": true,
+    "dio_player_alive_at_snapshot": true,
+    "qemu_exit": 0,
+    "timed_out": false
+  },
+  "prior_art": {
+    "apple_advisory": "https://support.apple.com/en-us/122403",
+    "oligo_research": "https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface",
+    "independent_crash_poc": "https://github.com/TheGamingGallifreyan/LiberationPlay-CVE-2025-24132-AirBourne-Crash-POC",
+    "relationship": "The independent PoC describes an oversized encrypted key in SETUP. Apple and Oligo publish the CVE but not enough patch detail here to prove this exact Pioneer build's CVE attribution."
+  },
+  "not_proved": [
+    "network delivery reaches the decrypt call on any listed receiver",
+    "real MFi authentication or CarPlay handshake in QEMU",
+    "the exact CVE-2025-24132 patch delta for this library",
+    "control of return address or code execution",
+    "root access, persistence or physical receiver behavior"
+  ]
+}

@@ -205,6 +205,35 @@ It does **not** prove a real iPhone/iAP2 handshake, an entry vulnerability,
 UID-0 execution, persistence or behavior on a physical receiver. A real
 session and an exact-binary entry test remain open.
 
+## AirPlay encrypted-key length lead
+
+The exact stock `libairplay.so` has a SETUP path where the length returned
+for encrypted-key data is passed to `MFiSAP_Decrypt`, with output pointed
+at a 16-byte stack region. The encryption-type value is checked for `16`,
+but no key-data length check appears before that call. The decrypt wrapper
+forwards the length to `AES_CTR_Update`. A [hash-pinned static
+checker](../experimental/avh19/check_airplay_aes_boundary.py) records the
+instruction sites.
+
+An [isolated ARM guest probe](../evidence/avh19-airplay-aes-boundary-guest.json)
+called those stock crypto functions directly with a synthetic MFi state:
+length `16` left an adjacent guard intact; length `17` changed its first
+byte; length `32` changed the guard. The same `libairplay.so` bytes occur
+in all five extracted AVH18/19 and AVIC18/19/20 images. This proves an
+output-length boundary in that library, without proving that a network
+request can reach it on any of those receivers. The handler includes a
+stack canary, and no code execution was obtained.
+
+[Apple's SDK advisory](https://support.apple.com/en-us/122403) and
+[Oligo's CarPlay research](https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface)
+make CVE-2025-24132 relevant prior art; an [independent crash
+PoC](https://github.com/TheGamingGallifreyan/LiberationPlay-CVE-2025-24132-AirBourne-Crash-POC)
+describes the same oversized-key shape. Those sources do not establish
+the exact patch delta or physical vulnerability of these Pioneer builds.
+The next gate is to reproduce the authenticated SETUP path in an exact
+isolated guest with its MFi dependency modeled, then test a bounded
+network input and compare it with the direct primitive.
+
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,
 and stores its `AVH19/` folder under a model-specific prefix. After normalizing

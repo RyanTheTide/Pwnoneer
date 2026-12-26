@@ -284,3 +284,13 @@ then each image ran with its own stock ramdisk and platform. Both stock
 request under the same explicit guest-only conditions. All five extracted
 AVH/AVIC images now have this bounded protocol result; none has a real
 phone handshake or a model-specific root entry proof.
+
+Public [AirBorne CarPlay research](https://www.oligo.security/blog/pwn-my-ride-exploring-the-carplay-attack-surface)
+led us to a different candidate in the identical stock AirPlay library.
+The exact SETUP code forwards an encrypted-key length to an AES decrypt
+routine with a 16-byte stack output. A [direct AVH19 ARM guest
+probe](../evidence/avh19-airplay-aes-boundary-guest.json) kept an adjacent
+guard intact at length 16 and changed it at 17 and 32. This establishes
+a concrete output-boundary primitive under synthetic MFi state, not a
+network trigger or a working root path. The handler has a stack canary;
+its authenticated SETUP reachability still needs independent proof.

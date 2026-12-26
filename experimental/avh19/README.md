@@ -85,8 +85,9 @@ Do not place that ZIP or extracted vendor files in this repository.
    Those options stay offline and read-only.
 
 The separate [Pioneer AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)
-documents the AVH19 package layout and regional siblings. Pwnoneer's
-guest result is pinned only to the official AVH-Z9200DAB 1.07 package.
+documents this PRG package generation. Pwnoneer's AVH19 guest run is pinned
+to the official AVH-Z9200DAB 1.07 package; all 23 AVH19 members in the
+official AVH-Z9250BT 1.07 package match it by SHA-256.
 
 ## Full Android-init variant
 
@@ -120,6 +121,10 @@ stock init and platform hashes.
 The European four-model AVIC-Zx30 package uses
 `--profile avic20-eu-zx30-1.06`; its 35 ZIP members are byte-identical
 to the Australian AVIC20 package by SHA-256. Camper variants are excluded.
+For the distinct [AVH-Z9150BT 1.08 AVH18 image](../../docs/avh18-offline.md),
+use `--profile avh18-z9150-1.08` on both commands and
+`--member AVH18/PLATFORM/PJ180PLT.PRG` on the sparse extractor. That
+exact profile has its own successful full-init ARM service run.
 
 `--disable-media` is an optional guest diagnostic. The stock init binary
 is left intact; its guest scripts are adapted for QEMU's block devices

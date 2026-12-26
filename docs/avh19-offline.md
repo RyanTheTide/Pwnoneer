@@ -147,3 +147,9 @@ byte-identical DIO/AirPlay/IOS manager libraries and its own successful
 stock-init ARM service run. Its boot ramdisk and `SMARTPHONEPlayer`
 differ, so the AVIC result is recorded as an exact profile rather than
 assumed from AVH19 lineage.
+
+The earlier [AVH-Z9150BT 1.08 AVH18 update](avh18-offline.md) has a
+distinct platform and boot ramdisk. Its `DIOPlayer`, `SMARTPHONEPlayer`
+and `libairplay.so` match AVH19, while `libdioserver.so` and
+`libiosmgr.so` differ. It has its own successful stock-init ARM service
+run and remains a separate exact profile.

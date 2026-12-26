@@ -1,0 +1,62 @@
+# AVH-Z9150BT 1.08: extracted ARM services
+
+Pioneer Australia's [AVH-Z9150BT 1.08 update](https://www.pioneer.com.au/wp-content/uploads/2024/06/18MY_FW-Update_v1_080100_AVH.zip)
+is an `AVH18` PRG package, ZIP SHA-256
+`082d3bac28b3f9b590f1409a780027ffede1c90f116011d20d4d1441142632ff`.
+Its ZIP CRC check passed. The [official update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVH-Z9150BT-Firmware-Update-Instruction.pdf)
+identify AVH-Z9150BT `1.08` and the `AVH18` folder. No vendor firmware is
+included in this repository.
+
+## Exact firmware
+
+`AVH18/PLATFORM/PJ180PLT.PRG` is 374,841,148 bytes and contains a
+512-byte Pioneer header followed by an Android sparse image. The
+[read-only extractor](../experimental/avh19/extract_sparse_prg.py) produced
+a 1,073,737,728-byte ext4 image, SHA-256
+`d181865325de186933cacfae90baf5e4303ffdd8bc3c2e36b8e9e49c4fa5334d`.
+Its stock `build.prop` reports Android 4.2.2, ARMv7, i.MX6 and
+`WL_v1.080100`. The stock boot ramdisk has SHA-256
+`646d4a7b84935600ab3d3c57a6701294a6e8877b82d5ab0b72a61c4ae5400ac0`;
+its `init` binary matches the tested AVH19 stock init by SHA-256.
+
+`DIOPlayer`, `SMARTPHONEPlayer` and `libairplay.so` match the AVH19 1.07
+files byte for byte. `libdioserver.so` and `libiosmgr.so` do **not** match;
+they have the same exported symbol-name sets as the AVH19 libraries but
+distinct internal bytes. The [component and guest hashes](../evidence/avh18-z9150-offline.json)
+pin this exact result. It is a separate profile, not an AVH19 alias.
+
+## ARM/QEMU result
+
+The [full-init guest](../experimental/avh19/full_init_guest.py) used the
+unchanged stock `init` binary and a guest-only wrapper. It mounted the
+official platform image read-only, with disposable data partitions and
+restricted QEMU user networking. Its guest kernel, BusyBox and Binder
+module have the same hashes as the [AVH19 setup](../experimental/avh19/README.md).
+The run exited normally and reached its monitor. `DataManager`,
+`SettingServer`, `mediaserver`, `SMARTPHONEPlayer` and `DIOPlayer` were
+alive. Binder checks found both `IOSMgr` and `DIOPlayer`. `SMP_DeviceService`
+was absent, and no RTSP port 7000 listener appeared. The only recorded
+tombstones were from `surfaceflinger` in this display-less guest.
+
+This proves stock AVH-Z9150BT 1.08 ARM service startup under the isolated
+guest conditions. It does **not** prove an iAP2 phone event, a completed
+CarPlay session, a vulnerability, UID-0 entry, persistence, or physical
+receiver compatibility. The next gate is delivering a valid iAP2 connection
+event to the stock service and observing its listener before testing an
+entry path.
+
+Reproduce with the exact official ZIP and the ARM kernel/module setup in
+the [AVH19 recipe](../experimental/avh19/README.md):
+
+```sh
+python3 experimental/avh19/extract_sparse_prg.py UPDATE.zip platform.img \
+  --member AVH18/PLATFORM/PJ180PLT.PRG
+python3 experimental/avh19/extract_boot_ramdisk.py UPDATE.zip ramdisk.gz \
+  --profile avh18-z9150-1.08
+python3 experimental/avh19/full_init_guest.py \
+  --profile avh18-z9150-1.08 --ramdisk ramdisk.gz \
+  --busybox BUSYBOX_ARM_STATIC --modules MATCHING_ARM_MODULES_KERNEL_DIR \
+  --binder binder-ipc7/binder_linux.ko --kernel ARM_KERNEL \
+  --platform platform.img --initrd avh18-full.cpio.gz \
+  --log avh18-full.log --result avh18-full.json
+```

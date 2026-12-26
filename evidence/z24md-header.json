@@ -1,0 +1,30 @@
+{
+  "format": "24MD / PROGRAM.DAT",
+  "version": "3.02",
+  "program_bytes": 225039152,
+  "shared_payload_sha256_from_512": "13a24fc3d3bb4e470b574a490e4bc9a9c717849c56b7717a1563f29aaf83811a",
+  "models": [
+    {
+      "model": "DMH-ZF7650BT/XNES",
+      "family": "KB083/XNES",
+      "official_zip_sha256": "61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50",
+      "header_sha256_0_100": "1959541262a886d0b70d636dd601321f818fb687e28c2563bd67abf7581d4d6f",
+      "block_sha256_100_200": "78e239eb177001afa05a7acf8536b39bc584dbc8087a31597640d05b31559c09"
+    },
+    {
+      "model": "SPH-EVO98DAB/XNEU",
+      "family": "KB082/XNEU",
+      "official_zip_sha256": "33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a",
+      "header_sha256_0_100": "b1c1152b3453aab46673cf7840163db16936c3844e2a59e8847fea0578b2dfde",
+      "block_sha256_100_200": "bf938b3f67a39a5adb2e358bd6bf8e71bf1d1c636223dec2c2f0faaa8516d659"
+    },
+    {
+      "model": "SPH-EVO107DAB/XNEU",
+      "family": "KB081/XNEU",
+      "official_zip_sha256": "a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96",
+      "header_sha256_0_100": "e7ed5fcb2be9c0c0767ed7eadab08e23542c668719408b67354471273ea57ae7",
+      "block_sha256_100_200": "023ce9503fb23cc6c289ea5175bce9b5fd8a00de6dbf19bb2980b07518907e8e"
+    }
+  ],
+  "program_executable_extracted": false
+}

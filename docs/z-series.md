@@ -101,6 +101,10 @@ byte-identical**, despite their different model headers:
 
 Their `SYSTEM.DAT` payload hashes differ, so only program-level analysis is
 shared at this point. The inner ZIP CRC checks passed.
+The [header/block fingerprints](../evidence/z24md-header.json) are
+reproducible from the three official ZIPs with
+`python3 experimental/fingerprint_update.py <ZIP>...`: the `0x100–0x1ff`
+blocks differ for every model while the program bytes from `0x200` match.
 
 The Latin American ZF7650BT/ZF8750BT/ZF9650BT 3.00 packages have the same
 224,975,456-byte `PROGRAM.DAT` size and identical program bytes after their
@@ -159,6 +163,17 @@ Z packages. [Older AVH/AVIC firmware tools](https://github.com/LennartF22/pionee
 target a different package and hardware generation, so they are reference
 material rather than a Z-series unpacker. The extractable AVH19 branch is
 tracked [separately](avh19-offline.md).
+
+[ZDI's DMH-WT7600NEX hardware analysis](https://www.thezdi.com/blog/2025/1/16/looking-at-the-attack-surfaces-of-the-pioneer-dmh-wt7600nex-ivi)
+found an encrypted update with a `0x100` header, two `0x100` RSA blocks,
+then AES-256-CBC data. The measured 3.02 `24MD` packages here have their
+model header in `0x000–0x0ff`, different model-specific bytes in
+`0x100–0x1ff`, and byte-identical program data from `0x200` across
+ZF7650BT/EVO98DAB/EVO107DAB. Thus the published WT7600NEX **offsets and
+extraction steps cannot simply be applied** to these updates. The
+`0x100–0x1ff` block may contain a signature or wrapped key, but its role
+is unverified. A clean extraction still needs either this family's updater
+implementation or a matched device image.
 
 Pioneer's [multimedia OSS page](https://www.oss-pioneer.com/car/multimedia/files/index.html)
 currently directs requests for corresponding GPL/LGPL source to customer

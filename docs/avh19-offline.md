@@ -46,8 +46,29 @@ module and reproduced the DIOPlayer/`libairplay.so` memory-map result.
 
 This proves that extracted AVH19 ARM CarPlay code **loads in a guest**.
 It does not prove a CarPlay handshake, a vulnerability, UID-0 command
-execution, persistence or hardware compatibility. A full Android service
-stack and receiver-specific activation path remain to be modeled before
+execution, persistence or hardware compatibility.
+
+## Activation gate in the stock ARM service
+
+The [exact-binary call checker](../experimental/avh19/check_activation.py)
+verifies five Thumb call sites in the extracted `libdioserver.so` above.
+Both `DIOManager::onIAP2ConnectStatusChanged` (wired, call at `0x2d968`)
+and `onIAP2WifiConnectStatusChanged` (wireless, `0x2eb62`) call
+`startMdnsAndDio` at `0x2cdac`. That calls `startDIOCertification` at
+`0x23f84`, which can call `DIOAirPlayClient::startAppleDio` at `0x3b8a0`.
+That function calls the imported `dioInit` at `0x21314`. The certification
+function first checks a readiness byte at `0x23faa` and returns early when
+it is zero. `startDIOCertification` also checks its stored AirPlay-client
+pointer before the call. The Wi-Fi callback sets its establishment state
+to `2` before calling `startMdnsAndDio`.
+
+This explains why a guest that merely launches `DIOPlayer` is insufficient
+to expect an RTSP listener. The next guest gate is a stock iAP2 connection
+event with its supporting services and readiness state, followed by an
+observed `dioInit`/listener result. The call checker establishes static
+reachability only; it does not simulate an iPhone or prove the branch ran.
+
+The remaining guest work is to model the iAP2 event and service state before
 an entry test can be interpreted.
 
 The [independent AVH/AVIC firmware project](https://github.com/LennartF22/pioneer-firmware)

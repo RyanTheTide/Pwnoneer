@@ -14,6 +14,17 @@ Do not place that ZIP or extracted vendor files in this repository.
    The tested `platform.img` is 1,073,737,728 bytes, SHA-256
    `c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac`.
 
+   To verify the stock activation path without booting the guest, dump the
+   library read-only and run the exact-binary call checker:
+
+   ```sh
+   debugfs -R 'dump /lib/libdioserver.so libdioserver.so' platform.img
+   python3 experimental/avh19/check_activation.py libdioserver.so
+   ```
+
+   This checks the wired and wireless iAP2 callback calls, readiness gate,
+   and `dioInit` path. It does not establish that the path ran in QEMU.
+
 2. Supply a generic ARM kernel with its matching ARM modules, a static ARM
    BusyBox, and a Binder module built for **IPC protocol 7**. The tested
    kernel was Debian `6.1.0-50-armmp`, SHA-256

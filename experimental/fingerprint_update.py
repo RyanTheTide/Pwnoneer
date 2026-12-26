@@ -38,6 +38,9 @@ def identity(head):
     if len(magic) == 4 and magic[:2].isdigit() and magic[2:] == "MD":
         result["model"] = head[20:52].split(b"\0")[0].decode("ascii", "replace")
         result["family"] = head[53:69].split(b"\0")[0].decode("ascii", "replace")
+        if len(head) == 512:
+            result["header_sha256_0_100"] = hashlib.sha256(head[:256]).hexdigest()
+            result["block_sha256_100_200"] = hashlib.sha256(head[256:512]).hexdigest()
     return result
 
 

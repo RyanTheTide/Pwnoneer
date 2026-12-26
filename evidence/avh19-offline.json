@@ -13,6 +13,15 @@
   "libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
   "libdioserver_sha256": "63dac7240c322f88ca5b281304f3686ca44c6d365775dfdb61c0e6e30507ef06",
   "dioplayer_sha256": "1c4882209fc64984f435dccdec1eaf0b781d9b6a9d39de4c62a86d31d16aafd2",
+  "static_activation_chain": {
+    "wired_iap2_callback_call": "0x2d968 -> 0x2cdac",
+    "wifi_iap2_callback_call": "0x2eb62 -> 0x2cdac",
+    "start_to_certification": "0x2ce5c -> 0x23f84",
+    "certification_to_airplay_client": "0x23ff2 -> 0x3b8a0",
+    "airplay_client_to_dio_init": "0x3baec -> 0x21314",
+    "readiness_zero_early_return": "0x23faa -> 0x24016",
+    "runtime_activation_proved": false
+  },
   "selective_guest": {
     "kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
     "ubuntu_armhf_static_busybox_sha256": "911941f13fd42957875c1bf3d249346b1f08e981df84a2a66c51364149cdf0e0",

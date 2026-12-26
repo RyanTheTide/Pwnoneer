@@ -312,3 +312,28 @@ an output buffer followed by a guard. The [measured result](../../evidence/avh19
 shows the guard intact at length 16, its first byte changed at length 17,
 and changed again at length 32. This is a direct library call in QEMU;
 there is no RTSP request, MFi chip or code-execution proof in this run.
+
+## Normal auth-setup control and MFi gate
+
+The [AVH19 guest control](../../evidence/avh19-auth-setup-mfi-gate-guest.json)
+uses a static ARM socket client to send one normal 33-byte `/auth-setup`
+body, without an oversized key. Build it using an ARM glibc cross compiler
+and matching static sysroot:
+
+```sh
+python3 experimental/avh19/build_guest_rtsp_auth_client.py \
+  --compiler ARM_CROSS_GCC --sysroot ARM_GLIBC_SYSROOT \
+  --output guest-rtsp-auth-client
+```
+
+Build the guest DIO trace shim with `--stub-audio-mute`,
+`--stub-smartphone-setup`, `--seed-bt-address` and `--trace-mfi-open`.
+Use the AVH19 full-init profile, both lifecycle shims, the audio-policy
+wait and guest-root-media options, then add
+`--guest-auth-setup-client guest-rtsp-auth-client`. The stock listener
+returned `403 Forbidden`. The guest trace recorded an attempted open of
+`/dev/i2c-1` after that request and confirmed the device was absent in
+QEMU. The exact MFi code uses this device for signing/certificate access.
+This proves a normal network request reached the hardware dependency;
+the guest did not complete authentication or deliver SETUP to the AES
+boundary.

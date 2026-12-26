@@ -1,0 +1,43 @@
+{
+  "scope": "Normal /auth-setup request to the stock AVH19 AirPlay listener in isolated ARM/QEMU",
+  "offline_only": true,
+  "profile": "avh19-z9200-1.07",
+  "official_platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+  "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+  "stock_libairplay_sha256": "47df6cf02e25e2a9fc2917b1b3105a524c90091f5c8f981f890fc898e560c88e",
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_initrd_sha256": "547e91665356ee1f01512710538199112edd6e9cb187b7e1f31a01a083aa325e",
+  "guest_dio_mfi_trace_sha256": "f3e01ce42bb7c46cdc3f09b4c5595c88f288c7f06fdbbcdd6b93015147800e38",
+  "guest_auth_client_sha256": "b85acfeabf41b785afb80db6c9ed6ad45b8d46af33f4cadf57ee14daa62f567a",
+  "guest_only_support": "Explicit synthetic audio-policy, iAP2-ready, wireless setup and Bluetooth inputs from the measured AVH19 listener recipe; platform mounted read-only; QEMU user networking restrict=on with no host port forwarding.",
+  "request": {
+    "method_and_path": "POST /auth-setup RTSP/1.0",
+    "content_type": "application/octet-stream",
+    "content_length": 33,
+    "body": "0x01 followed by a 32-byte Curve25519 basepoint public value (0x09 then 31 zero bytes)",
+    "body_sent_marker_observed": true,
+    "client_source": "experimental/avh19/guest_rtsp_auth_client.c",
+    "client_builder": "experimental/avh19/build_guest_rtsp_auth_client.py"
+  },
+  "observations": {
+    "stock_dio_owned_port_7000": true,
+    "response_status": "RTSP/1.0 403 Forbidden",
+    "mfi_i2c_open_failed_after_request": true,
+    "mfi_i2c_device_present_in_guest": false,
+    "qemu_exit": 0,
+    "timed_out": false,
+    "stock_dio_alive_at_snapshot": true
+  },
+  "static_path": {
+    "handler_body_gate": "libairplay.so 0x7a096 loads request body length; zero branches to an HTTP 400 response",
+    "mfi_exchange": "0x7a0e4 calls MFiSAP_Exchange with the parsed body and length; a failed exchange retains HTTP 403",
+    "hardware_dependency": "MFiPlatform_CreateSignature and MFiPlatform_CopyCertificate call open for /dev/i2c-1 and then perform I2C operations"
+  },
+  "not_proved": [
+    "a successful MFi authentication response in QEMU",
+    "SETUP request delivery to the AES output boundary",
+    "a network-triggered crash or CVE-2025-24132 attribution",
+    "code execution, root or persistence on any AVH/AVIC receiver",
+    "physical receiver behavior or installed version of a regional sibling"
+  ]
+}

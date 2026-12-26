@@ -294,3 +294,10 @@ guard intact at length 16 and changed it at 17 and 32. This establishes
 a concrete output-boundary primitive under synthetic MFi state, not a
 network trigger or a working root path. The handler has a stack canary;
 its authenticated SETUP reachability still needs independent proof.
+
+The [first normal auth request](../evidence/avh19-auth-setup-mfi-gate-guest.json)
+from a binary-safe client reached the AVH19 stock listener and returned
+`403`. A guest-only open trace showed the exact MFi code trying the
+absent `/dev/i2c-1` device after the request. That establishes the current
+QEMU hardware gate. It does not yet connect network SETUP to the direct
+AES boundary or justify a new installer profile.

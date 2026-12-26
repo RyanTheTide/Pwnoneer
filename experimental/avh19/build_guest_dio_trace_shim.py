@@ -22,7 +22,8 @@ def sha256(path: Path) -> str:
 def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
           output: Path, stub_audio_mute: bool = False,
           stub_smartphone_setup: bool = False,
-          seed_bt_address: bool = False) -> dict:
+          seed_bt_address: bool = False,
+          trace_mfi_open: bool = False) -> dict:
     if output.exists():
         raise FileExistsError(f"refusing to replace {output}")
     for label, path in (("bionic_libc", bionic_libc), ("bionic_libdl", bionic_libdl)):
@@ -36,6 +37,8 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
         sources.append(str(source.with_name("guest_audio_mute_stub.c")))
     if stub_smartphone_setup:
         sources.append(str(source.with_name("guest_setting_get_stub.c")))
+    if trace_mfi_open:
+        sources.append(str(source.with_name("guest_mfi_open_trace.c")))
     command = [str(compiler), "-shared", "-fPIC", "-mfloat-abi=softfp",
                "-fno-stack-protector", "-nostdlib", "-Wl,--hash-style=sysv",
                "-Wl,--allow-shlib-undefined", "-Wl,--no-as-needed",
@@ -65,7 +68,8 @@ def build(compiler: Path, bionic_libc: Path, bionic_libdl: Path,
             "bionic_libdl_sha256": INPUTS["bionic_libdl"], "guest_only": True,
             "audio_mute_stub": stub_audio_mute,
             "smartphone_setup_stub": stub_smartphone_setup,
-            "synthetic_bt_address": seed_bt_address}
+            "synthetic_bt_address": seed_bt_address,
+            "trace_mfi_open": trace_mfi_open}
 
 
 def main() -> None:
@@ -80,10 +84,13 @@ def main() -> None:
                         help="return guest wireless setup type 2 from the stock getter boundary")
     parser.add_argument("--seed-bt-address", action="store_true",
                         help="supply a synthetic Bluetooth address inside guest DIOManager")
+    parser.add_argument("--trace-mfi-open", action="store_true",
+                        help="trace guest attempts to open /dev/i2c-1")
     args = parser.parse_args()
     print(json.dumps(build(args.compiler, args.bionic_libc, args.bionic_libdl,
                            args.output, args.stub_audio_mute,
-                           args.stub_smartphone_setup, args.seed_bt_address), indent=2))
+                           args.stub_smartphone_setup, args.seed_bt_address,
+                           args.trace_mfi_open), indent=2))
 
 
 if __name__ == "__main__":

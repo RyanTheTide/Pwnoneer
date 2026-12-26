@@ -76,6 +76,9 @@ or 32 bytes. Its SETUP call path forwards the encrypted-key length to
 that function. This is an **entry lead**, not an authenticated network
 trigger, CVE attribution, UID-0 result or installer profile. It does not
 transfer to the encrypted Z/EVO families below.
+An [AVH19 auth control](../evidence/avh19-auth-setup-mfi-gate-guest.json)
+reached the MFi I2C open after a normal network request, then received
+`403` because the device was absent in QEMU. It has not reached SETUP.
 
 ## iDatalink models for the dashboard-data goal
 

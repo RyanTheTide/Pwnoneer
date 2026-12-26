@@ -128,7 +128,8 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   wait_audio_policy: bool = False,
                   guest_root_media: bool = False,
                   guest_rtsp_options: bool = False,
-                  guest_aes_boundary_probe: Path | None = None) -> str:
+                  guest_aes_boundary_probe: Path | None = None,
+                  guest_auth_setup_client: Path | None = None) -> str:
     profile = PROFILES[profile_name]
     if wait_audio_policy and disable_media:
         raise ValueError("audio-policy wait requires the guest media service")
@@ -137,11 +138,14 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
     if guest_rtsp_options and not (guest_ios_status_shim and guest_dio_trace_shim and
                                    guest_root_media):
         raise ValueError("guest RTSP probe requires the measured guest listener inputs")
+    if guest_auth_setup_client and not (guest_ios_status_shim and
+                                        guest_dio_trace_shim and guest_root_media):
+        raise ValueError("guest auth-setup control requires the measured listener inputs")
     if guest_aes_boundary_probe:
         if profile_name not in ("avh19-z9200-1.07", "avh19-z9250-1.07"):
             raise ValueError("AES boundary probe is pinned to the exact tested AVH19 image")
         if (guest_ios_status_shim or guest_dio_trace_shim or wait_audio_policy or
-                guest_root_media or guest_rtsp_options):
+                guest_root_media or guest_rtsp_options or guest_auth_setup_client):
             raise ValueError("AES boundary probe must run without lifecycle shims")
     if ((guest_ios_status_shim or guest_dio_trace_shim or guest_root_media) and
             profile_name not in GUEST_LIFECYCLE_PROFILES):
@@ -283,6 +287,27 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                        "/bin/busybox timeout 4 /bin/busybox telnet 127.0.0.1 7000 2>&1\n"
                        "echo GUEST_RTSP_OPTIONS_END\n")
             probe = probe.replace(marker, request + marker)
+        if guest_auth_setup_client:
+            guest = root / "guest"
+            guest.mkdir(exist_ok=True)
+            elf = guest_auth_setup_client.read_bytes()
+            if elf[:5] != b"\x7fELF\x01" or int.from_bytes(elf[18:20], "little") != 40:
+                raise ValueError("guest auth-setup client must be a 32-bit ARM ELF")
+            shutil.copy2(guest_auth_setup_client, guest / "guest-rtsp-auth-client")
+            marker = "echo AVH19_FULL_END\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest auth-setup probe layout changed")
+            request = ("/bin/busybox rm -f /data/mfi-open-trace.log\n"
+                       "echo GUEST_RTSP_AUTH_SETUP_BEGIN\n"
+                       "/bin/busybox timeout 5 /guest/guest-rtsp-auth-client 2>&1\n"
+                       "echo GUEST_RTSP_AUTH_SETUP_END\n"
+                       "echo GUEST_MFI_OPEN_TRACE\n"
+                       "/bin/busybox cat /data/mfi-open-trace.log 2>&1\n"
+                       "echo GUEST_MFI_OPEN_TRACE_END\n"
+                       "echo GUEST_MFI_I2C_CHECK\n"
+                       "/bin/busybox ls -l /dev/i2c-1 2>&1\n"
+                       "echo GUEST_MFI_I2C_CHECK_END\n")
+            probe = probe.replace(marker, request + marker)
         write_executable(root / "avh19_probe.sh", probe)
         if disable_media or guest_root_media:
             rc = root / "init.rc"
@@ -338,7 +363,8 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         wait_audio_policy: bool = False,
         guest_root_media: bool = False,
         guest_rtsp_options: bool = False,
-        guest_aes_boundary_probe: bool = False) -> dict:
+        guest_aes_boundary_probe: bool = False,
+        guest_auth_setup_client: bool = False) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -483,6 +509,33 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
                 "long_32_guard_changed": "aes-long-guard-changed\n" in section,
                 "network_reachability_proved": False,
             }
+        if guest_auth_setup_client:
+            normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+            begin, end = "GUEST_RTSP_AUTH_SETUP_BEGIN\n", "GUEST_RTSP_AUTH_SETUP_END\n"
+            section = (normalized.split(begin, 1)[1].split(end, 1)[0]
+                       if begin in normalized and end in normalized else "")
+            status = re.search(r"RTSP/1\.0\s+(\d{3})[^\n]*", section)
+            device_marker, device_end = "GUEST_MFI_I2C_CHECK\n", "GUEST_MFI_I2C_CHECK_END\n"
+            device_section = (normalized.split(device_marker, 1)[1].split(device_end, 1)[0]
+                              if device_marker in normalized and device_end in normalized
+                              else "")
+            trace_marker, trace_end = "GUEST_MFI_OPEN_TRACE\n", "GUEST_MFI_OPEN_TRACE_END\n"
+            trace_section = (normalized.split(trace_marker, 1)[1].split(trace_end, 1)[0]
+                             if trace_marker in normalized and trace_end in normalized
+                             else "")
+            report["guest_auth_setup_control"] = {
+                "guest_only": True,
+                "probe_completed": bool(section),
+                "status_line": status.group(0) if status else None,
+                "response_observed": bool(status),
+                "request_body_bytes": (33 if "AUTH_CLIENT_SENT_BODY_33\n" in section
+                                       else None),
+                "synthetic_client_key": True,
+                "mfi_i2c_device_present": bool(re.search(r"(?m)^crw\S*.* /dev/i2c-1$",
+                                                      device_section)),
+                "mfi_i2c_open_failed_after_request":
+                    "mfi-i2c-open-failed\n" in trace_section,
+            }
         result.write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -505,6 +558,8 @@ def main() -> None:
                         help="send one harmless RTSP OPTIONS to loopback inside the isolated guest")
     parser.add_argument("--guest-aes-boundary-probe", type=Path,
                         help="direct stock AirPlay AES boundary check in the isolated guest only")
+    parser.add_argument("--guest-auth-setup-client", type=Path,
+                        help="send one normal 33-byte auth-setup request inside the isolated guest")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
@@ -512,12 +567,13 @@ def main() -> None:
                            args.initrd, args.disable_media, args.profile,
                            args.guest_ios_status_shim, args.guest_dio_trace_shim,
                            args.wait_audio_policy, args.guest_root_media,
-                           args.guest_rtsp_options, args.guest_aes_boundary_probe)
+                           args.guest_rtsp_options, args.guest_aes_boundary_probe,
+                           args.guest_auth_setup_client)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
                  args.disable_media, args.profile, bool(args.guest_ios_status_shim),
                  bool(args.guest_dio_trace_shim), args.wait_audio_policy,
                  args.guest_root_media, args.guest_rtsp_options,
-                 bool(args.guest_aes_boundary_probe))
+                 bool(args.guest_aes_boundary_probe), bool(args.guest_auth_setup_client))
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

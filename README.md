@@ -53,6 +53,9 @@ and service-health validation before becoming supported profiles.
 - [AirPlay AES boundary lead](evidence/avh19-airplay-aes-boundary-guest.json):
   one exact stock library crosses a 16-byte output guard in a direct ARM
   guest call; network reachability and code execution remain unproved.
+- [AVH19 MFi auth gate](evidence/avh19-auth-setup-mfi-gate-guest.json): a
+  normal guest-only `/auth-setup` request reaches the missing I2C hardware
+  dependency and receives `403`.
 - [AVH19 offline bring-up](docs/avh19-offline.md): official Z9200DAB
   ARM extraction and stock DIOPlayer RTSP response with synthetic guest inputs.
 - [AVH18 offline bring-up](docs/avh18-offline.md): official Z9150BT 1.08

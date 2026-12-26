@@ -230,9 +230,17 @@ make CVE-2025-24132 relevant prior art; an [independent crash
 PoC](https://github.com/TheGamingGallifreyan/LiberationPlay-CVE-2025-24132-AirBourne-Crash-POC)
 describes the same oversized-key shape. Those sources do not establish
 the exact patch delta or physical vulnerability of these Pioneer builds.
-The next gate is to reproduce the authenticated SETUP path in an exact
-isolated guest with its MFi dependency modeled, then test a bounded
-network input and compare it with the direct primitive.
+
+A [normal 33-byte `/auth-setup` control](../evidence/avh19-auth-setup-mfi-gate-guest.json)
+sent through a binary-safe ARM socket client reached the stock listener
+in the exact AVH19 guest. The receiver returned `403 Forbidden`; a
+guest-only trace recorded a failed open of `/dev/i2c-1` after the request,
+and that device was absent in QEMU. The exact MFi signing/certificate
+functions use this I2C device. This places the current guest gate at MFi
+hardware authentication; it does not establish a successful auth session
+or reach the encrypted-key SETUP path. The next test must model that
+hardware response inside QEMU, then compare a bounded network SETUP input
+with the direct primitive.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,

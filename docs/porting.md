@@ -33,8 +33,8 @@ candidates from being mistaken for physical support.
 | DMH-A4450BT SC01-220516 | [Official AU product](https://www.pioneer.com.au/shop/car/multimedia-receivers/av-receivers/dmh-a4450bt/) says wired CarPlay/no Wi-Fi; [official update](https://www.pioneer.com.au/wp-content/uploads/2022/09/DMH-A4450BT-update-26.09.22.zip) has SC01 header | Extract and hash its CarPlay code, map USB iAP2/NCM and listener, then investigate an exact entry and boot path. |
 | DMH-AP6650BT WS05 3.0.07 | [Offline matrix](ap6650-offline.md): QEMU UID-0 command and stock GOC two-boot marker | Exact physical version/hash, USB stage, NAND backup, YAFFS2 and service-health checks. |
 | DMH-AP6650BT WS05 3.1.00–3.1.16 | Newer plugin; full 3.1.16 guest rejects 17-byte key with 466 | A different entry finding. Older gadget addresses do not bypass the ingress gate. |
-| DMH-Z6350BT / DMH-ZF9350BT | [Pioneer AU update instructions](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Firmware-Update-Instructions-Ver.-3.09.pdf) use `.avh` updates, rather than this project's `CUST_PIO.BIN` Gemini layout | Identify updater/OS, extract exact CarPlay binary, map transport and boot loader. No WS01/02/05 inference. |
-| DMH-ZF7650BT | [Pioneer AU instructions](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT-Firmware-Update-Instruction-Ver.-1.3.pdf) also show `.avh` | Same independent extraction and service gates. |
+| DMH-Z6350BT / DMH-ZF9350BT 3.09 | [Official package comparison](z-series.md): `20MD` model headers differ, but all 283,794,992 bytes after offset 512 are identical | Decode image, extract exact CarPlay binary, map transport and boot loader. No WS01/02/05 inference. |
+| DMH-ZF7650BT 3.02 | [Official package comparison](z-series.md): `.avh` ZIP contains `24MD` program/system images for `KB083/XNES` | Independent extraction, entry and service gates. |
 
 Wired CarPlay can carry IP over USB after iAP2 negotiation, but that does
 not turn an ordinary USB host port into the A5450BT hotspot. The wired

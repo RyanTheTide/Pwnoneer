@@ -1,0 +1,144 @@
+{
+  "scope": "Archived DMH-W3000NEX PIO_WS02_1.0.05 official package in isolated ARM hard-float QEMU guest",
+  "source_index": "https://www.touslesdrivers.com/index.php?v_code=78855&v_langue=en&v_page=23",
+  "source_mirror": "https://fichiers.touslesdrivers.com/78855/DMH-W3000NEX.zip",
+  "archived_pioneer_url_from_mirror_redirect": "https://www.pioneerelectronics.com/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/24UL%20NEX/DMH-W3000NEX.zip",
+  "offline_only": true,
+  "zip_crc_test_passed": true,
+  "official_zip_sha256": "123359a9043064304b977096a26b0ac589acba9174b6526ccb74e189b66255c7",
+  "gemini_bytes": 157132800,
+  "gemini_sha256": "1712787f0d3c117034be521eee1b663fcbcbbf70d451b746e4aa14aee393cafd",
+  "version": "PIO_WS02_1.0.05",
+  "modeled_update_checks": {
+    "companion_salted_md5_match": true,
+    "body_md5_match": true,
+    "partition_count": 17,
+    "partition_md5_matches": 17,
+    "chunk_count": 85,
+    "chunk_literals_matched": 85,
+    "modeled_stock_checks_match": true
+  },
+  "partition_images_sha256": {
+    "rootfs2": "5e2eabe8e6029103c3fe895aacd844e03a21569e93efe2d6d623e2ddebb1728f",
+    "spsdk2": "a4df70e938ba9e042754df2fe2c49dcda69229a9d8c542c39bfdd3e842c1683e",
+    "spapp2": "4354c203b1ccf9e061262953b5fb4ad6e9c31db837b4d5df3ac37d733797a23a"
+  },
+  "stock_components_sha256": {
+    "apple_carplay_server": "ca55ebbb8766d19ee55dc813465ce5ddd664da784478d2eb643b6031c10b2dd8",
+    "libcarplay_plugin": "457bf51635ede5394c26f96dad12559f4db8e09fcdd8fd367941aeb6442d35c7",
+    "libinitial": "463f3392da26e48f526896a0032038b83895b1681cc21ea50d21a46541fb7f58",
+    "gocsdk": "0e51e4a2841424e6bac3729a4b93daea9be1bcc699356d8976a6d005ead76c5e",
+    "libGbtsTask": "c961bac097fd506dda48066f84556254eecbd354de08e4d93b97b6a777631b1f"
+  },
+  "exact_component_match_to_a5650_1007": {
+    "apple_carplay_server": true,
+    "libcarplay_plugin": true,
+    "gocsdk": true,
+    "libGbtsTask": true,
+    "basis": "SHA-256 equality of the extracted stock W3000 1.0.05 components and independently extracted A5650BT 1.0.07 components"
+  },
+  "read_only_component_reproduction": {
+    "script": "experimental/check_ws02_components.py",
+    "script_sha256": "a895f100c731c7e141ec16de0a7c580fa44479c09db1b41457fa670249f0d498",
+    "w3000_result_sha256": "400ab83b37ed8dc1f57b7c741b59a170f726c817af8a17bcef4c0e799f912d61",
+    "a5650_result_sha256": "ea16dff9d091d1b1e72daa23546a5f6ecdb353e937f87b063975f9a958323c11"
+  },
+  "guest": {
+    "stock_only_initrd_sha256": "0f547a1c8a28b0106cb1ec8a51f599f3976880a7b33ad6d265d2807e2f575292",
+    "builder_source_sha256": "01423aa012b7baa0b20ef3bb776d24b759183b69da8290e90b4180580202ceff",
+    "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+    "guest_only_modules_sha256": {
+      "binder_linux.ko": "f4ffc3dd6d769a86160da9838d6491f6efe327c22ffc9f7ba044a826db5b3115",
+      "e1000.ko": "426767257f259dbfcb9eab717881719d64b6c3fd2052118feb79100a667e0c0f"
+    },
+    "binder_module_origin": "Guest-only Linux 6.1.176 32-bit Binder build with BINDER_IPC_32BIT; not a receiver module.",
+    "guest_only_shims_sha256": {
+      "cp_mfi_hf.so": "a410d99b5335965eb9c459a21cb5ab18533041870c2649f059363e40b24ed440",
+      "cp_mmio_hf.so": "01ca14e26419a0161a3fb4816be5a970a50ee30f4993ae7752fd447aa4753065",
+      "cp_start_hf.so": "649bb669d10ea2416ca8f061076d961fac2f99889597cd3519aaa5cd288b4c82"
+    },
+    "client_source_sha256": "7f1633382b2851f114812f9a85b87c5c65ce84d10fbcdbb9f8d0b1ec25af0459",
+    "network": "QEMU user network restrict=on; localhost host forward to guest RTSP port 7000 only",
+    "synthetic_conditions": [
+      "MFi responses",
+      "Sunplus product-check MMIO",
+      "CarPlay client startup"
+    ],
+    "userland_provenance": "Built from this exact W3000 rootfs2, spsdk2 and spapp2 alone; no previous receiver userland files copied into this initrd.",
+    "entry_manifest_validation": {
+      "rootfs_entries_matched_to_stock": 477,
+      "spsdk_entries_matched_to_stock": 1165,
+      "spapp_entries_matched_to_stock": 347,
+      "declared_guest_entries": 25,
+      "unmatched_entries": 0,
+      "data_mismatches": 0
+    },
+    "harness_label_note": "Reused A5650 guest scripts print A5650_* markers even though the loaded rootfs, SDK and app are from W3000 1.0.05."
+  },
+  "controls": {
+    "auth": {
+      "result": {
+        "client_rc": 0,
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136",
+        "client_stderr": "",
+        "listener_ready": true
+      },
+      "serial_log_sha256": "960af872ab9e4811ef891a70a111f253d6adacff6944e79c3e8ce989350eb853"
+    },
+    "setup16": {
+      "result": {
+        "client_rc": 0,
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nSETUP16_STATUS 200 BODY_LEN 77",
+        "client_stderr": "",
+        "listener_ready": true
+      },
+      "serial_log_sha256": "7b8ab9a4a6ff0b95e2d84ed75dabdeda731cef1072332384e0a4a4ebf767a1e1"
+    }
+  },
+  "measured_conclusion": "A guest containing this exact W3000 stock rootfs, SDK and app, plus declared guest-only kernel modules and hardware models, received normal CarPlay auth/SETUP and executed /bin/busybox id as UID 0. Two earlier reference-harness runs also produced the marker.",
+  "not_proved": [
+    "installed W3000 firmware or physical entry",
+    "interactive shell on W3000 hardware",
+    "W3000 NVM persistence or safe recovery",
+    "the same entry on current W3000/W3050 1.1.08",
+    "an installer profile for any W3000 version"
+  ],
+  "supporting_reference_harness_runs": [
+    {
+      "client": {
+        "client_rc": 0,
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nCASE a5650_nonpie GADGET 0x00033aa4 PLAIN_SHA256 6df89a7acb8d85729ec3e8b9099b68ca37e405decca2d8faa52ae974c222289b EKEY_SHA256 188bf15a3a3b375f18a911cfa2a394fdce3b1b9058e43125f1501a01c6c99d15\nSETUP_STATUS 0 BODY_LEN 0",
+        "client_stderr": "",
+        "post_options_error": "ConnectionResetError",
+        "listener_ready": true
+      },
+      "serial_log_sha256": "4c2fc51bb72f3613981eff147c33ff44997a5884965a04f17f5413a8980a8a03",
+      "marker_present": true,
+      "marker_text": "uid=0(root) gid=0(root)"
+    },
+    {
+      "client": {
+        "client_rc": 0,
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nCASE a5650_nonpie GADGET 0x00033aa4 PLAIN_SHA256 6df89a7acb8d85729ec3e8b9099b68ca37e405decca2d8faa52ae974c222289b EKEY_SHA256 6bfaf8965a042d025768340fc4c2946a373f3d0b66e43d0c6849a1d7b0070257\nSETUP_STATUS 0 BODY_LEN 0",
+        "client_stderr": "",
+        "post_options_error": "ConnectionResetError",
+        "listener_ready": true
+      },
+      "serial_log_sha256": "ceacb445a02752a8b9d7d99bac74cd2d7de7d7d9fa498cc5e4f207139c2f054b",
+      "marker_present": true,
+      "marker_text": "uid=0(root) gid=0(root)"
+    }
+  ],
+  "stock_only_uid0_run": {
+    "result": {
+      "client_rc": 0,
+      "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nCASE a5650_nonpie GADGET 0x00033aa4 PLAIN_SHA256 6df89a7acb8d85729ec3e8b9099b68ca37e405decca2d8faa52ae974c222289b EKEY_SHA256 053528b6dc39aa69606895cc2b523f9095a919fe7e3357bb9225e0305cc4b29e\nSETUP_STATUS 0 BODY_LEN 0",
+      "client_stderr": "",
+      "post_options_error": "ConnectionResetError",
+      "listener_ready": true
+    },
+    "serial_log_sha256": "7150cffb120866c6c15743c7e9769d90e6bbb8ffcf44c7249143678ff93046b9",
+    "marker_present": true,
+    "marker_text": "uid=0(root) gid=0(root)"
+  }
+}

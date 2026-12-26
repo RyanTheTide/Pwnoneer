@@ -359,3 +359,17 @@ been compared. Neither complete program yields plaintext ARM code.
 The separate [PxLink app lead](../evidence/pxlink-firmware-lead.json)
 identifies a firmware-distribution path for the newer EVO/ZF models,
 with no API response or executable extraction yet.
+
+## Archived W3000NEX ARM guest
+
+An [archived W3000NEX 1.0.05 ZIP](w3000-1005-offline.md) supplied a
+separate extractable WS02 image. Its stock CarPlay server and plugin
+match the previously tested A5650BT 1.0.07 files exactly, but the
+proof did not stop at the component hashes. We booted the W3000 rootfs,
+SDK and app in the isolated ARM guest, checked normal auth and SETUP,
+then observed a `uid=0(root)` marker from the bounded command test in
+a guest built from W3000 stock userland alone. Two earlier runs with
+reference helpers agreed. [Hash-pinned runs](../evidence/w3000-1005-arm-guest.json). This
+adds offline proof for that archived W3000 build. Pioneer lists
+model-specific current 1.1.08 packages, which remain unchecked here;
+no W3000 hardware or persistence result is implied.

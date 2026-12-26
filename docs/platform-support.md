@@ -18,7 +18,7 @@ package analysis yet.
 | --- | --- | --- |
 | DMH-A5450BT `PIO_WS01_3.0.04` | **Released** | [Owner hardware result](evidence.md), [exact-build installer](a5450-install.md). |
 | DMH-A5650BT `PIO_WS02_1.0.07/1.0.08` | **ARM proof** | [Extracted Gemini userspace and UID-0 guest result](a5650-offline.md). Physical ingress, storage and service checks remain. |
-| [SPH-DA77DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-da77dab/) `PIO_WS02_1.0.08` | **ARM proof by exact firmware identity** | Official `CUST_PIO.BIN` SHA-256 `f1054d250c1dbacdb3942d78beeb14077575823453bb3ba6c01a230ef26c90f8` is byte-identical to A5650BT 1.0.08. No DA77 hardware run. |
+| [SPH-DA77DAB](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/sph-da77dab/) `PIO_WS02_1.0.07/1.0.08` | **ARM proof by exact firmware identity** | Both [official 1.0.07](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-DA77DAB-1.0.07.zip) and [1.0.08](https://www.pioneer.com.au/wp-content/uploads/2024/02/SPH-DA77DAB-1.0.08.zip) images are byte-identical to their A5650BT counterparts. No DA77 hardware run. |
 | DMH-AP6650BT `PIO_WS05_3.0.07` | **ARM proof** | [Extracted Gemini userspace and UID-0 guest result](ap6650-offline.md). Physical ingress, storage and service checks remain. |
 | [SPH-PF97BT](https://pioneer-car.eu/sph-pf97bt/sph-pf97bt) `PIO_WS05_3.0.07` | **ARM proof by exact firmware identity** | Its [official package](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip) contains the byte-identical AP6650BT 3.0.07 image. No PF97 hardware run. |
 | DMH-A5650BT `1.1.00`; DMH-AP6650BT `3.1.00–3.1.16` | **Tested, prior entry rejected** | New plugin accepts the normal key but rejects the earlier oversized-key path in ARM/QEMU. A new entry finding is required. |
@@ -28,6 +28,9 @@ package analysis yet.
 | DMH-ZF7650BT / DMH-ZF8750BT / DMH-ZF9650BT `3.00` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md) across three official Latin American packages. No extracted ARM executable yet. |
 | [SPH-EVO109DAB](https://pioneer-car.eu/sph-evo109dab/sph-evo109dab) `1.03` | **Firmware identified** | [Distinct `KB122/XNEU` `24MD` update](z-series.md) with a 289 MB program. No extracted ARM executable yet. |
 | [DMH-AP8850BT](https://www.pioneer.com.au/shop/car/multimedia-receivers/wireless-receivers/dmh-ap8850bt/) | **Catalogued** | Wireless CarPlay is listed; no exact update package has been analyzed. |
+| [DMH-W3000NEX](https://usa.pioneer/products/dmh-w3000nex) / [DMH-W3050NEX](https://usa.pioneer/collections/apple-car-play/products/dmh-w3050nex) | **Catalogued** | Pioneer lists wireless CarPlay and [WS02 1.1.08 updates](https://usa.pioneer/blogs/tech-tips/new-firmware-updates-releasing-shortly-dmh-w3050nex-dmh-w3000nex-dmh-2000nex). Exact package bytes have not been compared with the ARM guests. |
+| [DMH-SZ500](https://jpn.pioneer/ja/carrozzeria/car_av/displayaudio/dmh-sz500/) | **Catalogued** | Pioneer Japan lists wireless CarPlay and a [WS02 1.1.00 update](https://jpn.pioneer/ja/car/dl/dmh-sz500/). Exact package bytes have not been compared with the ARM guests. |
+| [SPH-OD880](https://pioneer-car.eu/sph-od880/sph-od880) | **Catalogued** | Wireless CarPlay is listed; no official firmware download is listed on its product page yet. |
 
 The wired CarPlay [DMH-A4450BT](porting.md) is tracked separately because
 its USB transport is a different entry problem.

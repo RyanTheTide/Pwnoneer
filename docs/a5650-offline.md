@@ -8,6 +8,13 @@ packages have byte-identical CarPlay server, CarPlay plugin, `gocsdk`, and
 `libGbtsTask.so` files. They use ARM hard-float glibc 2.30; the A5450BT
 uses a different soft-float ABI and different binaries.
 
+Pioneer Australia's [SPH-DA77DAB 1.0.07](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-DA77DAB-1.0.07.zip)
+and [1.0.08](https://www.pioneer.com.au/wp-content/uploads/2024/02/SPH-DA77DAB-1.0.08.zip)
+packages have **byte-identical complete `CUST_PIO.BIN` images** to the
+respective A5650BT versions. The [cross-model hash record](../evidence/cross-model-firmware.json)
+pins both pairs. This transfers the firmware-derived ARM results to those
+exact DA77 images, not physical DA77 install or service behavior.
+
 ## CarPlay gate
 
 The exact public 1.0.07 and 1.0.08 userspaces each passed a benign

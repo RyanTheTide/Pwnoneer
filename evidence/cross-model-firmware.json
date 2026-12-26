@@ -2,6 +2,15 @@
   "comparison": "SHA-256 of the complete CUST_PIO.BIN member from official update ZIPs; matching hashes mean byte-identical firmware images",
   "pairs": [
     {
+      "firmware": "PIO_WS02_1.0.07",
+      "image_sha256": "34db8e006edaffc9caab5a087bbb7bd6aea84f04b57a7f515a5ec5d0b99f4a7e",
+      "packages": [
+        {"model": "DMH-A5650BT", "zip_sha256": "ae3804cac05968cb2cfa7a4c9dba9753eaaef72ce746985b13cb5e7d058df2ed"},
+        {"model": "SPH-DA77DAB", "zip_sha256": "5c4261272c3ea893d48b880a3649b21cc8f43af1d544309c2c348d684150da79"}
+      ],
+      "arm_result": "docs/a5650-offline.md: full guest UID-0 marker"
+    },
+    {
       "firmware": "PIO_WS02_1.0.08",
       "image_sha256": "f1054d250c1dbacdb3942d78beeb14077575823453bb3ba6c01a230ef26c90f8",
       "packages": [

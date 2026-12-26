@@ -226,6 +226,13 @@ lineage lead, not an extracted executable or proof that the Australian
 models use the same board or processor. The exact SoC, storage layout
 and executable architecture remain unverified for those models.
 
+The [WT6000NEX operation manual](https://images.salsify.com/images/cj3nytk4ughhr5mxy7wg/OPM_DMHWT6000NEXUC_EN_A.pdf)
+and [EVO107DAB operation manual](https://device.report/m/d9b71e3020e2786b32252246e9f80a49d6fc31af90504b66ebf89b7f8b3a3b9b)
+both acknowledge use of T-Kernel 2.0 source code. This is an OS-component
+lead, not proof that the main 64-bit processor boots T-Kernel: the manuals
+do not map that code to a processor, partition or process. An ARM guest
+for this family still needs a real executable image and its runtime context.
+
 A [Pioneer service-parts excerpt](https://www.pacparts.com/images/reference/950/DMHWT6000NEX.pdf)
 names WT6000NEX/XNUC, EVO107DAB/XNEU and ZF7650BT/XNES in one
 exploded-view set (printed pages 30–36). It lists model-specific media
@@ -298,6 +305,10 @@ lists EVO109DAB/EVO107DAB/EVO98DAB/ZF7650BT among its supported
 receivers and contains a distinct firmware-distribution API path. That
 is a lead for discovering the current `24MD` updates; no API response
 or decrypted bytes were obtained from it.
+The public `firmware.pofmobilethings.com/24midda/version/SummaryInfo.json`
+path returned S3 `AccessDenied` on 2026-12-26 when checked alongside the
+working `20AVH` and `23MID-DA` indexes. That path is not a verified `24MD` index; PxLink's
+own distribution API remains the relevant delivery lead.
 
 These read-only commands repeat the two family checks from a local
 Australian update. The first pair downloads only the first 8 MiB of each

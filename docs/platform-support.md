@@ -126,6 +126,14 @@ the hardware-lineage lead for those two models without proving identical
 boards, the Maestro output, or an installer path. EVO98DAB and EVO109DAB
 are not named in that service excerpt.
 
+Pioneer's [EVO107DAB-UNI](https://pioneer-car.eu/sph-evo107dab)
+and [EVO109DAB-UNI](https://pioneer-car.eu/sph-EVO109dab) descriptions
+say their Luminous Bars respond to route guidance from compatible
+CarPlay navigation apps; both name Apple Maps. That is product-level
+evidence that guidance reaches a receiver feature in those variants.
+It is not an observed iDatalink message or proof of guidance reaching
+the vehicle cluster.
+
 Pioneer's [PxLink app listing](https://play.google.com/store/apps/details?id=jp.pioneer.pxlink.prod)
 also names all four pictured models and advertises firmware updates. A
 [static app check](../evidence/pxlink-firmware-lead.json) found its firmware

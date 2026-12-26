@@ -66,7 +66,7 @@ This is useful prior art for the owner's Amarok cluster project. An
 [iDatalink VW owner guide](https://images.idatalink.com/corporate/Content/Manuals/RR-VW/KEN-RR%28SR%29-VW01-DS-EN-OG_20140708.pdf)
 shows audio metadata on a Volkswagen MFD and navigation information with
 some radios. Those documents do **not** establish CarPlay Now Playing or
-Route Guidance delivery from these four models, nor Maestro fitment and
+Route Guidance delivery from these five models, nor Maestro fitment and
 cluster behavior for the owner's 2018 Amarok.
 
 For that goal, the evidence gates are: observe CarPlay metadata in the

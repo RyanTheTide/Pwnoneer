@@ -337,3 +337,25 @@ also changed the stock canary and reached `__stack_chk_fail`. AVIC18
 and AVIC20 had a replacement DIO PID at the immediate check; AVH18
 and AVIC19 had none then. Real MFi authentication, code execution,
 root and physical results remain open.
+
+## Cross-region MD update families
+
+The [CarAVAssist 2.0.2 app and live OTA indexes](../evidence/ota-20md-23md-families.json)
+gave us a better model map for the newer encrypted packages. The app's
+model asset links nine `KM`/`KB045` platform codes to receiver names;
+its inspected download path retrieves split files and sends them to the
+receiver. The current `20AVH` index contains 20 delivery variants at
+3.09, and `23MID-DA` contains seven at 2.00. A read-only checker found
+that every variant's first 8 MiB matches the relevant Australian
+program payload after the model blocks; later chunk CRC lists also
+agree within each family.
+
+We then reconstructed two complete OTA programs from the published
+chunks. North American WT7600NEX 3.09 matches Australian Z6350BT 3.09
+at every byte from `0x200` to EOF. North American WT3800NEX 2.00
+likewise matches Australian ZF8550BT 2.00. The other 25 deliveries
+remain prefix and manifest matches; their full program bytes have not
+been compared. Neither complete program yields plaintext ARM code.
+The separate [PxLink app lead](../evidence/pxlink-firmware-lead.json)
+identifies a firmware-distribution path for the newer EVO/ZF models,
+with no API response or executable extraction yet.

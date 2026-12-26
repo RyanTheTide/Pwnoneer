@@ -1,0 +1,38 @@
+{
+  "scope": "Static firmware-service lead from PxLink Android 1.0.15, without contacting its service API",
+  "offline_only": true,
+  "store_listing": "https://play.google.com/store/apps/details?id=jp.pioneer.pxlink.prod",
+  "mirror_listing": "https://apkpure.net/pxlink/jp.pioneer.pxlink.prod",
+  "xapk_sha256": "c8d5e9970a8f085685cb8ec3039c3466eeb5838375ec9dc126ea6b7020590e0e",
+  "base_apk_sha256": "c28ced1c8472769abecf5a58ee2c603b823570a5062067f1b091c6b07b4f9558",
+  "arm64_split_apk_sha256": "9a96948681c4854cd786b89426e26892399608e41a7a21d45691d173db2d33f0",
+  "flutter_libapp_sha256": "415b8a454195575551edd6b2d7861944a403e2491d0facdb99a85bae3de9b10b",
+  "base_config_sha256": "700d25a2f4146c589f217779da7cbe9f4b6a50e6caba1ab11be495dade409582",
+  "measured_strings": {
+    "service_host": "https://app.pxlink.pgs.pioneer",
+    "firmware_distribution_path": "/fw/v1/fw-distributions/find",
+    "firmware_status_path": "/fw/v1/fw-update-status"
+  },
+  "listed_pioneer_receivers": [
+    "DMH-WT8000NEX",
+    "DMH-WT6000NEX",
+    "DMH-WT5000NEX",
+    "SPH-EVO109DAB",
+    "SPH-EVO107DAB",
+    "SPH-EVO98DAB",
+    "SPH-DA97DAB",
+    "DMH-ZF9650BT",
+    "DMH-ZF8750BT",
+    "DMH-ZF7650BT",
+    "DMH-SF1000",
+    "DMH-SF900",
+    "DMH-SF600"
+  ],
+  "interpretation": "Pioneer's app listing explicitly covers the four iDatalink receivers in the owner's screenshot. The measured Flutter application contains a firmware-distribution API path, making PxLink a distinct update-discovery lead for the newer lineup. Static strings alone do not show the request schema, response, update bytes, decryption, or receiver behavior.",
+  "not_proved": [
+    "public or unauthenticated access to the PxLink service",
+    "an extracted 24MD ARM program or updater key",
+    "a CarPlay entry path, root access, or installer support on these receivers",
+    "CarPlay metadata or route guidance leaving a receiver through Maestro"
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "scope": "CarAVAssist 2.0.2 platform map, live Pioneer OTA manifests, first-chunk family checks and two complete cross-region program comparisons",
+  "offline_analysis_only": true,
+  "retrieved_utc": "2026-12-26T18:50:14Z",
+  "app": {
+    "source": "https://apkpure.net/id/caravassist/jp.pioneer.mbg.avh.caravassist/download/2.0.2",
+    "crosscheck": "https://www.apkmirror.com/apk/pioneer-corporation/caravassist/caravassist-2-0-2-release/caravassist-2-0-2-android-apk-download/",
+    "version": "2.0.2 (21)",
+    "apk_sha256": "cf9d630a0666b74328236b4930322cdf8be5c05440f3033cafd43c389b6e26b4",
+    "developer_certificate_sha256": "a377dbe4f7a3367a6897e0401cd7b9fd047f89e924c1ffe02ed6b4461294976b",
+    "dex_sha256": "ac1e8db5071158b616bad117cb1119556dac42a9ac7db0b9ceef2b2eef603bfc",
+    "model_asset_sha256": "223ae5bdfcaa37722f9970a48824d989ea74fb494e4e0b0b3be77800a4a1b365",
+    "model_asset_platforms": {
+      "KM830": [
+        "DMH-WC6600NEX",
+        "DMH-ZS9380TV",
+        "SPH-EVO93DAB"
+      ],
+      "KM831": [
+        "DMH-ZS9350BT"
+      ],
+      "KM836": [
+        "DMH-W4660NEX",
+        "DMH-Z6380TV"
+      ],
+      "KM975": [
+        "DMH-WC5700NEX",
+        "SPH-EVO64DAB"
+      ],
+      "KM837": [
+        "DMH-SZ700",
+        "DMH-W4600NEX",
+        "DMH-Z6350BT"
+      ],
+      "KM950": [
+        "DMH-WT7600NEX/DMH-WT76NEX",
+        "DMH-ZF9380TV"
+      ],
+      "KM951": [
+        "DMH-SF700",
+        "DMH-ZF9350BT"
+      ],
+      "KM955": [
+        "DMH-WT8600NEX/DMH-WT86NEX"
+      ],
+      "KB045": [
+        "DMH-SF500",
+        "DMH-WT3800NEX/DMH-WT38NEX",
+        "DMH-ZF8550BT",
+        "DMH-ZF8550TV",
+        "SPH-EVO950DAB"
+      ]
+    },
+    "inspected_code_path": "HttpDownload.getFirmwareVersionFromServer fetches SummaryInfo; getSplitFirmwareModelsByJSON reads split configuration; downloadFiles writes split chunks; UnitConnectionService invokes UnitApiDataUploadTask; HttpConnectorUnit.connectForUpload reads local split bytes and writes them to the receiver HTTP output as application/zip. No decrypt operation was found in these inspected methods; other app and receiver code were not excluded."
+  },
+  "live_index_snapshots": [
+    {
+      "family": "20MD",
+      "url": "https://firmware.pofmobilethings.com/version/SummaryInfo.json",
+      "sha256": "4bae283f470e8f31477d2bd2479fab67045735d28b54e4a05e325fdbe1f6357b",
+      "model_info_entries": 20,
+      "version_values": [
+        "3.090300"
+      ],
+      "first_8m_payload_matches_reference": 20,
+      "distinct_later_crc_lists": 1
+    },
+    {
+      "family": "23MD",
+      "url": "https://firmware.pofmobilethings.com/23midda/version/SummaryInfo.json",
+      "sha256": "54bacf1182665abbf9aacaa4892404aa7807747e484f9f48d3ed6d31dc7d56f6",
+      "model_info_entries": 7,
+      "version_values": [
+        "2.000000"
+      ],
+      "first_8m_payload_matches_reference": 7,
+      "distinct_later_crc_lists": 1
+    }
+  ],
+  "complete_program_comparisons": [
+    {
+      "family": "20MD",
+      "ota_model": "DMH-WT7600NEX",
+      "ota_version": "3.09",
+      "ota_program_sha256": "d14a802d8923446df46d2b6968a27246f030c0230c26d12364a66bc7533887e7",
+      "ota_program_bytes": 283795504,
+      "ota_manifest_sha256": "a8bebcc00e215c07bcb65503da71e35b7dbd81af72cdf007000b856ab2b142f9",
+      "reference_model": "DMH-Z6350BT",
+      "reference_version": "3.09",
+      "reference_program_sha256": "bad83f0fe5389c882db99f44393572ce8ff0173832d987cd4d0e737f714f9353",
+      "reference_zip_sha256": "2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a",
+      "shared_bytes_from_0x200_sha256": "d02d247b8347010d04d2d08626b7d5104aea4deaeddf92b544d740d73ed3fd17",
+      "every_byte_from_0x200_matches": true,
+      "chunk_count": 34
+    },
+    {
+      "family": "23MD",
+      "ota_model": "DMH-WT3800NEX",
+      "ota_version": "2.00",
+      "ota_program_sha256": "85794c586c103ef6bae4b50e18fff75ac8c73f8dff3a9a9f20310d43b8f2c976",
+      "ota_program_bytes": 262416832,
+      "ota_manifest_sha256": "c7ad58266e859d2aa623ca1008719c654abd8f9978f91f6983399ea996103e54",
+      "reference_model": "DMH-ZF8550BT",
+      "reference_version": "2.00",
+      "reference_program_sha256": "a1dd53d3857a11bc1aeffe19b0b97b391ad44cc1569719f3771d728577e85741",
+      "reference_zip_sha256": "2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8",
+      "shared_bytes_from_0x200_sha256": "12e9707f09a440829d91257e58702c05ff4722915099c879230071574cdf8e40",
+      "every_byte_from_0x200_matches": true,
+      "chunk_count": 32
+    }
+  ],
+  "first_chunk_and_manifest_checks": [
+    {
+      "family": "20MD",
+      "target": "&KM830",
+      "shipment": "BR",
+      "version": "3.090300",
+      "program_name": "DMH-ZS9380TV.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM830/BR/03090300/a/DMH-ZS9380TV.avh.CNF.json",
+      "manifest_sha256": "ec56cc37a350f6715be1ce7af721b00a5987f263452970fcf5a8ae21a29a5deb",
+      "first_chunk_sha256": "c511f7909bf377c4e9e2c3a6513c70ef3bfe281e93afbf7a6ad3b66ea6feb9d4",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM830",
+      "shipment": "EW5",
+      "version": "3.090300",
+      "program_name": "SPH-EVO93DAB.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM830/EW5/03090300/a/SPH-EVO93DAB.avh.CNF.json",
+      "manifest_sha256": "86647d5f46caebc9e959c41f4d5fe7b09e3a03b33a1b511c5e7a6bcfad06c107",
+      "first_chunk_sha256": "7ec3567296c2e61fb7ee3c05636cbe73a0f25748a852a1dca1e7dc82724f7062",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM830",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WC6600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM830/UC/03090300/a/DMH-WC6600NEX.avh.CNF.json",
+      "manifest_sha256": "0517c83fab2e12d1ae126e7054349a339e081710e16858d507edee39d01de540",
+      "first_chunk_sha256": "c30b2f6b65ec6548fe27f1721e41f10041444183227a8c69a9b446201379aba2",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM831",
+      "shipment": "CS",
+      "version": "3.090300",
+      "program_name": "DMH-ZS9350BT_CS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM831/CS/03090300/a/DMH-ZS9350BT_CS.avh.CNF.json",
+      "manifest_sha256": "946fd2fdb763979ac08277a2ec0836ee2bdc62757a7150d8c8006957504632b2",
+      "first_chunk_sha256": "f9dcb1415ec59cca948e99c13ed04d6a22fd8b08e3f06e504374358d28338117",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM831",
+      "shipment": "GS",
+      "version": "3.090300",
+      "program_name": "DMH-ZS9350BT_GS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM831/GS/03090300/a/DMH-ZS9350BT_GS.avh.CNF.json",
+      "manifest_sha256": "4e7f3a885d88e131223d90997aa34e022c6f23ee6a355e91a372f5cf231472e9",
+      "first_chunk_sha256": "c0da2d3bad858fcc176a1505326268e6751f0952d101a784f64b7a7ac4d45709",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM836",
+      "shipment": "BR",
+      "version": "3.090300",
+      "program_name": "DMH-Z6380TV.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM836/BR/03090300/a/DMH-Z6380TV.avh.CNF.json",
+      "manifest_sha256": "59eeeb81c22dbd7340e4318e1e6415d94d2afb4e128ea03784f01f2cdcad8663",
+      "first_chunk_sha256": "170f00107e8b8b229cbb6516020bcd82c1d8335adc98fd268607c74318d04917",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM836",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-W4660NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM836/UC/03090300/a/DMH-W4660NEX.avh.CNF.json",
+      "manifest_sha256": "81302f68a67e0f3225d8f68d8664f67d0ac421a660bcee681fd52931d6ff617b",
+      "first_chunk_sha256": "8151dd61de37b8b00a4c89b71761caa8b86ed83f37b9fcd1430d1c017193e33e",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM837",
+      "shipment": "CS",
+      "version": "3.090300",
+      "program_name": "DMH-Z6350BT_CS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM837/CS/03090300/a/DMH-Z6350BT_CS.avh.CNF.json",
+      "manifest_sha256": "2647b2d4b65d54878fbe67ef8f32979bad8ec2201094ea816b08264febea1ec5",
+      "first_chunk_sha256": "a7e1ff6d6c90e1be70077f53618014d53c13dd8a326a9e851879436088775b4a",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM837",
+      "shipment": "GS",
+      "version": "3.090300",
+      "program_name": "DMH-Z6350BT_GS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM837/GS/03090300/a/DMH-Z6350BT_GS.avh.CNF.json",
+      "manifest_sha256": "6b33c70ae60d11c20660e05ba25958195ff2afe93ff66f6eac514bc6de960348",
+      "first_chunk_sha256": "580694b3159b519787a917ac82918426e2b4aeabd7fb8c3b51d669325f3e83ee",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM837",
+      "shipment": "JP",
+      "version": "3.090300",
+      "program_name": "DMH-SZ700.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM837/JP/03090300/a/DMH-SZ700.avh.CNF.json",
+      "manifest_sha256": "d197a0239aaea99dd6ec12cb9145973d21472fee542ca3258cf95d8dffcc12bb",
+      "first_chunk_sha256": "1302930ebb1266e836a119ad8ebe839632155beba28afac005a1d464b77ee8cf",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM837",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-W4600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM837/UC/03090300/a/DMH-W4600NEX.avh.CNF.json",
+      "manifest_sha256": "23279432c225a8e837f3836bf93fca9a1d50417659d00e3f6c67929e7a98ca0c",
+      "first_chunk_sha256": "6dd570d9347919d4f6db01e5ace6d8e88b360348b6e0b3f8491863b770e7fa63",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM950",
+      "shipment": "BR",
+      "version": "3.090300",
+      "program_name": "DMH-ZF9380TV.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM950/BR/03090300/a/DMH-ZF9380TV.avh.CNF.json",
+      "manifest_sha256": "7e4db94b9ecf3049025c3f7c8035d2057f2a97e0fead79ab7089eb7bbb0f3feb",
+      "first_chunk_sha256": "fda7639aa9209d08b381beacedf8be94af0a1211551bafc5ba1974ae6e374917",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM950",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WT7600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM950/UC/03090300/a/DMH-WT7600NEX.avh.CNF.json",
+      "manifest_sha256": "a8bebcc00e215c07bcb65503da71e35b7dbd81af72cdf007000b856ab2b142f9",
+      "first_chunk_sha256": "eee083ef9569958c7827c7ba096b82098e40bb6b907607a010b7c6faf99efd98",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM950D",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WT7600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM950D/UC/03090300/a/DMH-WT7600NEX.avh.CNF.json",
+      "manifest_sha256": "d9cd6a5111d6408aaf2aabd0eb62a3a0a599eb9f2a3b95ba5d48478ae2d92ff8",
+      "first_chunk_sha256": "eee083ef9569958c7827c7ba096b82098e40bb6b907607a010b7c6faf99efd98",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM951",
+      "shipment": "GS",
+      "version": "3.090300",
+      "program_name": "DMH-ZF9350BT.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM951/GS/03090300/a/DMH-ZF9350BT.avh.CNF.json",
+      "manifest_sha256": "eb1b69940add3f5599690ff4c26aa6ec60e714263d12ef15e9ac0d09a160d4f7",
+      "first_chunk_sha256": "9fe0ad8883cd51aa2eaaf812922380a5742de198e66ee7679ab54728f4c8a8f0",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM951",
+      "shipment": "JP",
+      "version": "3.090300",
+      "program_name": "DMH-SF700.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM951/JP/03090300/a/DMH-SF700.avh.CNF.json",
+      "manifest_sha256": "671398310243889aceb91880e791220027506efbc52ce1e35d0bb38cc90c4047",
+      "first_chunk_sha256": "3fe4d14f7f9e3d0afd020486d22f3c4c3eeef9b64cde0399ccd039e3513d7a69",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM955",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WT8600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM955/UC/03090300/a/DMH-WT8600NEX.avh.CNF.json",
+      "manifest_sha256": "a90c4454fb8abf3d8ff0e8d3c5d16be8bd1330cde80df2e4a99ee987f961a8db",
+      "first_chunk_sha256": "699383736dc668daab605de5bb86baa6c158b936c4a8523d06414b696b3a8bcf",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM955D",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WT8600NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM955D/UC/03090300/a/DMH-WT8600NEX.avh.CNF.json",
+      "manifest_sha256": "abbecda3cccf9dec9babe89f38e71318838787e09435708f8e7bfb49ce726376",
+      "first_chunk_sha256": "699383736dc668daab605de5bb86baa6c158b936c4a8523d06414b696b3a8bcf",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM975",
+      "shipment": "EW5",
+      "version": "3.090300",
+      "program_name": "SPH-EVO64DAB.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM975/EW5/03090300/a/SPH-EVO64DAB.avh.CNF.json",
+      "manifest_sha256": "0fdcb8dfc21aee03d60a83bc786d7c73fead7d6c52565de202714d43080795e2",
+      "first_chunk_sha256": "2d52e4cc252b1e1d4acd75f9746662f1e3b04a6779093f172a84a5a764040bed",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "20MD",
+      "target": "&KM975",
+      "shipment": "UC",
+      "version": "3.090300",
+      "program_name": "DMH-WC5700NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/20avh2019/KM975/UC/03090300/a/DMH-WC5700NEX.avh.CNF.json",
+      "manifest_sha256": "17711602506074d452799601ffaf31a6c60cc35afe9e61215b2b6445067572a4",
+      "first_chunk_sha256": "58fe1c90f1d537c95e8b0babccbc8546bfa29ae8d23bffe006cac605d7f98dde",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 34,
+      "later_chunk_crc_list_sha256": "f255451ab71b0ee4f8e405a641f07c06b76d6756cbd299b6b2c93aec94a65724"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "BR",
+      "version": "2.000000",
+      "program_name": "DMH-ZF8550TV.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/BR/02000000/a/DMH-ZF8550TV.avh.CNF.json",
+      "manifest_sha256": "3bdfd3877a0051aa5376cf7902c97dfa38f1e980f618ae17ac0a01b5606bf8e1",
+      "first_chunk_sha256": "a7d31436f472a5e65177853113a78981ec194b38dbc7cb9dea19b586604fc994",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "CS",
+      "version": "2.000000",
+      "program_name": "DMH-ZF8550BT_CS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/CS/02000000/a/DMH-ZF8550BT_CS.avh.CNF.json",
+      "manifest_sha256": "7bcd0fa9044fcf39fdb20ed41bbdbd1327c69cb440e59a30e86a199b7fd783d0",
+      "first_chunk_sha256": "455a9c4f2c36464642fc3352e43cec6ecd3356bab19f3919334142ebb00c6771",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "EU",
+      "version": "2.000000",
+      "program_name": "SPH-EVO950DAB.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/EU/02000000/a/SPH-EVO950DAB.avh.CNF.json",
+      "manifest_sha256": "d518f934eb9a3bf949b39c4fcd2ff04a0fc751ef10db695be4640cc33d4affc4",
+      "first_chunk_sha256": "86e288e7af4c111bbdcdf5dca2b8da2768414073bb2db4af516ee5ffe30e068b",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "GS",
+      "version": "2.000000",
+      "program_name": "DMH-ZF8550BT_GS.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/GS/02000000/a/DMH-ZF8550BT_GS.avh.CNF.json",
+      "manifest_sha256": "02045b5178c8013f6a8f2c4c941416120b730e367d96bcd0a82b47b9074d7167",
+      "first_chunk_sha256": "6c4cbd9d025f534b2d46a30806118db061fe466e25c06ddce92377024b9b6858",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "JP",
+      "version": "2.000000",
+      "program_name": "DMH-SF500.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/JP/02000000/a/DMH-SF500.avh.CNF.json",
+      "manifest_sha256": "f7510b62a2a1e0b656f895b0f10ca840da01bcf8edcc5d934b6586ebb45b3853",
+      "first_chunk_sha256": "02db976da4c4f641c4ffa163e442af8db96ba12dd7ee611267e5118b78dfc2b0",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045",
+      "shipment": "UC",
+      "version": "2.000000",
+      "program_name": "DMH-WT3800NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045/UC/02000000/a/DMH-WT3800NEX.avh.CNF.json",
+      "manifest_sha256": "c7ad58266e859d2aa623ca1008719c654abd8f9978f91f6983399ea996103e54",
+      "first_chunk_sha256": "849023482937145ee652f90fd222870ef1d84496646461c8838c06137f9fbd6d",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    },
+    {
+      "family": "23MD",
+      "target": "&KB045D",
+      "shipment": "UC",
+      "version": "2.000000",
+      "program_name": "DMH-WT3800NEX.avh",
+      "manifest_url": "https://firmware.pofmobilethings.com/23midda/KB045D/UC/02000000/a/DMH-WT3800NEX.avh.CNF.json",
+      "manifest_sha256": "1553ad9c0af08d90e2752bdf7966254ce653ea6da507419cd08ad50a19fd28a0",
+      "first_chunk_sha256": "849023482937145ee652f90fd222870ef1d84496646461c8838c06137f9fbd6d",
+      "first_chunk_payload_matches_reference_from_0x200": true,
+      "chunk_count": 32,
+      "later_chunk_crc_list_sha256": "20a2f28824679dec038d6ed05280b581802627a0cb0b8c22dcde0da452f9f004"
+    }
+  ],
+  "limits": [
+    "Only the WT7600NEX 3.09 and WT3800NEX 2.00 OTA programs were fully reconstructed and compared; other models have exact first-8-MiB payload matches plus matching later manifest CRC lists, which are not full-byte proof.",
+    "No 20MD/23MD decryption key, ARM executable, QEMU execution or installer profile was obtained.",
+    "CarAVAssist 2.0.2 does not establish 24MD/PxLink model support or CarPlay metadata output.",
+    "The receiver-side updater and its cryptographic verification remain uninspected for these models."
+  ]
+}

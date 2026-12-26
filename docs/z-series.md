@@ -9,9 +9,10 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 
 ## Vendor updates and archived package inspected
 
-| Model | Package source | Firmware | Container | Local package SHA-256 |
+| Model | Package source | Firmware | Container | SHA-256 (ZIP unless program stated) |
 | --- | --- | --- | --- | --- |
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
+| DMH-WT7600NEX | [Pioneer OTA index](https://firmware.pofmobilethings.com/version/SummaryInfo.json) | 3.09 | Reconstructed `DMH-WT7600NEX.avh`, `20MD` | Program SHA-256 `d14a802d8923446df46d2b6968a27246f030c0230c26d12364a66bc7533887e7` |
 | DMH-WT7600NEX | [archived 3.05 mirror](https://www.touslesdrivers.com/index.php?v_code=77807&v_langue=en&v_page=23) and [Pioneer update instructions](https://www.pioneerelectronics.ca/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/AV%20Receiver_Update_Instruction_OTA3.05.03-04-24.pdf) | 3.05 | `DMH-WT7600NEX.avh`, `20MD`/`KM950/XNUC` | `1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
@@ -23,6 +24,7 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-ZF7650BT | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/DMH-ZF7650BT_ES-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `61103defc45939f13a12098f45cf1ee5717571d1f5d4b099a1fb83efe54ecf50` |
 | DMH-ZF7650BT / DMH-ZF9650BT XNES | [Pioneer India 1.03 download](https://pioneer-india.in/download-center/354/dmh-zf7650bt-firmware-update/) | 1.03 | direct `DMH-SF900_Firm241000.PRG`, no plaintext `24MD` header | `08f33539c5d561cf7ba0114cad961f7fa2a2eca21ef50113ca8f5eb794ad96d0` |
 | DMH-ZF8550BT | [Pioneer AU download](https://www.pioneer.com.au/wp-content/uploads/2022/12/DMH-ZF8550BT_GS-Ver.-2.00.zip) | 2.00 | `DMH-ZF8550BT_GS.avh`, `23MD` | `2fb439e65b84aa0290918877ae28f82a4271fd127d9379c9a15d477908a6bdd8` |
+| DMH-WT3800NEX | [Pioneer OTA index](https://firmware.pofmobilethings.com/23midda/version/SummaryInfo.json) | 2.00 | Reconstructed `DMH-WT3800NEX.avh`, `23MD` | Program SHA-256 `85794c586c103ef6bae4b50e18fff75ac8c73f8dff3a9a9f20310d43b8f2c976` |
 | SPH-EVO98DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2025/01/SPH-EVO98DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `33819f6e0e039d4c0638a05a282d679c5b1910b75780d775d3945c3e0df9572a` |
 | SPH-EVO107DAB | [download](https://www.pioneer.com.au/wp-content/uploads/2024/07/SPH-EVO107DAB_EU-3.02.zip) | 3.02 | `.avh` ZIP containing `PROGRAM.DAT` and `SYSTEM.DAT`, both `24MD` | `a1cea951b08ade85e1c48427d62bb931ebf984affb7afbeee1f3cd3baa90dd96` |
 | SPH-EVO98DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO98DAB_EU_Ver1.70.zip) | 1.70 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` only | `70a40e6ff3e425fadd5409eebf0fd6cbcdc44ce4a302f725e35a3989cca6c40d` |
@@ -100,7 +102,9 @@ Its header size is consistent, and its payload from offset 512 has SHA-256
 The first payload MiB has 7.999828 bits/byte of entropy; a full payload
 scan found no raw ELF, SquashFS, CPIO, Linux version or `CarPlay` markers.
 It therefore needs its own executable extraction gate and cannot be grouped
-with the measured `20MD` or `24MD` payloads.
+with the measured `20MD` or `24MD` payloads. It does share every program
+byte from `0x200` onward with the complete North American WT3800NEX 2.00
+OTA update measured below.
 
 The ZF7650BT `.avh` is a ZIP containing a 225,039,152-byte `PROGRAM.DAT` and
 a 297,280-byte `SYSTEM.DAT`. Its `24MD` program header identifies
@@ -201,7 +205,54 @@ be applied to these files.
 4. Only after physical validation, add an exact-build installer profile.
 
 The shared 3.09 `20MD` payload gives Z6350BT/ZF9350BT/EVO64DAB/EVO93DAB
-one analysis path.
+one analysis path. A [complete current WT7600NEX 3.09 OTA reconstruction](../evidence/ota-20md-23md-families.json)
+matches the Australian Z6350BT program at every byte from `0x200` to
+EOF. The model header and `0x100` block differ. This extends that exact
+payload group to one North American model. The complete WT3800NEX 2.00
+OTA reconstruction likewise matches Australian ZF8550BT from `0x200`
+to EOF, extending the `23MD` group across regions.
+
+The [CarAVAssist 2.0.2](../evidence/ota-20md-23md-families.json) model
+asset maps nine platform codes to receiver names. Its firmware-check path
+uses Pioneer’s `20AVH` and `23MID-DA` SummaryInfo indexes, downloads
+split files, and sends those files to the receiver as HTTP upload data.
+No decryption was found in those inspected app methods; this does not
+exclude other app or receiver code. The live indexes list 20 current
+`20MD` delivery variants and seven `23MD` variants. A read-only
+[checker](../experimental/check_ota_family.py) compared the first 8 MiB
+of each variant against the appropriate Australian program: all matched
+after `0x200`, and each family had one common list of later chunk CRCs.
+Those CRC lists do not prove complete byte identity for the other 25
+variants, so their status remains a measured prefix match.
+
+The newer [PxLink 1.0.15 app sample](../evidence/pxlink-firmware-lead.json)
+lists EVO109DAB/EVO107DAB/EVO98DAB/ZF7650BT among its supported
+receivers and contains a distinct firmware-distribution API path. That
+is a lead for discovering the current `24MD` updates; no API response
+or decrypted bytes were obtained from it.
+
+These read-only commands repeat the two family checks from a local
+Australian update. The first pair downloads only the first 8 MiB of each
+indexed model. The second pair streams every split chunk of one matching
+North American model and compares it with the local program without
+saving the downloaded vendor image:
+
+```sh
+python3 experimental/check_ota_family.py \
+  https://firmware.pofmobilethings.com/version/SummaryInfo.json \
+  DMH-Z6350BT_CS.avh > 20md-family-check.json
+python3 experimental/check_ota_family.py \
+  https://firmware.pofmobilethings.com/23midda/version/SummaryInfo.json \
+  DMH-ZF8550BT_GS-Ver.-2.00.zip \
+  --reference-zip-member DMH-ZF8550BT_GS.avh > 23md-family-check.json
+python3 experimental/compare_ota_program.py \
+  https://firmware.pofmobilethings.com/20avh2019/KM950/UC/03090300/a/DMH-WT7600NEX.avh.CNF.json \
+  DMH-Z6350BT_CS.avh > wt7600-full-compare.json
+python3 experimental/compare_ota_program.py \
+  https://firmware.pofmobilethings.com/23midda/KB045/UC/02000000/a/DMH-WT3800NEX.avh.CNF.json \
+  DMH-ZF8550BT_GS-Ver.-2.00.zip \
+  --reference-zip-member DMH-ZF8550BT_GS.avh > wt3800-full-compare.json
+```
 An [archived, CRC-valid WT7600NEX 3.05 ZIP](../evidence/wt7600-305-20md-archive.json)
 adds an exact older North American `20MD` input. Its 279,793,584-byte
 program is `KM950/XNUC`; the full ZIP and member are SHA-256 pinned.
@@ -215,7 +266,8 @@ and a conventional exponent-65537 check on the three 3.05 model blocks
 did not recover a modulus-sized common factor. The exact 3.05 program
 still yields no plaintext ARM executable or QEMU entry proof.
 The 3.00 and 3.02 `24MD` groups each have shared program payloads.
-ZF8550BT `23MD` and EVO109DAB `24MD`/`KB122` are separate families. None
+ZF8550BT/WT3800NEX `23MD` and EVO109DAB `24MD`/`KB122` are separate
+families. None
 has yet yielded ARM executables,
 so there is no Z/EVO QEMU entry proof.
 
@@ -326,8 +378,9 @@ key, and AES-CBC encrypted update data on that model. The advisory does not
 publish a working file, a full validation trace, or a finding for the
 Australian Z/EVO models measured here.
 
-This directs the next offline test toward an exact `3.05` WT7600NEX update
-and its matching updater binary, followed by a `3.07` comparison. It cannot
+The [exact 3.05 WT7600NEX update](../evidence/wt7600-305-20md-archive.json)
+is now hash-pinned. The next offline gate is its matching updater binary
+and a `3.07` comparison. The advisory cannot
 be transferred to `3.09` or to `24MD` models from a shared format marker.
 It also does not extract their ARM executables. Pwnoneer has no WT7600NEX
 entry or installer profile.

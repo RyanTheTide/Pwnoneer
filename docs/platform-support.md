@@ -53,7 +53,8 @@ is known, with no suitable package analysis yet.
 | DMH-Z6350BT / DMH-ZF9350BT / SPH-EVO64DAB / SPH-EVO93DAB `3.09` | **Firmware grouped** | [Identical `20MD` payload after each model header](z-series.md). No extracted ARM executable yet. |
 | SPH-EVO93DAB `3.08` | **Firmware identified** | [Earlier `20MD` payload](z-series.md) differs from the 3.09 group. No extracted ARM executable yet. |
 | DMH-Z6350BT `3.00` | **Firmware identified** | [Older European `20MD` image](z-series.md) is also opaque; no raw ARM executable was found. |
-| DMH-Z6350BT `2.01` | **Firmware identified** | [Older Indian `20MD` image](z-series.md) is already opaque; no raw ARM executable was found. |
+| DMH-Z6350BT / DMH-WT7600NEX `2.01` | **Firmware grouped** | [Complete cross-region comparison](../evidence/wt7600-z6350-201-cross-region.json) shows byte-identical `20MD` program bytes from `0x200` onward, with model-specific headers. Neither update yields a raw ARM executable or a decryption key. |
+| DMH-WT7600NEX `1.31` | **Firmware prefix identified** | [First 64 KiB](../evidence/wt7600-131-prefix.json) of an archived package already contains `20MD`. Full ZIP CRC, complete program identity and ARM behavior remain unchecked. |
 | DMH-Z6350BT `1.13` | **Firmware identified** | [2020 Indian `20MD` image](z-series.md) is opaque too; no valid raw ARM executable was found. |
 | DMH-ZF7650BT / SPH-EVO98DAB / SPH-EVO107DAB `3.02` | **Firmware grouped** | [Identical `24MD` program payload](z-series.md); system payloads differ. No extracted ARM executable yet. |
 | DMH-ZF7650BT / DMH-ZF9650BT XNES India `1.03` | **Firmware identified** | [Pioneer's direct PRG update and procedure](../evidence/zf7650-9650-103-prg.json) name both models. The 230 MB file has no plaintext `24MD` header or raw ARM executable marker. No cross-region or installer proof. |

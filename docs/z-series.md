@@ -16,6 +16,8 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-WT7600NEX | [archived 3.05 mirror](https://www.touslesdrivers.com/index.php?v_code=77807&v_langue=en&v_page=23) and [Pioneer update instructions](https://www.pioneerelectronics.ca/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/AV%20Receiver_Update_Instruction_OTA3.05.03-04-24.pdf) | 3.05 | `DMH-WT7600NEX.avh`, `20MD`/`KM950/XNUC` | `1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
+| DMH-WT7600NEX | [archived 2.01 mirror](https://www.touslesdrivers.com/index.php?v_code=70922&v_page=23) | 2.01 | ZIP containing `DMH-WT7600NEX.avh`, `20MD` | `ba8b3ffaef6bca72be345aeeca4cd9c4d172b17457ce36715177c73a5c1bc45f` |
+| DMH-WT7600NEX | [archived 1.31 mirror](https://www.touslesdrivers.com/index.php?v_code=67552&v_page=23) | 1.31 | first 64 KiB only: ZIP member starts `20MD` | Prefix SHA-256 `e2dcd4a3366cde5196c08dbd05f7f31473e73b70b6961c938d2fec5b2e04c2a3` |
 | DMH-Z6350BT | [Pioneer India 1.13 download page](https://pioneer-india.in/download-center/297/dmh-z6350bt-firmware-update-ver-113/) | 1.13 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `fd23c549454e293de7037fa2ae0929a0a3142c1223d69e24358b4be99576d333` |
 | DMH-ZF9350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-ZF9350BT-Ver.-3.09.zip) | 3.09 | `DMH-ZF9350BT.avh`, `20MD` | `583af36fa3d5c3cc911336276837b43b19f3a63ee5f8c17fcee91e314dbeb647` |
 | SPH-EVO64DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO64DAB_FW_Ver309.ZIP) | 3.09 | `SPH-EVO64DAB.avh`, `20MD` | `464413ce7eef046cb8ceb3e7a3c9e373e35b166e8a4ab8d787b7ce07744cd88b` |
@@ -94,6 +96,27 @@ version or `CarPlay` markers. Its payload SHA-256 from offset 512 is
 This places the opaque container at least as far back as the official 2.01
 release; it does not identify the cipher or exclude an extraction route.
 
+A complete, CRC-valid [archived WT7600NEX 2.01 ZIP](../evidence/wt7600-z6350-201-cross-region.json)
+contains a 259,170,224-byte `20MD` program. The
+[streaming comparison](../experimental/compare_md_zip_file.py) against the
+independent Pioneer India Z6350BT 2.01 file found **exactly the same bytes
+from `0x200` to EOF** (SHA-256
+`c96e1c2fe55af14aabc6662eb947edb8987828415ce4e5f97e1bf1c6ae8d1c4a`).
+Only 15 bytes in the first `0x100` and all 256 bytes in `0x100–0x1ff`
+differ. The possible wrapped-key block at `0x200–0x2ff` is identical.
+Thus the older North American and Indian releases share one opaque
+program target across models; this does not identify its decryptor.
+For that pair, 216 exponent-3 header-signature hypotheses produced no
+modulus-sized factor (largest GCD nine bits). Full-header SHA-256/PKCS#1
+v1.5 exponent-65537 checks in both byte orders yielded one-bit GCDs.
+No key or plaintext was recovered.
+
+```sh
+python3 experimental/compare_md_zip_file.py \
+  DMH-WT7600NEX.zip DMH-WT7600NEX/DMH-WT7600NEX.avh \
+  DMH-Z6350BT.avh
+```
+
 The official Indian 1.13 package from 2020 is also `20MD`/`KM837/XNGS`.
 Its 236,572,480-byte header size is correct; the first payload MiB has
 7.999842 bits/byte of entropy. A full payload scan found no SquashFS,
@@ -101,7 +124,12 @@ CPIO, Linux version or `CarPlay` marker. Two four-byte ELF-magic coincidences
 had invalid ELF class, endianness and machine fields, so neither is an ELF
 header. The payload SHA-256 from offset 512 is
 `ebc32b27ca86c96388f36398b16e1376f3839b29ae1ce55513be43c954f76477`.
-The oldest obtainable release checked here is therefore opaque too.
+The oldest fully inspected Z6350BT release here is therefore opaque too.
+
+An earlier [WT7600NEX 1.31 prefix](../evidence/wt7600-131-prefix.json)
+also begins with `20MD`. Only its first 64 KiB were read; no full ZIP
+CRC or program comparison is claimed. This sampled early release did
+not reveal a plaintext wrapper.
 
 ZF8550BT 2.00 uses a distinct `23MD`/`KB045/XNGS` container. The official
 ZIP contains a 262,416,832-byte `.avh`, SHA-256

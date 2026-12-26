@@ -1,0 +1,20 @@
+{
+  "scope": "Bounded first-64-KiB read of archived WT7600NEX 1.31 ZIP",
+  "offline_analysis_of_public_source": true,
+  "mirror_listing": "https://www.touslesdrivers.com/index.php?v_code=67552&v_page=23",
+  "mirror_file": "https://fichiers.touslesdrivers.com/67552/DMH-WT7600NEX.zip",
+  "http_range": "bytes 0-65535/238085705",
+  "downloaded_prefix_bytes": 65536,
+  "downloaded_prefix_sha256": "e2dcd4a3366cde5196c08dbd05f7f31473e73b70b6961c938d2fec5b2e04c2a3",
+  "zip_local_members_seen": ["DMH-WT7600NEX/", "DMH-WT7600NEX/DMH-WT7600NEX.avh"],
+  "avh_data_offset_in_zip": 105,
+  "avh_magic": "20MD",
+  "avh_model": "DMH-WT7600NEX",
+  "avh_family": "KM950/XNUC",
+  "avh_size_field_bytes": 238071136,
+  "avh_header_512_sha256": "232f755773be4d1ff851f1cc62aaac7cddcb191487bcedc19756186f9773064b",
+  "payload_sample_bytes_after_0x300": 64663,
+  "payload_sample_entropy_bits_per_byte": 7.997058,
+  "conclusion": "The available first 64 KiB of this early update already uses the 20MD wrapper. This bounded result does not reveal a plaintext early firmware image.",
+  "not_proven": ["full ZIP CRC", "complete member hash", "encrypted payload mode", "decryption key", "ARM executable"]
+}

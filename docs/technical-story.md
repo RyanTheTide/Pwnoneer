@@ -373,3 +373,6 @@ reference helpers agreed. [Hash-pinned runs](../evidence/w3000-1005-arm-guest.js
 adds offline proof for that archived W3000 build. Pioneer lists
 model-specific current 1.1.08 packages, which remain unchecked here;
 no W3000 hardware or persistence result is implied.
+The [published guest harness](../experimental/ws02_guest/README.md)
+rebuilds the W3000 userspace image and guest-only models from source;
+its normal auth, SETUP and UID-0 stages reproduced the result.

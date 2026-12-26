@@ -41,7 +41,8 @@ and service-health validation before becoming supported profiles.
 - [A5650BT](docs/a5650-offline.md) and [AP6650BT](docs/ap6650-offline.md)
   offline ARM results.
 - [W3000NEX 1.0.05](docs/w3000-1005-offline.md): independent exact-image
-  ARM guest root marker from an archived WS02 update.
+  ARM guest root marker from an archived WS02 update, with a
+  [source-only replay harness](experimental/ws02_guest/README.md).
 - [DA77DAB 1.1.08](docs/da77-1108-offline.md): exact latest-firmware
   CarPlay gate and update-derived ARM boot marker.
 - [Gemini update path](docs/gemini-update-path.md): read-only stock checks

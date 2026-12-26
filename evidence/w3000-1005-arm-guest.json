@@ -140,5 +140,61 @@
     "serial_log_sha256": "7150cffb120866c6c15743c7e9769d90e6bbb8ffcf44c7249143678ff93046b9",
     "marker_present": true,
     "marker_text": "uid=0(root) gid=0(root)"
+  },
+  "public_reproduction": {
+    "directory": "experimental/ws02_guest",
+    "source_file_sha256": {
+      "build_guest.py": "49281ffa0ae9d5636a3a04efb50607438ed72170955dd0018ec41cfd40fd05a3",
+      "build_shims.py": "2a62a99a84833331ab9fc2232c81e2b3d86cbcab0002dd26a4ced4134a3cb731",
+      "guest_client.py": "fdcdfa4de22467ce4574cceee80b70e972410fdfecf639464ade25b6f327e250",
+      "run_guest.py": "b5c42900599c5ff81c0e2d88df7b18c99c298a8871b8666dc8daca3b3fafecfb",
+      "cp_mfi_stub.c": "333e3425fa0b24106339f26b1990068f7bfab63359547e3f0dbb9d46bfbd393e",
+      "cp_mmio.c": "c5d06a6203f9ff8fabb404c185b2ed65635958c506c5bfb3ef8f5ff659578daa",
+      "cp_start_hf.c": "e721d44556300d3926086398eefc443888c67c3c3c89d282018a162a7716c7f6"
+    },
+    "rebuilt_guest_shim_sha256": {
+      "cp_mfi_hf.so": "eac841c7347f396b133346fb53e12eb1b78bfed677c417e8a36bbe1d6af5157f",
+      "cp_mmio_hf.so": "13664443ba69666bc91ec5b0835d3c7c908685a20ba49ae3d50989d6cd6f64d5",
+      "cp_start_hf.so": "3f6c85f64152134d61619b11fb4fb79b7ecfa1e94d60a27a260804f3ad5abace"
+    },
+    "built_from_pinned_zip_and_guest_modules_sha256": "1eadcc54b4df113e0fb0d98352717e7d2845e5717adf6f14b7f2509917e2a028",
+    "second_build_identical": true,
+    "wrong_model_zip_rejected_before_build": true,
+    "clean_initrd_entries_checked_against_stock": {
+      "rootfs": 477,
+      "spsdk": 1165,
+      "spapp": 347,
+      "declared_guest": 25,
+      "unmatched": 0,
+      "data_mismatch": 0
+    },
+    "stage_results": {
+      "auth": {
+        "result_sha256": "7283186de391e91fd78e261b0b8951e1a5c79e1a0367df645b1c4b0c3cd0adca",
+        "serial_log_sha256": "d58da7579cf47e7df9d6ccf0a60a074d8b92c0c6b05ac9f43491ec9ad5c5f49e",
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136",
+        "uid0_marker": false
+      },
+      "setup16": {
+        "result_sha256": "2f07f3086b41b9563f8890162b326bccddc6d07a52097504abdc000d8c11049a",
+        "serial_log_sha256": "c406fc49df6c2c17e4ffc449b594ea79f479d48b87f1638a7d6585143814271f",
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nPLAIN_SHA256 a1f7746b449edffa84e5950aebaeecb52d68d728d56e2fef7805afafdee2dec6 EKEY_SHA256 ddd876db61cb7de88e5d308599e08820b224a9cd18c427176d4accd66846bbbc\nSETUP_STATUS 200 BODY_LEN 77",
+        "uid0_marker": false
+      },
+      "uid0": {
+        "result_sha256": "d6bc30548282ccb081c473b1d8beb15f8e355cddfb85b51cb0c6a5fc191c16d0",
+        "serial_log_sha256": "e6e4969b9ea9ec604e4e269274c72e54d671e7fac098c5e7b904295467021177",
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nPLAIN_SHA256 6df89a7acb8d85729ec3e8b9099b68ca37e405decca2d8faa52ae974c222289b EKEY_SHA256 e2560b7099d37c36a2399d6b7cbda2dffb0c07420594a5a2afbe6f3939eb415e\nSETUP_STATUS 0 BODY_LEN 0",
+        "uid0_marker": true
+      },
+      "uid0_guarded": {
+        "result_sha256": "d8fb345922075fb3bb74e9e7fc85ea9d751640d440dca24e801c341ebbccfc13",
+        "serial_log_sha256": "fb0e1969f1d7cafbc4852dedbf553c29f93e476c0294015616faf8f6df439f52",
+        "client_stdout": "AUTH_STATUS 200 BODY_LEN 136\nPLAIN_SHA256 6df89a7acb8d85729ec3e8b9099b68ca37e405decca2d8faa52ae974c222289b EKEY_SHA256 79d398581710c3d32be722318ea3c13c5f1fac92b72b61bdbd23d6bb91e4fb54\nSETUP_STATUS 0 BODY_LEN 0",
+        "uid0_marker": true,
+        "runner_exit_code": 0
+      }
+    },
+    "note": "The source-only harness pins the official ZIP and guest module inputs, compiles its own guest MFi/MMIO/startup models, and confines RTSP to a loopback QEMU forward. It does not use a physical receiver."
   }
 }

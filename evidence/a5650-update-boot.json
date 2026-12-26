@@ -1,0 +1,30 @@
+{
+  "scope": "exact official A5650BT PIO_WS02_1.1.00; private modified update discarded after each run",
+  "repetitions": 2,
+  "identical_results": true,
+  "result": {
+    "model": "DMH-A5650BT",
+    "soc_version": "PIO_WS02_1.1.00",
+    "official_zip_sha256": "f0a30797fe171c4d2a0bcc2cbad094b86690c7a4757d46c10a39b200ad6cf1af",
+    "official_gemini_sha256": "0d68b382775c21079d3a1768c7e08ec2dcffb9b102c1aee5b04faee38a8c1486",
+    "modified_gemini_sha256": "c507804113687d8d41ced30227830e84a1e47345c29014e0147a5b5d30f60e1a",
+    "modified_rootfs_sha256": "2b7022b6a2367d0fb0451c5eff0a3a3dbef696d7b827fa3725ef15a5e04b9664",
+    "modified_zip_retained": false,
+    "modeled_update_checks_match": true,
+    "partition_md5_matches": 17,
+    "partition_count": 17,
+    "chunk_literals_matched": 85,
+    "chunk_count": 85,
+    "rootfs_changed_chunks": 2,
+    "stock_guest_initrd_sha256": "9ef660927a49b6bd09a6c2ef09fa77edb711b5b0568787c55b8df07fad883828",
+    "modified_guest_initrd_sha256": "db60f23bf807d3e5e9216ed52b9b977305a3f239de8a013a047b1419a96844a9",
+    "stock_guest_marker": false,
+    "modified_guest_uid0_marker": true,
+    "stock_guest_timed_out": true,
+    "modified_guest_timed_out": true,
+    "physical_update_or_persistence_proved": false
+  },
+  "limits": "modeled update checks and generic ARM rootfs boot only; no physical flash, receiver secure-boot or persistence proof",
+  "generic_profile_reproduced": true,
+  "generic_profile_name": "a5650-ws02-1.1.00"
+}

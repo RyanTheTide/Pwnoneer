@@ -108,6 +108,21 @@ def script_checks(image: bytes) -> tuple[list[dict], bytes]:
     return found, main_data
 
 
+def chunk_literal_checks(image: bytes, partitions: list[dict], script: bytes) -> list[dict]:
+    checks = []
+    for part in partitions:
+        count = (part["payload_bytes"] + CHUNK - 1) // CHUNK
+        matched = 0
+        for index in range(count):
+            begin = part["offset"] + 1024 + index * CHUNK
+            length = min(CHUNK, part["payload_bytes"] - index * CHUNK)
+            digest = hashlib.md5(image[begin:begin + length]).hexdigest().encode()
+            matched += digest in script
+        checks.append({"name": part["name"], "chunk_count": count,
+                       "literals_matched": matched})
+    return checks
+
+
 def inspect(path: Path) -> dict:
     with path.open("rb") as stream:
         zip_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -129,16 +144,11 @@ def inspect(path: Path) -> dict:
     body_match = hashlib.md5(image[0x400:]).hexdigest() == body_stored
     partitions = partition_checks(image)
     scripts, main_script = script_checks(image)
-    spapp = next((part for part in partitions if part["name"] == "spapp2."), None)
-    if spapp is None:
-        raise ValueError("spapp2 partition missing")
-    chunk_count = (spapp["payload_bytes"] + CHUNK - 1) // CHUNK
-    chunk_hits = 0
-    for index in range(chunk_count):
-        begin = spapp["offset"] + 1024 + index * CHUNK
-        length = min(CHUNK, spapp["payload_bytes"] - index * CHUNK)
-        digest = hashlib.md5(image[begin:begin + length]).hexdigest().encode()
-        chunk_hits += digest in main_script
+    chunks = chunk_literal_checks(image, partitions, main_script)
+    spapp = next((part for part in chunks if part["name"] == "spapp2."), None)
+    rootfs = next((part for part in chunks if part["name"] == "rootfs2."), None)
+    if spapp is None or rootfs is None:
+        raise ValueError("rootfs2 or spapp2 partition missing")
     result = {
         "official_zip_sha256": zip_sha256,
         "gemini_bytes": len(image),
@@ -149,14 +159,18 @@ def inspect(path: Path) -> dict:
         "partition_count": len(partitions),
         "partition_md5_matches": sum(part["md5_match"] for part in partitions),
         "scripts": scripts,
-        "spapp_chunk_count": chunk_count,
-        "spapp_chunk_literals_matched": chunk_hits,
+        "chunk_count": sum(part["chunk_count"] for part in chunks),
+        "chunk_literals_matched": sum(part["literals_matched"] for part in chunks),
+        "rootfs_chunk_count": rootfs["chunk_count"],
+        "rootfs_chunk_literals_matched": rootfs["literals_matched"],
+        "spapp_chunk_count": spapp["chunk_count"],
+        "spapp_chunk_literals_matched": spapp["literals_matched"],
     }
     result["modeled_stock_checks_match"] = (
         result["companion_salted_md5_match"] and body_match and
         result["partition_md5_matches"] == len(partitions) and
         all(script["header_crc_match"] and script["data_crc_match"] for script in scripts) and
-        chunk_hits == chunk_count
+        result["chunk_literals_matched"] == result["chunk_count"]
     )
     return result
 

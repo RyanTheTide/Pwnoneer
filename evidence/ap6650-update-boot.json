@@ -1,0 +1,29 @@
+{
+  "scope": "exact official AP6650BT PIO_WS05_3.1.16; private modified update discarded after each run",
+  "repetitions": 2,
+  "identical_results": true,
+  "result": {
+    "profile": "ap6650-ws05-3.1.16",
+    "model": "DMH-AP6650BT",
+    "soc_version": "PIO_WS05_3.1.16",
+    "official_zip_sha256": "349d8fa2848dd8aa99775b4f102da622a4eee82ed0a750b47d74a66d42a687a5",
+    "official_gemini_sha256": "44b00b9e59ce6c61f398dc05b3c02d2a0bb8423b86752dae28cd42c8b3a9def1",
+    "modified_gemini_sha256": "d897323e38b2fc1684572fcc61bc6abd0e4700a56e980756231c63ec381bf6c1",
+    "modified_rootfs_sha256": "116723d18d91ce2ce2e0c1d2f7ed291003e957d9d8bb45c436d1e9f12b04ef1c",
+    "modified_zip_retained": false,
+    "modeled_update_checks_match": true,
+    "partition_md5_matches": 17,
+    "partition_count": 17,
+    "chunk_literals_matched": 85,
+    "chunk_count": 85,
+    "rootfs_changed_chunks": 2,
+    "stock_guest_initrd_sha256": "6017b23ef1f8558d755305ac33f876d1957a76cee0b702039623d718236b965a",
+    "modified_guest_initrd_sha256": "6a60a6da73d9549a9059ce750eb3571dff0e4698feb5706702631f7fe9143000",
+    "stock_guest_marker": false,
+    "modified_guest_uid0_marker": true,
+    "stock_guest_timed_out": true,
+    "modified_guest_timed_out": true,
+    "physical_update_or_persistence_proved": false
+  },
+  "limits": "modeled update checks and generic ARM rootfs boot only; no physical flash, receiver secure-boot or persistence proof"
+}

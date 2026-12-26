@@ -30,7 +30,11 @@
       ],
       "spapp_chunk_count": 37,
       "spapp_chunk_literals_matched": 37,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "DMH-AP6650BT",
@@ -60,7 +64,11 @@
       ],
       "spapp_chunk_count": 34,
       "spapp_chunk_literals_matched": 34,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "DMH-AP6650BT",
@@ -90,7 +98,11 @@
       ],
       "spapp_chunk_count": 34,
       "spapp_chunk_literals_matched": 34,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "DMH-A5650BT",
@@ -120,7 +132,11 @@
       ],
       "spapp_chunk_count": 37,
       "spapp_chunk_literals_matched": 37,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "SPH-DA77DAB",
@@ -150,7 +166,11 @@
       ],
       "spapp_chunk_count": 37,
       "spapp_chunk_literals_matched": 37,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "SPH-PF97BT",
@@ -180,7 +200,11 @@
       ],
       "spapp_chunk_count": 34,
       "spapp_chunk_literals_matched": 34,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     },
     {
       "model": "SPH-PF97BT",
@@ -210,7 +234,11 @@
       ],
       "spapp_chunk_count": 34,
       "spapp_chunk_literals_matched": 34,
-      "modeled_stock_checks_match": true
+      "modeled_stock_checks_match": true,
+      "chunk_count": 85,
+      "chunk_literals_matched": 85,
+      "rootfs_chunk_count": 2,
+      "rootfs_chunk_literals_matched": 2
     }
   ],
   "negative_control": {
@@ -223,7 +251,11 @@
     "script_crc_matches": 2,
     "spapp_chunk_literals_matched": 36,
     "spapp_chunk_count": 37,
-    "modeled_stock_checks_match": false
+    "modeled_stock_checks_match": false,
+    "chunk_count": 85,
+    "chunk_literals_matched": 84,
+    "rootfs_chunk_count": 2,
+    "rootfs_chunk_literals_matched": 2
   },
   "physical_install_proved_by_pwnoneer": false
 }

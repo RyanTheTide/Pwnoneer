@@ -1,0 +1,29 @@
+{
+  "scope": "exact official SPH-PF97BT PIO_WS05_3.1.16; private modified update discarded after each run",
+  "repetitions": 2,
+  "identical_results": true,
+  "result": {
+    "profile": "pf97-ws05-3.1.16",
+    "model": "SPH-PF97BT",
+    "soc_version": "PIO_WS05_3.1.16",
+    "official_zip_sha256": "69920ed50bdad18c22ff115d5f9bbf5f86419eee029c2e7750f6daa6f8ef4e23",
+    "official_gemini_sha256": "44b00b9e59ce6c61f398dc05b3c02d2a0bb8423b86752dae28cd42c8b3a9def1",
+    "modified_gemini_sha256": "c5409c070c9698b23da168427ead8712040b33068138af36df41c8b98d523bf8",
+    "modified_rootfs_sha256": "49fbb0efbed83c08d69d84b3c47b9f43afe92c1d894dbc584b0122d4eb15284e",
+    "modified_zip_retained": false,
+    "modeled_update_checks_match": true,
+    "partition_md5_matches": 17,
+    "partition_count": 17,
+    "chunk_literals_matched": 85,
+    "chunk_count": 85,
+    "rootfs_changed_chunks": 2,
+    "stock_guest_initrd_sha256": "52ab932cba6ea77abdb05f087ff106fe9f4158f49eeabbd71bf330b489205acd",
+    "modified_guest_initrd_sha256": "052a1be860f4dc608b023671ac3ea8972968547533cbec90aaa2fde5d850eb7c",
+    "stock_guest_marker": false,
+    "modified_guest_uid0_marker": true,
+    "stock_guest_timed_out": true,
+    "modified_guest_timed_out": true,
+    "physical_update_or_persistence_proved": false
+  },
+  "limits": "modeled update checks and generic ARM rootfs boot only; no physical flash, receiver secure-boot or persistence proof"
+}

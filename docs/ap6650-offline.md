@@ -25,8 +25,11 @@ root-command path requires a longer key and does not cross this gate.
 
 The official 3.1.16 Gemini update passes every [modeled stock-package
 integrity check](gemini-update-path.md) used by independent WS02 prior
-art. This identifies a separate candidate update route, not a proved
-modified-image install or root path on AP6650BT.
+art. A private rebuilt 3.1.16 update also passes those checks; its
+recarved rootfs executes a harmless UID-0 boot marker in generic ARM/QEMU,
+while the stock control does not. This is a separate **offline
+update-derived execution proof**, not a physical modified-image install
+or persistent AP6650BT root path.
 
 Pioneer Europe's [SPH-PF97BT 3.0.07 update](https://pioneer03.s3.amazonaws.com/firmware/SPH-PF97BT_FW_Ver3007.zip)
 contains a byte-identical `CUST_PIO.BIN` (SHA-256
@@ -36,6 +39,9 @@ also matches the AP6650BT 3.1.16 image byte for byte (SHA-256
 `44b00b9e59ce6c61f398dc05b3c02d2a0bb8423b86752dae28cd42c8b3a9def1`).
 Thus the offline result and the newer rejection gate apply to those exact
 PF97 firmware images. Physical PF97 ingress and persistence remain untested.
+The [PF97BT 3.1.16 update profile](gemini-update-path.md) independently
+reproduced the same offline UID-0 boot-marker gate from its own official
+ZIP. That is still separate from physical PF97 update acceptance.
 
 The stock AP6650BT 3.0.07 `gocsdk` and embedded hard-float GOC driver also
 match the A5650BT line. A same-size marker wrapper loaded the untouched

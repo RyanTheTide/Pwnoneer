@@ -53,8 +53,11 @@ gate is shared by those exact builds. [Curated gate evidence](../evidence/gemini
 
 The official 1.1.00 Gemini update also passes every [modeled stock-package
 integrity check](gemini-update-path.md) from independent WS02 prior art.
-That is a separate possible entry route for a modified update; no modified
-A5650BT image has been shown to flash or execute on hardware here.
+A private rebuilt update with a harmless `rcS` marker passed the modeled
+checks; its recarved rootfs executed the marker as UID 0 under generic
+ARM/QEMU, while a stock rootfs control did not. This is a separate
+**offline update-derived execution proof**, with no modified A5650BT
+hardware flash, secure-boot or persistence result.
 
 An additional isolated comparison held `ekey` at 16 bytes and varied the
 `eiv` plist field. The 1.1.00 guest returned SETUP 200 for 17-, 192-, and

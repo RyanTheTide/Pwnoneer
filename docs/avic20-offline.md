@@ -1,4 +1,4 @@
-# AVIC-Z930DAB 1.06: ARM RTSP listener
+# AVIC-Z930DAB 1.06: ARM RTSP response
 
 This is an **offline ARM runtime result**, not a root or installer profile.
 Pioneer Australia's [official AVIC-Z930DAB 1.06 update](https://www.pioneer.com.au/wp-content/uploads/2024/06/20MY_FW-Update_v1_060100_AVIC.zip)
@@ -44,9 +44,12 @@ guest-only audio, iAP2-ready, wireless setup and Bluetooth inputs, stock
 `DIOPlayer` owned a TCP port **7000** listener. [Exact component hashes
 and QEMU result](../evidence/avic20-rtsp-listener-guest.json).
 
-The 35-member byte match below transfers this *offline update-image*
-result to the four listed European AVIC-Zx30 models at 1.06. It does
-not prove an RTSP exchange, real iPhone handshake, root entry,
+A further [exact-image guest run](../evidence/avh19-avic19-avic20-rtsp-options-guest.json)
+sent one loopback `OPTIONS` request to stock `DIOPlayer` and received
+`RTSP/1.0 200 OK`. The guest logged a DIO tombstone, so this is not a
+stable-session result. The 35-member byte match below transfers this
+*offline update-image* result to the four listed European AVIC-Zx30
+models at 1.06. It does not prove a real iPhone handshake, root entry,
 persistence, installed version or physical receiver behavior.
 
 ## European AVIC-Zx30 package identity
@@ -81,7 +84,7 @@ python3 experimental/avh19/full_init_guest.py \
   --log avic20-full.log --result avic20-full.json \
   --wait-audio-policy --guest-root-media \
   --guest-ios-status-shim guest-ios-ready.so \
-  --guest-dio-trace-shim guest-dio-listener.so
+  --guest-dio-trace-shim guest-dio-listener.so --guest-rtsp-options
 ```
 
 For the European ZIP, use `--profile avic20-eu-zx30-1.06` with the

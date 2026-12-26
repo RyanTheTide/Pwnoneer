@@ -269,5 +269,9 @@ byte-identical Z9250BT 1.07 sibling. The same synthetic conditions were
 then run against the independently extracted [AVIC19](avic19-offline.md)
 and [AVIC20](avic20-offline.md) platforms. Both exact images produced a
 stock `DIOPlayer`-owned port 7000 listener; ten relevant stock components
-match AVH19 byte for byte. These remain offline listener results, with no
-phone handshake, new-model root entry, or receiver installation.
+match AVH19 byte for byte. One further [guest-only loopback OPTIONS
+request per exact image](../evidence/avh19-avic19-avic20-rtsp-options-guest.json)
+returned `RTSP/1.0 200 OK` from stock DIOPlayer. The AVIC guests also
+recorded DIO tombstones. These remain offline, synthetic-condition
+protocol results, with no phone handshake, new-model root entry or
+receiver installation.

@@ -125,12 +125,16 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
                   guest_ios_status_shim: Path | None = None,
                   guest_dio_trace_shim: Path | None = None,
                   wait_audio_policy: bool = False,
-                  guest_root_media: bool = False) -> str:
+                  guest_root_media: bool = False,
+                  guest_rtsp_options: bool = False) -> str:
     profile = PROFILES[profile_name]
     if wait_audio_policy and disable_media:
         raise ValueError("audio-policy wait requires the guest media service")
     if guest_root_media and (disable_media or not wait_audio_policy):
         raise ValueError("guest root media requires audio-policy wait without --disable-media")
+    if guest_rtsp_options and not (guest_ios_status_shim and guest_dio_trace_shim and
+                                   guest_root_media):
+        raise ValueError("guest RTSP probe requires the measured guest listener inputs")
     if ((guest_ios_status_shim or guest_dio_trace_shim or guest_root_media) and
             profile_name not in GUEST_LIFECYCLE_PROFILES):
         raise ValueError("guest lifecycle probes are pinned to exact matched binaries")
@@ -246,6 +250,15 @@ def build_ramdisk(stock_ramdisk: Path, busybox: Path, modules: Path,
             probe = probe.replace(marker, "echo GUEST_AUDIO_POLICY_FINAL\n"
                                   "LD_LIBRARY_PATH=/system/lib /system/bin/service check media.audio_policy 2>&1\n"
                                   + marker)
+        if guest_rtsp_options:
+            marker = "echo AVH19_FULL_END\n"
+            if probe.count(marker) != 1:
+                raise ValueError("guest RTSP probe layout changed")
+            request = ("echo GUEST_RTSP_OPTIONS_BEGIN\n"
+                       "(/bin/busybox printf 'OPTIONS rtsp://127.0.0.1:7000/ RTSP/1.0\\r\\nCSeq: 1\\r\\nUser-Agent: Pwnoneer-Guest-Probe\\r\\n\\r\\n'; /bin/busybox sleep 2) | "
+                       "/bin/busybox timeout 4 /bin/busybox telnet 127.0.0.1 7000 2>&1\n"
+                       "echo GUEST_RTSP_OPTIONS_END\n")
+            probe = probe.replace(marker, request + marker)
         write_executable(root / "avh19_probe.sh", probe)
         if disable_media or guest_root_media:
             rc = root / "init.rc"
@@ -299,7 +312,8 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
         synthetic_iap2_status: bool = False,
         dio_instantiate_trace: bool = False,
         wait_audio_policy: bool = False,
-        guest_root_media: bool = False) -> dict:
+        guest_root_media: bool = False,
+        guest_rtsp_options: bool = False) -> dict:
     profile = PROFILES[profile_name]
     if sha256(platform) != profile["platform_sha256"]:
         raise ValueError("platform image hash differs from the selected profile")
@@ -417,6 +431,19 @@ def run(kernel: Path, initrd: Path, platform: Path, log: Path,
             }
         if guest_root_media:
             report["stock_media_autostart_disabled_in_guest"] = True
+        if guest_rtsp_options:
+            normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+            begin, end = "GUEST_RTSP_OPTIONS_BEGIN\n", "GUEST_RTSP_OPTIONS_END\n"
+            section = (normalized.split(begin, 1)[1].split(end, 1)[0]
+                       if begin in normalized and end in normalized else "")
+            status = re.search(r"RTSP/1\.0\s+(\d{3})[^\n]*", section)
+            report["guest_rtsp_options"] = {
+                "guest_only": True,
+                "probe_completed": bool(section),
+                "status_line": status.group(0) if status else None,
+                "response_observed": bool(status),
+                "cseq_1_echoed": bool(re.search(r"(?im)^CSeq:\s*1\s*$", section)),
+            }
         result.write_text(json.dumps(report, indent=2) + "\n")
         return report
 
@@ -435,17 +462,20 @@ def main() -> None:
                         help="wait for guest media.audio_policy before starting DIO")
     parser.add_argument("--guest-root-media", action="store_true",
                         help="start stock mediaserver as guest root after disabling its auto-start")
+    parser.add_argument("--guest-rtsp-options", action="store_true",
+                        help="send one harmless RTSP OPTIONS to loopback inside the isolated guest")
     parser.add_argument("--profile", choices=sorted(PROFILES),
                         default="avh19-z9200-1.07")
     args = parser.parse_args()
     digest = build_ramdisk(args.ramdisk, args.busybox, args.modules, args.binder,
                            args.initrd, args.disable_media, args.profile,
                            args.guest_ios_status_shim, args.guest_dio_trace_shim,
-                           args.wait_audio_policy, args.guest_root_media)
+                           args.wait_audio_policy, args.guest_root_media,
+                           args.guest_rtsp_options)
     report = run(args.kernel, args.initrd, args.platform, args.log, args.result,
                  args.disable_media, args.profile, bool(args.guest_ios_status_shim),
                  bool(args.guest_dio_trace_shim), args.wait_audio_policy,
-                 args.guest_root_media)
+                 args.guest_root_media, args.guest_rtsp_options)
     if report["initrd_sha256"] != digest:
         raise AssertionError("initrd changed after build")
     print(json.dumps(report, indent=2))

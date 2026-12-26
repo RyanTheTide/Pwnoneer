@@ -195,11 +195,15 @@ the extracted stock `DIOPlayer` opened IPv4 and IPv6 TCP listeners on
 port **7000**. A separate `/proc` socket-inode check matched both listener
 inodes to `DIOPlayer` file descriptors. QEMU networking was restricted
 and exposed no host port. These runs prove the firmware-derived local
-RTSP listener can start with the specified synthetic guest inputs. They
-do **not** prove an RTSP request/response, a real iPhone/iAP2 handshake,
-an entry vulnerability, UID-0 execution, persistence, or behavior on a
-physical receiver. The next protocol gate is a benign RTSP exchange
-against the guest listener, followed by an exact-binary entry test.
+RTSP listener can start with the specified synthetic guest inputs.
+
+A further [exact-image ARM guest run](../evidence/avh19-avic19-avic20-rtsp-options-guest.json)
+sent one harmless loopback `OPTIONS` request to that stock listener and
+received `RTSP/1.0 200 OK`, with `Server: AirTunes/320.17` and a `Public`
+method list. This proves one stock RTSP request/response in the guest.
+It does **not** prove a real iPhone/iAP2 handshake, an entry vulnerability,
+UID-0 execution, persistence or behavior on a physical receiver. A real
+session and an exact-binary entry test remain open.
 
 Pioneer's [AVH-Z9250BT 1.07 update](https://pioneercarentertainment.com/wp-content/uploads/2025/01/Firmware-update-for-AVH-Z9250BT-Ver1.07.zip)
 has a different outer ZIP hash, `a14b43d0a015b5a403532334afaecf86da3509cda3f90a0b0d12a49a948fcfb7`,
@@ -210,7 +214,7 @@ The [complete comparison](../evidence/avh19-cross-region.json) and
 claim reproducible. The hash-pinned Z9250 boot extractor yields the same
 188,868-byte ramdisk, SHA-256
 `2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356`.
-The exact AVH19 guest result therefore applies to this update package too;
+The exact AVH19 guest results therefore apply to this update package too;
 Z9250 hardware, installed version, recovery and an entry path remain
 unverified.
 
@@ -220,7 +224,7 @@ not been matched to the tested image, so it remains a lineage candidate.
 
 The separate [AVIC-Z930DAB 1.06 update](avic20-offline.md) has
 byte-identical DIO/AirPlay/IOS manager libraries and its own successful
-stock-init ARM service run. Its boot ramdisk and `SMARTPHONEPlayer`
+stock-init ARM RTSP response run. Its boot ramdisk and `SMARTPHONEPlayer`
 differ, so the AVIC result is recorded as an exact profile rather than
 assumed from AVH19 lineage.
 

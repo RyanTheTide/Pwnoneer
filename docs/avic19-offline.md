@@ -1,4 +1,4 @@
-# AVIC-Z920DAB and Z720DAB 1.07: ARM RTSP listener
+# AVIC-Z920DAB and Z720DAB 1.07: ARM RTSP response
 
 Pioneer Australia's [update instructions](https://www.pioneer.com.au/wp-content/uploads/2024/06/AVIC-Z720DAB-Firmware-Update-Instruction.pdf)
 name both AVIC-Z920DAB and AVIC-Z720DAB for the same
@@ -48,8 +48,11 @@ audio, iAP2-ready, wireless setup and Bluetooth inputs, stock `DIOPlayer`
 owned a TCP port **7000** listener. [Exact component hashes and QEMU
 result](../evidence/avic19-rtsp-listener-guest.json).
 
-This result applies to the one official AVIC19 1.07 update named for both
-models. It does not prove an RTSP exchange, iPhone handshake, root entry,
+Another [exact-image guest run](../evidence/avh19-avic19-avic20-rtsp-options-guest.json)
+sent one loopback `OPTIONS` request to stock `DIOPlayer` and received
+`RTSP/1.0 200 OK`. The guest logged a DIO tombstone, so this is not a
+stable-session result. It applies to the one official AVIC19 1.07 update
+named for both models. It does not prove an iPhone handshake, root entry,
 persistence or physical receiver behavior.
 
 Reproduce with the matching ARM kernel/module environment in the
@@ -68,5 +71,5 @@ python3 experimental/avh19/full_init_guest.py \
   --log avic19-full.log --result avic19-full.json \
   --wait-audio-policy --guest-root-media \
   --guest-ios-status-shim guest-ios-ready.so \
-  --guest-dio-trace-shim guest-dio-listener.so
+  --guest-dio-trace-shim guest-dio-listener.so --guest-rtsp-options
 ```

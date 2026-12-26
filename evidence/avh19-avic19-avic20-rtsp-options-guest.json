@@ -1,0 +1,71 @@
+{
+  "scope": "One benign loopback RTSP OPTIONS exchange in each of three exact, isolated ARM/QEMU platform images",
+  "offline_only": true,
+  "guest_only_inputs": "Stock Android init and read-only platform image with the measured synthetic audio-policy, iAP2-ready, wireless setup and Bluetooth conditions in evidence/avh19-rtsp-listener-guest.json",
+  "probe": {
+    "destination": "127.0.0.1:7000 inside the guest",
+    "request": "OPTIONS rtsp://127.0.0.1:7000/ RTSP/1.0\r\nCSeq: 1\r\nUser-Agent: Pwnoneer-Guest-Probe\r\n\r\n",
+    "client": "static ARM BusyBox telnet, bounded by a four-second timeout",
+    "qemu_network": "user-mode restrict=on; no host port forwarding",
+    "reported_response": {
+      "status": "RTSP/1.0 200 OK",
+      "public": "ANNOUNCE, SETUP, RECORD, PAUSE, FLUSH, TEARDOWN, OPTIONS, POST, GET, PUT",
+      "server": "AirTunes/320.17",
+      "cseq_header_observed": false
+    }
+  },
+  "runs": [
+    {
+      "profile": "avh19-z9200-1.07",
+      "model": "AVH-Z9200DAB 1.07",
+      "platform_sha256": "c5dbb13c86f977584bde91d2ab8cf7387d99f5ea30d42200feb473e876658eac",
+      "stock_ramdisk_sha256": "2d272c692f986afa788a33ab77b6c6beb1649c32989ebc1d6d0db7bec5d6e356",
+      "guest_initrd_sha256": "b2706302a3089daaecbcd3b1d65e740e46e127c6a0260f56f03d42d57de073f9",
+      "qemu_exit": 0,
+      "platform_mounted_readonly": true,
+      "rtsp_port7000_owned_by_dio": true,
+      "options_response_observed": "RTSP/1.0 200 OK",
+      "dio_tombstone_in_guest": false,
+      "earlier_listener_evidence": "evidence/avh19-rtsp-listener-guest.json"
+    },
+    {
+      "profile": "avic19-z920-z720-1.07",
+      "models": ["AVIC-Z920DAB 1.07", "AVIC-Z720DAB 1.07"],
+      "platform_sha256": "eac9a48710f14aaa9601b30f76105aa33b85c9e1cdb40bdc40133efc30c5c490",
+      "stock_ramdisk_sha256": "d70364fc2049a9ee80234419e3e0215f984fef59b71950b198cbd9275ed0f620",
+      "guest_initrd_sha256": "a6fda64e0cb97cd160b5351bc2342d461e066748bb968ea9f3d5659ab41f1fd8",
+      "qemu_exit": 0,
+      "platform_mounted_readonly": true,
+      "rtsp_port7000_owned_by_dio": true,
+      "options_response_observed": "RTSP/1.0 200 OK",
+      "dio_tombstone_in_guest": true,
+      "earlier_listener_evidence": "evidence/avic19-rtsp-listener-guest.json"
+    },
+    {
+      "profile": "avic20-z930-1.06",
+      "model": "AVIC-Z930DAB 1.06",
+      "platform_sha256": "491f0c1a81002ab047121f8bfe24c2972c731cd603eaacf4ca5c8bc09130b7c7",
+      "stock_ramdisk_sha256": "80d1b99934482ce8186442b683b8fb36c5d5a08000c3cd6eaac1e15ce679bab0",
+      "guest_initrd_sha256": "c94306f81d51b4672609a6f77b7add502c75d026b65d9ddbfa37d7ebed4f9230",
+      "qemu_exit": 0,
+      "platform_mounted_readonly": true,
+      "rtsp_port7000_owned_by_dio": true,
+      "options_response_observed": "RTSP/1.0 200 OK",
+      "dio_tombstone_in_guest": true,
+      "earlier_listener_evidence": "evidence/avic20-rtsp-listener-guest.json"
+    }
+  ],
+  "qemu_kernel_sha256": "1ae18b60e4720ef744afac6fb51d18a1cd377521072dab55772c2fc09ed290d4",
+  "guest_shims_sha256": {
+    "ios_ready": "cbd68368c761ce0f298027f3073842d44bb2e6a2be2924e99f2eae861bb1f801",
+    "dio_trace_audio_setting_bt": "f6ca12f47b794f3db6d9df65ad30ccb1a671a4072e352c9122fcf22db776b4f6"
+  },
+  "regional_transfer": "AVH-Z9250BT 1.07 has the same 23-member AVH19 update; the listed European AVIC-Zx30 1.06 models have the same 35-member AVIC20 update. The offline image result transfers by exact package identity only.",
+  "not_proved": [
+    "iAP2 phone handshake or authenticated CarPlay session",
+    "RTSP methods beyond OPTIONS",
+    "root entry or persistence on these models",
+    "physical receiver behavior or installed version",
+    "stable AVIC DIO service after the response"
+  ]
+}

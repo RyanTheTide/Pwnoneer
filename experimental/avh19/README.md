@@ -255,4 +255,13 @@ AVH19 byte for byte. AVIC19 `SMARTPHONEPlayer` matches too; AVIC20's
 `avic19-z920-z720-1.07` and `avic20-z930-1.06`, respectively, with the
 matching official images. The separate [AVIC19](../../evidence/avic19-rtsp-listener-guest.json)
 and [AVIC20](../../evidence/avic20-rtsp-listener-guest.json) records pin
-each image, guest and result. Neither run proves an RTSP exchange or root.
+each image, guest and result.
+
+Add `--guest-rtsp-options` to the full-init command above to send one
+harmless `OPTIONS` request to `127.0.0.1:7000` inside the same restricted
+guest. The runner requires both lifecycle shims and `--guest-root-media`.
+The [three exact-image responses](../../evidence/avh19-avic19-avic20-rtsp-options-guest.json)
+were `RTSP/1.0 200 OK` from stock `DIOPlayer`. The AVIC runs also recorded
+`DIOPlayer` tombstones, so these results do not show a stable CarPlay
+session. No phone handshake, vulnerability, root or hardware proof follows
+from this one request.

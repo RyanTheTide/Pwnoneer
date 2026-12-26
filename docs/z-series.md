@@ -19,9 +19,10 @@ WS01 path has not been shown to run on any Z-series receiver.
 | DMH-ZF7650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF7650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `0bdd247e0a8a2afb63f2302c7ff625087ee39a3fce19d2cf8d402ffb15b4b759` |
 | DMH-ZF8750BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF8750BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `6d015b752aeade0bd9fe4ffe31f9ccb2fccb584e8d9e0c90d1b7a40fb1af0d68` |
 | DMH-ZF9650BT | [Pioneer Latin America download](https://pioneer-latin.com/wp-content/uploads/2026/07/DMH-ZF9650BT_ES_03000800.zip) | 3.00 | nested `.avh` ZIP with `24MD` `PROGRAM.DAT` | `8b174bdad836af55a86b49c122b031755691a44d815a64f92dadfb4c63f8093c` |
+| SPH-DA97DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-DA97DAB_EU_Ver3.00.zip) | 3.00 | `.avh` ZIP with `24MD` `PROGRAM.DAT` | `cb4c1ec49b6cee5693609d7f8d7c7a94081a7b5da517f1bc9bab223a80048c55` |
 | SPH-EVO109DAB | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/SPH-EVO109DAB_EU_Ver1.03.zip) | 1.03 | `.avh` ZIP containing `24MD` `PROGRAM.DAT` and `SYSTEM.DAT` | `498e740642b1f4b8dc0e065d71f982449ab531a81a4ca55e3b5589f7ec2a0ea9` |
 
-All eleven outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
+All twelve outer ZIPs passed a CRC check. The `20MD` 3.09 headers identify the
 Z6350 as `KM837/XNCS` and the ZF9350 as `KM951/XNGS`. Their `.avh` files are
 both 283,795,504 bytes. Only 268 bytes differ, all at offsets 25–511. The
 entire byte sequence from offset 512 through end of file is **identical**:
@@ -94,6 +95,11 @@ and `KB081/XNES` respectively:
 That 3.00 payload differs from the 3.02 payload above, as expected for a
 separate program release. These three packages have an extra outer ZIP layer
 with documentation and checksum utilities. We did not run those utilities.
+
+Pioneer Europe's SPH-DA97DAB 3.00 `PROGRAM.DAT` is also 224,975,456 bytes
+with exactly that payload hash. Its header identifies `KB083/XNEU`. This
+extends the shared 3.00 *program-analysis* group to four models; it does
+not establish identical system data or a common installer target.
 
 SPH-EVO109DAB 1.03 is `KB122/XNEU`. Its `PROGRAM.DAT` is 289,642,992
 bytes, and its `SYSTEM.DAT` identifies `DMH-SF1000`. That differs from the

@@ -32,6 +32,14 @@ The [experimental WS02/WS05 candidates](experimental/multimodel/README.md)
 remain separate from that release. They need physical USB, storage, recovery,
 and service-health validation before becoming supported profiles.
 
+For an unsupported wireless CarPlay receiver, run the standalone
+[read-only hotspot probe](probe_carplay.py) from a computer joined to its
+hotspot. For example, `python3 probe_carplay.py --interface wld0` checks a
+short list of TCP ports and sends one normal RTSP `OPTIONS` to port 7000.
+It writes a JSON report to the current directory and never sends an exploit,
+authenticates, installs a file, or tests root. Review device identifiers in
+the report before sharing it.
+
 ## Research and reproducibility
 
 - [Research story](docs/technical-story.md): firmware extraction, media-format

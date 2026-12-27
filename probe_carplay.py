@@ -148,9 +148,12 @@ def rtsp_exchange(sock: socket.socket, method: str, path: str, sequence: int,
     return int(status[1]), headers, data[:length]
 
 
-def setup_control(host: str, port: int, timeout: float) -> dict:
-    """Try the ordinary 16-byte auth/SETUP control; send no oversized key."""
-    result = {"port": port, "mode": "normal 16-byte CarPlay auth and SETUP"}
+def setup_control(host: str, port: int, timeout: float, key_length: int = 16) -> dict:
+    """Try auth/SETUP with a bounded key length; send no gadget payload."""
+    if key_length not in (16, 17):
+        raise ValueError("probe only permits 16- or 17-byte key controls")
+    result = {"port": port, "mode": "CarPlay auth and SETUP",
+              "encrypted_key_bytes": key_length}
     try:
         from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -185,8 +188,8 @@ def setup_control(host: str, port: int, timeout: float) -> dict:
             iv = hashlib.sha1(b"AES-IV" + secret).digest()[:16]
             cipher = Cipher(algorithms.AES(key), modes.CTR(iv)).encryptor()
             cipher.update(auth[cursor:])
-            encrypted = cipher.update(b"K" * 16)
-            body = plistlib.dumps({"name": "Pwnoneer normal SETUP control", "et": 16,
+            encrypted = cipher.update(b"K" * key_length)
+            body = plistlib.dumps({"name": "Pwnoneer bounded SETUP probe", "et": 16,
                                    "ekey": encrypted, "eiv": b"\0" * 16},
                                   fmt=plistlib.FMT_BINARY)
             status, headers, reply = rtsp_exchange(
@@ -211,6 +214,8 @@ def main() -> int:
                         help="port to receive one normal RTSP OPTIONS request")
     parser.add_argument("--setup-control", action="store_true",
                         help="also try ordinary authentication and a 16-byte SETUP; no exploit")
+    parser.add_argument("--boundary-probe", action="store_true",
+                        help="after successful 16-byte SETUP, try one 17-byte SETUP and check service health")
     parser.add_argument("--timeout", type=float, default=2.0)
     parser.add_argument("--output", type=Path,
                         help="JSON output path; default: timestamped file in current directory")
@@ -245,13 +250,25 @@ def main() -> int:
     summary = report["rtsp_options"].get("reply_text", "").splitlines()
     print(f"RTSP OPTIONS on {args.rtsp_port}: "
           f"{summary[0] if summary else report['rtsp_options'].get('error', 'no reply')}")
-    if args.setup_control:
+    if args.setup_control or args.boundary_probe:
         if report["rtsp_options"].get("looks_like_rtsp"):
             report["setup_control"] = setup_control(args.host, args.rtsp_port, args.timeout)
             control = report["setup_control"]
             print(f"Normal auth/SETUP: auth={control.get('auth_status', 'no reply')}, "
                   f"SETUP={control.get('setup_status', 'not sent')}, "
                   f"error={control.get('error', 'none')}")
+            if args.boundary_probe:
+                if control.get("setup_status") == 200:
+                    report["boundary_probe"] = setup_control(
+                        args.host, args.rtsp_port, args.timeout, 17)
+                    print(f"17-byte SETUP: "
+                          f"{report['boundary_probe'].get('setup_status', report['boundary_probe'].get('error', 'no reply'))}")
+                    report["post_boundary_options"] = options_reply(
+                        args.host, args.rtsp_port, args.timeout)
+                    print("Service after 17-byte SETUP: "
+                          f"{'RTSP reply' if report['post_boundary_options'].get('looks_like_rtsp') else 'no RTSP reply'}")
+                else:
+                    report["boundary_probe"] = {"skipped": "normal 16-byte SETUP did not return 200"}
         else:
             report["setup_control"] = {"skipped": "OPTIONS did not identify an RTSP service"}
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

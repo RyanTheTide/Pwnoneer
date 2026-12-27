@@ -42,7 +42,11 @@ the report before sharing it.
 If `OPTIONS` identifies an RTSP service, `--setup-control` can also try a
 normal CarPlay authentication and **16-byte** `SETUP`. That optional mode
 requires Python's `cryptography` package and may briefly interrupt an active
-CarPlay session. It does not send the oversized exploit request.
+CarPlay session. `--boundary-probe` adds one 17-byte `SETUP` only after the
+16-byte control succeeds, then checks whether the RTSP service still answers.
+Run that explicit mode only while parked and with the receiver safe to reboot:
+it may crash or restart CarPlay. Neither mode sends the A5450BT gadget payload
+or proves code execution.
 
 ## Research and reproducibility
 

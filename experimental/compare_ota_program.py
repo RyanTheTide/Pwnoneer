@@ -9,7 +9,9 @@ import argparse
 import contextlib
 import hashlib
 import json
+import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -23,8 +25,17 @@ def fetch(url: str, limit: int) -> bytes:
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != HOST:
         raise ValueError(f"unexpected firmware host: {url}")
-    with urllib.request.urlopen(url, timeout=90) as response:
-        data = response.read(limit + 1)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=90) as response:
+                data = response.read(limit + 1)
+            break
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionResetError):
+            if attempt == 2:
+                raise
+            time.sleep(attempt + 1)
     if len(data) > limit:
         raise ValueError(f"response exceeds {limit} bytes: {url}")
     return data

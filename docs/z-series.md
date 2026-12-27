@@ -14,6 +14,8 @@ do not decode the encrypted `20MD`/`23MD`/`24MD` packages below.
 | DMH-Z6350BT | [download](https://www.pioneer.com.au/wp-content/uploads/2020/01/DMH-Z6350BT-Ver-3.09.zip) | 3.09 | `DMH-Z6350BT_CS.avh`, `20MD` | `2de1999b9e0b8d8b6b338c5970aa41d7297761dfb4385a5cb09ccd380445867a` |
 | DMH-WT7600NEX | [Pioneer OTA index](https://firmware.pofmobilethings.com/version/SummaryInfo.json) | 3.09 | Reconstructed `DMH-WT7600NEX.avh`, `20MD` | Program SHA-256 `d14a802d8923446df46d2b6968a27246f030c0230c26d12364a66bc7533887e7` |
 | DMH-WT7600NEX | [archived 3.05 mirror](https://www.touslesdrivers.com/index.php?v_code=77807&v_langue=en&v_page=23) and [Pioneer update instructions](https://www.pioneerelectronics.ca/StaticFiles/PUSA/Car_Electronics/Firmware%20Update%20Files/2024%20DMH/AV%20Receiver_Update_Instruction_OTA3.05.03-04-24.pdf) | 3.05 | `DMH-WT7600NEX.avh`, `20MD`/`KM950/XNUC` | `1428fd36ee425c14b6dfe3ade406088e421860b111d80442da00d13b38424cfb` |
+| DMH-Z6350BT | [Pioneer India 3.05 download](https://pioneer-india.in/download-center/349/dmh-z6350bt-firmware-update-ver-305/) | 3.05 | direct `DMH-Z6350BT.avh`, `20MD`/`KM837/XNGS` | `19a228bb1ab38a8527313e63a03386d645d43e7867749b7ae455343638b229c5` |
+| DMH-Z6350BT | [Pioneer OTA `CS` 3.05 manifest](https://firmware.pofmobilethings.com/20avh2019/KM837/CS/03050100/a/DMH-Z6350BT.avh.CNF.json) | 3.05 | complete split `DMH-Z6350BT.avh`, `20MD`/`KM837/XNCS` | Program SHA-256 `6cf397ffec793850a3300cfa80f047b42d66fdc554e300d1c062f3ca8b075848` |
 | DMH-Z6350BT | [Pioneer Europe download](https://pioneer03.s3.amazonaws.com/firmware/DMH-Z6350BT_FW_Ver300.ZIP) | 3.00 | `DMH-Z6350BT.avh`, `20MD` | `a571379abd82901c1a7ed678a7c35a8979e02d2fbbbf922e8f54c14b317b7037` |
 | DMH-Z6350BT | [Pioneer India 2.01 download page](https://pioneer-india.in/download-center/324/dmh-z6350bt-firmware-update-ver-201/) | 2.01 | Drive-hosted `DMH-Z6350BT.avh`, `20MD` | `9c43eff0580ba06fb52f0bf60241a8d3ff95ce6cda7656ed7b9193eac61844b8` |
 | DMH-WT7600NEX | [archived 2.01 mirror](https://www.touslesdrivers.com/index.php?v_code=70922&v_page=23) | 2.01 | ZIP containing `DMH-WT7600NEX.avh`, `20MD` | `ba8b3ffaef6bca72be345aeeca4cd9c4d172b17457ce36715177c73a5c1bc45f` |
@@ -441,6 +443,22 @@ blocks differ from our Australian 3.09 samples. An exponent-3 matrix
 and a conventional exponent-65537 check on the three 3.05 model blocks
 did not recover a modulus-sized common factor. The exact 3.05 program
 still yields no plaintext ARM executable or QEMU entry proof.
+
+The [exact Z6350BT 3.05 cross-region comparison](../evidence/z6350-305-cross-region.json)
+now adds the manufacturer-linked Indian `KM837/XNGS` program and the
+complete Australian `KM837/XNCS` OTA stream. Both are 279,793,584 bytes,
+and **every byte from `0x200` to EOF matches** the archived WT7600NEX
+`KM950/XNUC` 3.05 program (SHA-256
+`e8739a59c6c885b679875356497d7acb65c948a078813c0282e971b468b28cdc`).
+The three files have different model/signature-like header bytes. A
+216-case exponent-3 signature scan and full-header SHA-256/PKCS#1 v1.5
+exponent-65537 checks did not recover a verifier key. This is a strong
+shared-program lead for a reported Z6350BT 3.05 unit. The
+[WT7600NEX 3.05 update-verification advisory](https://www.zerodayinitiative.com/advisories/ZDI-25-352/)
+does not establish that the Z6350BT's installed updater accepts the same
+invalid data or that it can be exploited. No Z6350BT runtime, plaintext
+filesystem or installer proof exists.
+
 The 3.00 and 3.02 `24MD` groups each have shared program payloads.
 ZF8550BT/WT3800NEX `23MD` and EVO109DAB `24MD`/`KB122` are separate
 families. None

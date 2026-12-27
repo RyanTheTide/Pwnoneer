@@ -36,9 +36,13 @@ For an unsupported wireless CarPlay receiver, run the standalone
 [read-only hotspot probe](probe_carplay.py) from a computer joined to its
 hotspot. For example, `python3 probe_carplay.py --interface wld0` checks a
 short list of TCP ports and sends one normal RTSP `OPTIONS` to port 7000.
-It writes a JSON report to the current directory and never sends an exploit,
-authenticates, installs a file, or tests root. Review device identifiers in
+It writes a JSON report to the current directory. By default it does not
+authenticate, send an exploit, install a file, or test root. Review device identifiers in
 the report before sharing it.
+If `OPTIONS` identifies an RTSP service, `--setup-control` can also try a
+normal CarPlay authentication and **16-byte** `SETUP`. That optional mode
+requires Python's `cryptography` package and may briefly interrupt an active
+CarPlay session. It does not send the oversized exploit request.
 
 ## Research and reproducibility
 
